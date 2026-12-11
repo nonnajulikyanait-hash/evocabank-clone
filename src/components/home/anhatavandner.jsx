@@ -1,75 +1,77 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
-const depositsList = [
-  {
-    id: 1,
-    title: "Դասական ավանդ",
-    image: "https://www.evoca.am/images-cache/deposits/1/1613390220029/415x261.jpg",
-    desc: "Ձեր անհոգ ապագայի համար առաջարկում ենք ավելացնել Ձեր խնայողությունները՝ ներդնելով Դասական ավանդ՝ կայուն և բարձր եկամտաբերությամբ:",
-    features: [
-      { label: "Գումար", value: "100,000 ֏", prefix: "Սկսած" },
-      { label: "Ժամկետ", value: "31-1,825 օր" },
-      { label: "Տոկոսադրույք", value: "10.5% ֏", prefix: "մինչև" },
-      { label: "Համալրման հնարավորություն", value: "100,000 ֏", prefix: "սկսած" }
-    ],
-    detailsInfo: {
-      about: "Դասական ավանդը հիանալի տարբերակ է խնայողություններն ապահով պահելու և կայուն եկամուտ ստանալու համար: Ավանդի տոկոսագումարները կարող եք ստանալ ամսական կամ ժամկետի ավարտին:",
-      conditions: [
-        "Ավանդի նվազագույն գումար՝ 100,000 ՀՀ դրամ",
-        "Ավանդի ժամկետը՝ 31-ից 1,825 օր",
-        "Տոկոսագումարների հաշվարկը կատարվում է օրական կտրվածքով",
-        "Ավանդը կարող է համալրվել ներդրման պահից սկսած"
-      ]
-    }
-  },
-  {
-    id: 2,
-    title: "Մանկական ավանդ",
-    image: "https://www.evoca.am/images-cache/deposits/1/16133900414285/415x261.jpg",
-    desc: "Ձեր երեխայի անհոգ ապագայի համար առաջարկում ենք ներդնել «Մանկական» ավանդ: «Մանկական» ժամկետային ավանդն ընդունում ենք ֆիզիկական անձանցից` երեխաների անունով ներդնելու պայմանով:",
-    features: [
-      { label: "Գումար", value: "100,000 ֏", prefix: "Սկսած" },
-      { label: "Ժամկետ", value: "18 լրանալը", prefix: "մինչև" },
-      { label: "Տոկոսադրույք", value: "9.5% ֏" },
-      { label: "Համալրման հնարավորություն", value: "40,000 ֏", prefix: "սկսած" }
-    ],
-    detailsInfo: {
-      about: "«Մանկական» ավանդը ներդրվում է օգուտ երեխայի՝ մինչև վերջինիս 18 տարին լրանալը: Այն թույլ է տալիս կուտակել անհրաժեշտ միջոցներ երեխայի ուսման, ապագա ծախսերի կամ մեկնարկային կապիտալի համար:",
-      conditions: [
-        "Ավանդատու կարող է հանդիսանալ ծնողը, խնամակալը կամ ցանկացած երրորդ անձ",
-        "Ավանդի նվազագույն սկզբնական գումար՝ 100,000 ՀՀ դրամ",
-        "Ավանդի պայմանագիրը գործում է մինչև երեխայի 18 տարեկան դառնալը",
-        "Պարբերական համալրման հնարավորություն"
-      ]
-    }
-  },
-  {
-    id: 3,
-    title: "Ավանդ Evoca Online",
-    image: "https://www.evoca.am/images-cache/deposits/1/16133900122121/415x261.jpg",
-    desc: "Ցանկանու՞մ եք ներդնել ավանդ բարձր տոկոսադրույքով, բայց չունե՞ք ժամանակ: Ձևակերպե՛ք EvocaONLINE ավանդ՝ առանց բանկ այցելելու: Իսկ մենք բոլոր փաստաթղթերը կուղարկենք Ձեր էլ. հասցեին:",
-    features: [
-      { label: "Գումար", value: "100,000 ֏", prefix: "Սկսած" },
-      { label: "Ժամկետ", value: "31-1,825 օր" },
-      { label: "Տոկոսադրույք", value: "10.75% ֏", prefix: "մինչև" }
-    ],
-    detailsInfo: {
-      about: "EvocaONLINE ավանդը հարմար է նրանց համար, ովքեր գնահատում են իրենց ժամանակը: Ավանդը ձևակերպվում է առցանց՝ EvocaTOUCH հավելվածի կամ EvocaONLINE համակարգի միջոցով՝ ավելի բարձր տոկոսադրույքով:",
-      conditions: [
-        "Ձևակերպումը 100% առցանց՝ 24/7 ռեժիմով",
-        "Ավելի բարձր տոկոսադրույք, քան մասնաճյուղում ձևակերպելիս",
-        "Նվազագույն գումար՝ 100,000 ՀՀ դրամ",
-        "Էլեկտրոնային պայմանագրի ստացում էլ. փոստին"
-      ]
-    }
-  }
-];
-
 export default function AnhatAvandner() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('deposits'); // 'deposits' կամ 'important'
   const [selectedDeposit, setSelectedDeposit] = useState(null);
+
+  const depositsList = [
+    {
+      id: 1,
+      title: t('depositsPage.d1Title'),
+      image: "https://www.evoca.am/images-cache/deposits/1/1613390220029/415x261.jpg",
+      desc: t('depositsPage.d1Desc'),
+      features: [
+        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: "31-1,825 օր" },
+        { label: t('depositsPage.rate'), value: "10.5% ֏", prefix: t('depositsPage.upTo') },
+        { label: t('depositsPage.replenishment'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') }
+      ],
+      detailsInfo: {
+        about: t('depositsPage.d1About'),
+        conditions: [
+          t('depositsPage.d1Cond1'),
+          t('depositsPage.d1Cond2'),
+          t('depositsPage.d1Cond3'),
+          t('depositsPage.d1Cond4')
+        ]
+      }
+    },
+    {
+      id: 2,
+      title: t('depositsPage.d2Title'),
+      image: "https://www.evoca.am/images-cache/deposits/1/16133900414285/415x261.jpg",
+      desc: t('depositsPage.d2Desc'),
+      features: [
+        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: "18 լրանալը", prefix: t('depositsPage.upTo') },
+        { label: t('depositsPage.rate'), value: "9.5% ֏" },
+        { label: t('depositsPage.replenishment'), value: "40,000 ֏", prefix: t('depositsPage.startFrom') }
+      ],
+      detailsInfo: {
+        about: t('depositsPage.d2About'),
+        conditions: [
+          t('depositsPage.d2Cond1'),
+          t('depositsPage.d2Cond2'),
+          t('depositsPage.d2Cond3'),
+          t('depositsPage.d2Cond4')
+        ]
+      }
+    },
+    {
+      id: 3,
+      title: t('depositsPage.d3Title'),
+      image: "https://www.evoca.am/images-cache/deposits/1/16133900122121/415x261.jpg",
+      desc: t('depositsPage.d3Desc'),
+      features: [
+        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: "31-1,825 օր" },
+        { label: t('depositsPage.rate'), value: "10.75% ֏", prefix: t('depositsPage.upTo') }
+      ],
+      detailsInfo: {
+        about: t('depositsPage.d3About'),
+        conditions: [
+          t('depositsPage.d3Cond1'),
+          t('depositsPage.d3Cond2'),
+          t('depositsPage.d3Cond3'),
+          t('depositsPage.d3Cond4')
+        ]
+      }
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
@@ -83,13 +85,13 @@ export default function AnhatAvandner() {
               onClick={() => { setSelectedDeposit(null); setActiveTab('deposits'); }} 
               className={`cursor-pointer pb-1 transition ${activeTab === 'deposits' && !selectedDeposit ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
             >
-              Ավանդներ
+              {t('depositsPage.tabDeposits')}
             </span>
             <span 
               onClick={() => { setSelectedDeposit(null); setActiveTab('important'); }} 
               className={`cursor-pointer pb-1 transition ${activeTab === 'important' && !selectedDeposit ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
             >
-              Կարևոր տեղեկատվություն
+              {t('depositsPage.tabImportant')}
             </span>
           </div>
         </div>
@@ -103,11 +105,11 @@ export default function AnhatAvandner() {
                 onClick={() => setSelectedDeposit(null)} 
                 className="font-bold text-gray-500 hover:text-[#6400dc] flex items-center gap-1 cursor-pointer"
               >
-                ← Վերադառնալ
+                {t('depositsPage.back')}
               </button>
               <div className="text-gray-400 flex items-center gap-2 flex-wrap">
-                <span>🏠</span> &gt; <span>Անհատ</span> &gt; 
-                <span onClick={() => setSelectedDeposit(null)} className="cursor-pointer hover:text-[#6400dc]">Ավանդներ</span> &gt; 
+                <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; 
+                <span onClick={() => setSelectedDeposit(null)} className="cursor-pointer hover:text-[#6400dc]">{t('depositsPage.tabDeposits')}</span> &gt; 
                 <span className="text-gray-700 font-medium">{selectedDeposit.title}</span>
               </div>
             </div>
@@ -122,7 +124,7 @@ export default function AnhatAvandner() {
                   {selectedDeposit.desc}
                 </p>
                 <button className="w-full sm:w-auto bg-[#6400dc] hover:bg-opacity-90 text-white font-bold text-xs px-8 py-3.5 rounded-full transition shadow-md cursor-pointer mt-4">
-                  Ներդնել ավանդ
+                  {t('depositsPage.depositButton')}
                 </button>
               </div>
               <div className="md:col-span-5 flex justify-center">
@@ -139,7 +141,7 @@ export default function AnhatAvandner() {
               <div className="lg:col-span-8 space-y-8">
                 <div>
                   <h3 className="text-lg md:text-xl font-extrabold text-neutral-900 mb-3">
-                    Ավանդի մասին
+                    {t('depositsPage.aboutDeposit')}
                   </h3>
                   <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
                     {selectedDeposit.detailsInfo.about}
@@ -148,7 +150,7 @@ export default function AnhatAvandner() {
 
                 <div className="border-t border-gray-100 pt-6">
                   <h3 className="text-lg md:text-xl font-extrabold text-neutral-900 mb-4">
-                    Հիմնական պայմաններ
+                    {t('depositsPage.mainConditions')}
                   </h3>
                   <ul className="space-y-3">
                     {selectedDeposit.detailsInfo.conditions.map((cond, idx) => (
@@ -164,7 +166,7 @@ export default function AnhatAvandner() {
               {/* Right Box - Key Stats */}
               <div className="lg:col-span-4 bg-white border border-gray-100 rounded-2xl sm:rounded-3xl p-6 shadow-sm space-y-6 h-fit">
                 <h4 className="font-bold text-neutral-900 border-b border-gray-100 pb-3">
-                  Ավանդի ցուցանիշներ
+                  {t('depositsPage.indicators')}
                 </h4>
                 <div className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-6">
                   {selectedDeposit.features.map((feat, idx) => (
@@ -184,15 +186,15 @@ export default function AnhatAvandner() {
           /* ================= 2. ԿԱՐԵՎՈՐ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('deposits')}>Ավանդներ</span> &gt; <span className="text-gray-700 font-medium">Կարևոր տեղեկատվություն</span>
+              <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('deposits')}>{t('depositsPage.tabDeposits')}</span> &gt; <span className="text-gray-700 font-medium">{t('depositsPage.tabImportant')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8">
-              Կարևոր տեղեկատվություն
+              {t('depositsPage.importantTitle')}
             </h1>
 
             <div className="space-y-6 text-xs md:text-sm text-gray-700 leading-relaxed mb-16 bg-gray-50 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-100">
-              <h3 className="font-extrabold text-neutral-900 text-sm md:text-base mb-4">Ընդհանուր դրույթներ</h3>
+              <h3 className="font-extrabold text-neutral-900 text-sm md:text-base mb-4">{t('depositsPage.generalProvisions')}</h3>
               <ol className="space-y-3 list-decimal pl-4 sm:pl-5">
                 <li>«ԷՎՈԿԱԲԱՆԿ» ԲԲԸ-ն (այսուհետ՝ Բանկ) իրականացնում է իրավաբանական և ֆիզիկական անձանցից (ռեզիդենտ, ոչ ռեզիդենտ) ժամկետային ավանդների (այսուհետ՝ Ավանդ) ներգրավում:</li>
                 <li>Ավանդները ներգրավվում են՝ ՀՀ դրամով, ԱՄՆ դոլարով, Եվրոյով և ՌԴ ռուբլով:</li>
@@ -227,11 +229,11 @@ export default function AnhatAvandner() {
           /* ================= 3. ԱՎԱՆԴՆԵՐԻ ՑԱՆԿԻ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 text-left flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="text-gray-700 font-medium">Ավանդներ</span>
+              <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; <span className="text-gray-700 font-medium">{t('depositsPage.tabDeposits')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8 text-left">
-              Ավանդներ
+              {t('depositsPage.tabDeposits')}
             </h1>
 
             {/* Deposit Cards List */}
@@ -285,7 +287,7 @@ export default function AnhatAvandner() {
                         }}
                         className="w-full sm:w-auto bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs px-6 py-3 rounded-full transition-all cursor-pointer flex items-center justify-center gap-1"
                       >
-                        Մանրամասն &gt;
+                        {t('depositsPage.detailsBtn')}
                       </button>
                     </div>
                   </div>

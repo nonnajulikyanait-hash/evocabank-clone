@@ -1,246 +1,246 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from "./footer";
 
 export default function AnhatVarker() {
+  const { t } = useTranslation();
   const [selectedFilter, setSelectedFilter] = useState('All');
 
   const loansData = [
     {
       id: 1,
       category: 'Angrav',
-      title: 'Անգրավ սպառողական վարկ',
-      description: 'Նոր նպատակներ, անսպասելի ծախսեր կամ վաղուց պլանավորված գնումներ․ Evocabank-ի անգրավ սպառողական վարկը կօգնի կյանքի կոչել Ձեր ծրագրերը՝ առանց գույքի գրավադրման։',
+      title: t('loansPage.l1Title'),
+      description: t('loansPage.l1Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142452390605/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 10 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 19%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 10 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 19%-ից' }
       ]
     },
     {
       id: 2,
       category: 'Auto',
-      title: 'Ավտոմեքենայի ձեռքբերման նպատակով վարկ',
-      description: 'Նոր ավտոմեքենա գնելու որոշու՞մ եք կայացրել, արդեն ընտրե՞լ եք մակնիշը, մոդելը և գույնը: Evocabank-ը կօգնի ավարտին հասցնել Ձեր որոշումը։',
+      title: t('loansPage.l2Title'),
+      description: t('loansPage.l2Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142451996694/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 50 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 84 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 13%-ից' },
-        { label: 'Կանխավճար', value: 'սկսած 10%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 50 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 84 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 13%-ից' },
+        { label: t('loansPage.downPayment'), value: 'սկսած 10%-ից' }
       ]
     },
     {
       id: 3,
       category: 'Gravov',
-      title: 'Գույքի գրավով ապահովված վարկ',
-      description: 'Ստացիր քեզ անհրաժեշտ ֆինանսավորումը՝ գրավադրելով անշարժ գույք կամ տրանսպորտային միջոց։',
+      title: t('loansPage.l3Title'),
+      description: t('loansPage.l3Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142566831396/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 150 մլն. ֏' },
-        { label: 'Վարկի մարման ժամկետը', value: '24-180 ամիս' },
-        { label: 'Վարկի մարման ժամկետը', value: '60 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'Սկսած 14%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 150 մլն. ֏' },
+        { label: t('loansPage.term'), value: '24-180 ամիս' },
+        { label: t('loansPage.rate'), value: 'Սկսած 14%-ից' }
       ]
     },
     {
       id: 4,
       category: 'Angrav',
-      title: 'Արևային կայանների ձեռք բերման վարկ EvocaPOWER',
-      description: 'Քո տան էլեկտրաէներգիան արևից, իսկ վարկը՝ Evoca-ից։ EvocaPOWER վարկատեսակը տրամադրվում է առանց կանխավճարի, գրավի և բանկ այցելելու անհրաժեշտության։',
+      title: t('loansPage.l4Title'),
+      description: t('loansPage.l4Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17552479364123/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'Մինչև 5 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'Մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույքից', value: 'Սկսած 0%-ից' }
+        { label: t('loansPage.amount'), value: 'Մինչև 5 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'Մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: 'Սկսած 0%-ից' }
       ]
     },
     {
       id: 5,
       category: 'Gravov',
-      title: 'Ոսկու գրավով (լոմբարդային) վարկ',
-      description: 'Ձևակերպե՛ք ոսկյա իրերի գրավով վարկեր Evocabank-ի մասնաճյուղերում հաշված րոպեների ընթացքում և ստացե՛ք վարկ ոսկու գնահատված արժեքի մինչև 150%-ի չափով։',
+      title: t('loansPage.l5Title'),
+      description: t('loansPage.l5Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142452902587/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 50 մլն. ֏' },
-        { label: 'Ժամկետ', value: '3-60 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 15.5%-ից' },
-        { label: 'Վարկ / գրավ', value: 'մինչև 150%' }
+        { label: t('loansPage.amount'), value: 'մինչև 50 մլն. ֏' },
+        { label: t('loansPage.term'), value: '3-60 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 15.5%-ից' },
+        { label: t('loansPage.loanToValue'), value: 'մինչև 150%' }
       ]
     },
     {
       id: 6,
       category: 'Aparanik',
-      title: 'Տեղում Ապառիկ',
-      description: 'Ցանկանո՞ւմ ես ձեռք բերել քո նախընտրած ապրանքը կամ օգտվել ծառայությունից, բայց չես ցանկանում ամբողջ գումարը վճարել միանգամից։ Օգտվիր Evoca-ի տեղում ապառիկից։',
+      title: t('loansPage.l6Title'),
+      description: t('loansPage.l6Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16131174467985/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 5 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'Սկսած 0%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 5 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: 'Սկսած 0%-ից' }
       ]
     },
     {
       id: 7,
       category: 'Angrav',
-      title: 'Evoca աշխատավարձային փաթեթի շրջականակում տրամադրվող վարկ',
-      description: 'Աշխատավա՞րձ ես ստանում մեր բանկային քարտով և ունե՞ս ընթացիկ ծախսերի հետ կապված խնդիրներ. Evocabank-ը Ձեզ կտրամադրի շահավետ պայմաններով վարկ։',
+      title: t('loansPage.l7Title'),
+      description: t('loansPage.l7Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142653302177/415x261.jpg',
       stats: []
     },
     {
       id: 8,
       category: 'Mortgage',
-      title: 'Բնակարանային հիփոթեքային վարկեր Բանկի ռեսուրսով',
-      description: 'Ձեռք բերեք Ձեր նախընտրած բնակարանը հիփոթեքային վարկավորման միջոցով։',
+      title: t('loansPage.l8Title'),
+      description: t('loansPage.l8Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/1614244906092/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 80 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 13.2%' }
+        { label: t('loansPage.amount'), value: 'մինչև 80 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 240 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 13.2%' }
       ]
     },
     {
       id: 9,
       category: 'Online',
-      title: 'Action',
-      description: 'Action online վարկ կարող ես ստանալ EvocaTOUCH հավելվածի միջոցով՝ 24/7 ռեժիմով, ցանկացած վայրից և ցանկացած ժամի։',
+      title: t('loansPage.l9Title'),
+      description: t('loansPage.l9Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16994456305602/415x261.png',
       stats: [
-        { label: 'Սահմանաչափ', value: 'մինչև 10 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տարեկան անվանական տոկոսադրույք', value: 'սկսած 18%-ից' }
+        { label: t('loansPage.limit'), value: 'մինչև 10 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 18%-ից' }
       ]
     },
     {
       id: 10,
       category: 'Mortgage',
-      title: 'Հիփոթեքային վարկ ԼՂ-ից բռնի տեղահանված ընտանիքներին',
-      description: 'Evocabank-ը միշտ ձեր կողքին է։ Առաջարկում ենք հատուկ պայմաններով հիփոթեքային վարկեր Լեռնային Ղարաբաղից բռնի տեղահանված ընտանիքներին:',
+      title: t('loansPage.l10Title'),
+      description: t('loansPage.l10Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17364209867562/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 55 մլն ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 120 ամիս' },
-        { label: 'Տոկոսադրույք', value: '13%' }
+        { label: t('loansPage.amount'), value: 'մինչև 55 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 120 ամիս' },
+        { label: t('loansPage.rate'), value: '13%' }
       ]
     },
     {
       id: 11,
       category: 'Mortgage',
-      title: 'Հողամասի ձեռքբերման վարկ',
-      description: 'Փնտրո՞ւմ ես հողատարածք՝ քո երազանքների տունը կառուցելու, հանգստի գոտի ստեղծելու կամ այլ նպատակների համար։ Դու արդեն գտել ես այն։',
+      title: t('loansPage.l11Title'),
+      description: t('loansPage.l11Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17421922764367/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 80 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 14%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 80 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 240 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 14%-ից' }
       ]
     },
     {
       id: 12,
       category: 'Mortgage',
-      title: 'Միկրովերանորոգման վարկ Բանկի ռեսուրսներով',
-      description: 'Պլանավորո՞ւմ ես բնակարանի վերանորոգում։ Ստացիր Evocabank-ի միկրովերանորոգման վարկ և օգտվիր պետական սուբսիդավորման հնարավորությունից։',
+      title: t('loansPage.l12Title'),
+      description: t('loansPage.l12Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17461652642369/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 5 մլն. ֏' },
-        { label: 'Ժամկետ', value: '60 ամիս' },
-        { label: 'Տոկոսադրույք', value: '17%' }
+        { label: t('loansPage.amount'), value: 'մինչև 5 մլն. ֏' },
+        { label: t('loansPage.term'), value: '60 ամիս' },
+        { label: t('loansPage.rate'), value: '17%' }
       ]
     },
     {
       id: 13,
       category: 'Auto',
-      title: 'Ֆիզիկական անձանց տրանսպորտային միջոցների լիզինգ',
-      description: 'Ձեռք բեր քո երազանքների մեքենան Evocabank-ի լիզինգի միջոցով՝ ճկուն պայմաններով և մատչելի գնով:',
+      title: t('loansPage.l13Title'),
+      description: t('loansPage.l13Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17764888992084/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'Մինչև 50 մլն ֏' },
-        { label: 'Ժամկետ', value: 'Մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույքից', value: 'Սկսած 14%-ից' }
+        { label: t('loansPage.amount'), value: 'Մինչև 50 մլն ֏' },
+        { label: t('loansPage.term'), value: 'Մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: 'Սկսած 14%-ից' }
       ]
     },
     {
       id: 14,
       category: 'Online',
-      title: 'Վճարային քարտով օվերդրաֆտ (վարկային քարտ)',
-      description: 'Ունես չնախատեսված ծախսե՞ր. Evocabank-ի Online Օվերդրաֆտը լավագույն կարճաժամկետ լուծումն է: 24/7 հասանելիություն և առանց փաստաթղթաշրջանառության:',
+      title: t('loansPage.l14Title'),
+      description: t('loansPage.l14Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16947885698869/415x261.png',
       stats: [
-        { label: 'Սահմանաչափ', value: 'մինչև 10 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: '36 ամիս' },
-        { label: 'Տարեկան անվանական տոկոսադրույք', value: 'սկսած 16%-ից' }
+        { label: t('loansPage.limit'), value: 'մինչև 10 մլն ֏' },
+        { label: t('loansPage.term'), value: '36 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 16%-ից' }
       ]
     },
     {
       id: 15,
       category: 'Gravov',
-      title: 'Անհատական վարկ «Ներդրումային»',
-      description: 'Ոչ թե վարկ, այլ ներդրում․ գիտեի՞ր, որ Evoca-ի միջոցով դու կարող ես ձեռք բերել անշարժ կամ շարժական գույք արտերկրում և ստանալ լրացուցիչ եկամուտներ։',
+      title: t('loansPage.l15Title'),
+      description: t('loansPage.l15Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17364087555297/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 350 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: 'մինչև 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: '15%' }
+        { label: t('loansPage.amount'), value: 'մինչև 350 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 240 ամիս' },
+        { label: t('loansPage.rate'), value: '15%' }
       ]
     },
     {
       id: 16,
       category: 'Auto',
-      title: 'Ավտոկայանատեղիի ձեռքբերման վարկ',
-      description: 'Evocabank-ի նոր վարկատեսակով վերջապես կարող ես ձեռք բերել սեփական ավտոկայանատեղի և մոռանալ մեքենան կանգնեցնելու անհարմարությունների մասին:',
+      title: t('loansPage.l16Title'),
+      description: t('loansPage.l16Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17419413852954/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 8 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույք', value: '16%' }
+        { label: t('loansPage.amount'), value: 'մինչև 8 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: '16%' }
       ]
     },
     {
       id: 17,
       category: 'Angrav',
-      title: 'Հեծանիվի ձեռքբերման վարկ',
-      description: 'Evoca-ն տրամադրում է հեծանիվի ձեռքբերման վարկ մասնագիտական ուսումնական հաստատությունների ուսանողների և աշխատակիցների համար՝ պետական սուբսիդավորմամբ։',
+      title: t('loansPage.l17Title'),
+      description: t('loansPage.l17Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17701927362001/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'Մինչև 300,000 ֏' },
-        { label: 'Ժամկետ', value: 'Մինչև 36 ամիս' },
-        { label: 'Տոկոսադրույքից', value: 'Սկսած 16%-ից' },
-        { label: 'Պետության կողմից սուբսիդավորվող տոկոսադրույք', value: '16%' }
+        { label: t('loansPage.amount'), value: 'Մինչև 300,000 ֏' },
+        { label: t('loansPage.term'), value: 'Մինչև 36 ամիս' },
+        { label: t('loansPage.rate'), value: 'Սկսած 16%-ից' },
+        { label: t('loansPage.subsidizedRate'), value: '16%' }
       ]
     },
     {
       id: 18,
       category: 'Mortgage',
-      title: 'Ոչ ռեզիդենտ ֆիզ․ անձանց համար բնակարանային հիփոթեքային վարկ',
-      description: 'Ձեռք բեր քո երազանքների բնակարանը Evocabank-ի հիփոթեքային վարկավորման միջոցով։',
+      title: t('loansPage.l18Title'),
+      description: t('loansPage.l18Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17262174043684/415x261.png',
       stats: [
-        { label: 'Գումար (Համարժեք արտարժույթ)', value: 'մինչև 80 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 180 ամիս' },
-        { label: 'Տոկոսադրույք (Ֆիքսված)', value: 'սկսած 8.2%-ից' },
-        { label: 'Տոկոսադրույք (Լողացող)', value: 'սկսած 7.7%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 80 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 180 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 8.2%-ից' }
       ]
     },
     {
       id: 19,
       category: 'Angrav',
-      title: 'Վերանորոգման վարկ EvocaHOME',
-      description: 'Ցանկանո՞ւմ ես վերանորոգել բնակարանդ կամ պլանավորու՞մ ես գնել նոր կահույք։ Evoca-ի կողմից առաջարկվող նոր օվերդրաֆտի միջոցով դու կստեղծես քո երազանքների բնակարանը՝ ամենահարմար պայմաններով։',
+      title: t('loansPage.l19Title'),
+      description: t('loansPage.l19Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17198124761415/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 10 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույք', value: '16%' }
+        { label: t('loansPage.amount'), value: 'մինչև 10 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: '16%' }
       ]
     },
     {
       id: 20,
       category: 'Gravov',
-      title: 'Դրամական միջոցների գրավով ապահովված անհատական վարկ',
-      description: 'Ստացիր վարկ՝ գրավադրելով քո ավանդը կամ պարտատոմսը՝ արագ, հեշտ և առանց ավելորդ ձևակերպումների։',
+      title: t('loansPage.l20Title'),
+      description: t('loansPage.l20Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/1782886301331/415x261.jpg',
       stats: [
         { label: 'Սահմանաչափ (Ավանդի)', value: 'մինչև 95%' },
@@ -250,149 +250,146 @@ export default function AnhatVarker() {
     {
       id: 21,
       category: 'Mortgage',
-      title: 'Առևտրային հիփոթեքային վարկեր',
-      description: 'Բիզնեսն ընդլայնելու համար Ձեր ֆինանսական միջոցները բավարա՞ր չեն, եկե՛ք Evocabank։',
+      title: t('loansPage.l21Title'),
+      description: t('loansPage.l21Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142450609707/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 120 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 7.2%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 120 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 240 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 7.2%-ից' }
       ]
     },
     {
       id: 22,
       category: 'Mortgage',
-      title: 'ԱՀԸ-ի ծրագրով ձեռք բերման վարկեր',
-      description: 'Evocabank-ն առաջարկում է Ազգային հիփոթեքային ընկերության ծրագրի շրջանակներում տրամադրվող բնակարանային հիփոթեքային վարկեր։',
+      title: t('loansPage.l22Title'),
+      description: t('loansPage.l22Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142450957048/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 45 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 12%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 45 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 240 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 12%-ից' }
       ]
     },
     {
       id: 23,
       category: 'Mortgage',
-      title: 'ԱՀԸ-ի ծրագրով կառուցապատման վարկեր',
-      description: 'Կատարիր ներդրում քո բնակարանի էներգաարդյունավետ կառուցապատման մեջ և ստացիր հնարավորություն վճարել ավելի քիչ ծախսված էլեկտրաէներգիայի և գազի համար:',
+      title: t('loansPage.l23Title'),
+      description: t('loansPage.l23Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17265524369781/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 45 մլն. ֏' },
-        { label: 'Վարկի մարման ժամկետ', value: 'առավելագույնը 240 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 12.5%' }
+        { label: t('loansPage.amount'), value: 'մինչև 45 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'առավելագույնը 240 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 12.5%' }
       ]
     },
     {
       id: 24,
       category: 'Mortgage',
-      title: 'ԱՀԸ-ի ծրագրով վերանորոգման վարկեր',
-      description: 'Կազմակերպիր քո բնակարանի էներգաարդյունավետ վերանորոգումն Evocabank-ի հետ։',
+      title: t('loansPage.l24Title'),
+      description: t('loansPage.l24Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142533830767/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 15 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 84 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 12.5%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 15 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 84 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 12.5%-ից' }
       ]
     },
     {
       id: 25,
       category: 'Mortgage',
-      title: 'Հիփոթեքային վարկ «Երիտասարդ ընտանիքին՝ մատչելի բնակարան»',
-      description: 'Գնե՛ք Ձեր երազանքների բնակարանն Evocabank-ի օգնությամբ։ Մեզ հետ բնակարան գնելը հեշտ է, գործընթացն էլ՝ պարզեցված:',
+      title: t('loansPage.l25Title'),
+      description: t('loansPage.l25Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142451699164/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 27 մլն. ֏' },
-        { label: 'Վարկի մարման ժամկետը', value: 'մինչև 180 ամիս' },
-        { label: 'Սուբսիդավորվող տոկոս', value: '2-ից - 4%' },
-        { label: 'Տոկոսադրույք', value: '6.9-ից - 7.9%' }
+        { label: t('loansPage.amount'), value: 'մինչև 27 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 180 ամիս' },
+        { label: t('loansPage.rate'), value: '6.9-ից - 7.9%' }
       ]
     },
     {
       id: 26,
       category: 'Online',
-      title: 'Visa Infinite վճարային քարտերով տրամադրվող վարկային սահմանաչափ',
-      description: 'Ստացե՛ք օվերդրաֆտ Evocabank-ից Visa միջազգային վճարային համակարգի ամենաբարձր դասի Visa Infinite քարտով և կունենաք բանալի` դեպի արտոնությունների մեծ աշխարհ:',
+      title: t('loansPage.l26Title'),
+      description: t('loansPage.l26Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142652333164/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 10 մլն. ֏' },
-        { label: 'Ժամկետ', value: '12-36 ամիս' },
-        { label: 'Տոկոսադրույք', value: '15%' },
-        { label: 'Արտոնյալ ժամանակահատված', value: 'Մինչև 45 օր' }
+        { label: t('loansPage.amount'), value: 'մինչև 10 մլն. ֏' },
+        { label: t('loansPage.term'), value: '12-36 ամիս' },
+        { label: t('loansPage.rate'), value: '15%' },
+        { label: t('loansPage.gracePeriod'), value: 'Մինչև 45 օր' }
       ]
     },
     {
       id: 27,
       category: 'Mortgage',
-      title: 'Հիփոթեքային վարկ Արցախի շրջաններից տեղահանված ընտանիքներին',
-      description: 'Evocabank-ը միշտ ձեր կողքին է. Առաջարկում ենք հատուկ պայմաններով հիփոթեքային վարկեր Ադրբեջանի կողմից 2020 թվականի սեպտեմբերի 27-ին սանձազերծված պատերազմի հետևանքով տեղահանված ընտանիքներին:',
+      title: t('loansPage.l27Title'),
+      description: t('loansPage.l27Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16690386016508/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 45 մլն ֏' },
-        { label: 'Վարկի մարման ժամկետ', value: 'մինչև 120 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 10%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 45 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 120 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 10%-ից' }
       ]
     },
     {
       id: 28,
       category: 'Mortgage',
-      title: 'Վերանորոգման հիփոթեքային վարկ Արցախից տեղահանված ընտանիքներին',
-      description: 'Evocabank-ը տրամադրում է հիփոթեքային վարկ՝ բնակարանի կամ բնակելի տան վերանորոգման համար։',
+      title: t('loansPage.l28Title'),
+      description: t('loansPage.l28Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17133596531389/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 10 մլն ֏' },
-        { label: 'Վարկի մարման ժամկետ', value: 'մինչև 60 ամիս' },
-        { label: 'Տոկոսադրույք', value: '13%' }
+        { label: t('loansPage.amount'), value: 'մինչև 10 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 60 ամիս' },
+        { label: t('loansPage.rate'), value: '13%' }
       ]
     },
     {
       id: 29,
       category: 'Angrav',
-      title: '«ՈՒՍԱՆՈՂԱԿԱՆ» սպառողական վարկ',
-      description: 'Նոր որակավորումների և մասնագիտացումների ժամանակն է, բայց ուսման վարձի վճարման խոչընդոտնե՞ր կան, Evocabank-ը կվճարի Ձեր փոխարեն։',
+      title: t('loansPage.l29Title'),
+      description: t('loansPage.l29Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16142452651138/415x261.jpg',
       stats: [
-        { label: 'Գումար', value: 'մինչև 4 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 120 ամիս' },
-        { label: 'Տոկոսադրույք', value: '9%' },
-        { label: 'Սուբսիդավորվող տոկոս', value: '2-ից - 3%' }
+        { label: t('loansPage.amount'), value: 'մինչև 4 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 120 ամիս' },
+        { label: t('loansPage.rate'), value: '9%' }
       ]
     },
     {
       id: 30,
       category: 'Mortgage',
-      title: 'Հիփոթեքային վարկեր ՀՀ սահմանամերձ և առանձին բնակավայրերում ընտանիքների բնակարանային մատչելիության ապահովման պետական աջակցության ծրագիր',
-      description: 'Evocabank-ը միշտ ձեր կողքին է. Առաջարկում ենք հատուկ պայմաններով հիփոթեքային վարկեր ՀՀ սահմանամերձ համայնքների բնակիչներին:',
+      title: t('loansPage.l30Title'),
+      description: t('loansPage.l30Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16696265771993/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 21 մլն ֏' },
-        { label: 'Վարկի մարման ժամկետ', value: 'մինչև 120 ամիս' },
-        { label: 'Տոկոսադրույք', value: '13%' }
+        { label: t('loansPage.amount'), value: 'մինչև 21 մլն ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 120 ամիս' },
+        { label: t('loansPage.rate'), value: '13%' }
       ]
     },
     {
       id: 31,
       category: 'Angrav',
-      title: 'Evolution',
-      description: 'Նոր որակավորումների և մասնագիտացումների ժամանակն է, բայց ուսման վարձի վճարման խոչընդոտնե՞ր կան, Evocabank-ը կվճարի քո փոխարեն։',
+      title: t('loansPage.l31Title'),
+      description: t('loansPage.l31Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/16644424027338/415x261.png',
       stats: [
-        { label: 'Գումար', value: 'մինչև 1 մլն. ֏' },
-        { label: 'Ժամկետ', value: 'մինչև 18 ամիս' },
-        { label: 'Տոկոսադրույք', value: 'սկսած 18%-ից' }
+        { label: t('loansPage.amount'), value: 'մինչև 1 մլն. ֏' },
+        { label: t('loansPage.term'), value: 'մինչև 18 ամիս' },
+        { label: t('loansPage.rate'), value: 'սկսած 18%-ից' }
       ]
     },
     {
       id: 32,
       category: 'Mortgage',
-      title: 'Հիփոթեքային վարկեր Զինծառայողներին',
-      description: 'Ձեռք բեր քո նոր բնակարանը ամենահարմար պայմաններով։ Հիփոթեքային վարկը տրամադրվում է պետական նպատակային ծրագրի շրջանակում։',
+      title: t('loansPage.l32Title'),
+      description: t('loansPage.l32Desc'),
       image: 'https://www.evoca.am/images-cache/loans/1/17129179540435/415x261.png',
       stats: [
-        { label: 'Սահմանաչափ', value: 'մինչև 25,65 մլն ֏' },
-        { label: 'Մարման ժամկետ', value: '120-240 ամիս' },
-        { label: 'Տարեկան անվանական տոկոսադրույք', value: '11-ից - 12.75%' },
-        { label: 'Սուբսիդավորվող տոկոսադրույք', value: '5%' }
+        { label: t('loansPage.limit'), value: 'մինչև 25,65 մլն ֏' },
+        { label: t('loansPage.term'), value: '120-240 ամիս' },
+        { label: t('loansPage.rate'), value: '11-ից - 12.75%' }
       ]
     }
   ];
@@ -410,13 +407,13 @@ export default function AnhatVarker() {
         <div className="bg-[#6400dc] text-white py-3 px-4 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-6 md:space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap scrollbar-none">
             <Link to="/loans" className="text-white border-b-2 border-white pb-1 cursor-pointer">
-              Վարկեր
+              {t('loansPage.tabLoans')}
             </Link>
             <Link to="/credit-history-and-score" className="text-white opacity-80 hover:opacity-100 cursor-pointer">
-              Վարկային պատմություն և սքոր
+              {t('loansPage.tabCreditHistory')}
             </Link>
             <Link to="/important-information" className="text-white opacity-80 hover:opacity-100 cursor-pointer">
-              Կարևոր տեղեկատվություն
+              {t('loansPage.tabImportant')}
             </Link>
           </div>
         </div>
@@ -424,21 +421,21 @@ export default function AnhatVarker() {
         {/* Breadcrumb & Main Title */}
         <main className="max-w-7xl mx-auto px-4 py-6 md:py-8">
           <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 text-left flex-wrap">
-            <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Վարկեր</span> &gt; <span className="text-gray-700 font-medium">Վարկեր</span>
+            <span>🏠</span> &gt; <span>{t('loansPage.breadcrumbIndividual')}</span> &gt; <span>{t('loansPage.tabLoans')}</span> &gt; <span className="text-gray-700 font-medium">{t('loansPage.tabLoans')}</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8 text-left">Վարկեր</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8 text-left">{t('loansPage.mainTitle')}</h1>
 
           {/* Filter Buttons */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8 md:mb-12">
             {[
-              { label: 'Բոլորը', key: 'All' },
-              { label: 'Գրավով ապահովված սպառողական վարկեր', key: 'Gravov' },
-              { label: 'Անգրավ սպառողական վարկեր', key: 'Angrav' },
-              { label: 'Հիփոթեքային վարկեր', key: 'Mortgage' },
-              { label: 'Ավտոմեքենաների ձեռքբերման ֆինանսավորում', key: 'Auto' },
-              { label: 'Ապառիկ', key: 'Aparanik' },
-              { label: 'Օնլայն վարկեր', key: 'Online' }
+              { label: t('loansPage.filterAll'), key: 'All' },
+              { label: t('loansPage.filterGravov'), key: 'Gravov' },
+              { label: t('loansPage.filterAngrav'), key: 'Angrav' },
+              { label: t('loansPage.filterMortgage'), key: 'Mortgage' },
+              { label: t('loansPage.filterAuto'), key: 'Auto' },
+              { label: t('loansPage.filterAparanik'), key: 'Aparanik' },
+              { label: t('loansPage.filterOnline'), key: 'Online' }
             ].map((tab) => (
               <button
                 key={tab.key}
@@ -501,21 +498,21 @@ export default function AnhatVarker() {
                         to="/loans/unsecured-consumer-loan" 
                         className="w-full sm:w-auto bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs px-6 py-3 rounded-full transition-all cursor-pointer inline-flex justify-center items-center"
                       >
-                        Մանրամասն &gt;
+                        {t('loansPage.detailsBtn')}
                       </Link>
                     ) : loan.id === 6 ? (
                       <Link 
                         to="/loans/8" 
                         className="w-full sm:w-auto bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs px-6 py-3 rounded-full transition-all cursor-pointer inline-flex justify-center items-center"
                       >
-                        Մանրամասն &gt;
+                        {t('loansPage.detailsBtn')}
                       </Link>
                     ) : (
                       <Link 
                         to={`/loans/${loan.id}`} 
                         className="w-full sm:w-auto bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs px-6 py-3 rounded-full transition-all cursor-pointer inline-flex justify-center items-center"
                       >
-                        Մանրամասն &gt;
+                        {t('loansPage.detailsBtn')}
                       </Link>
                     )}
                   </div>
