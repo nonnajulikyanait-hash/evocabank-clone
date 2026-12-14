@@ -1,8 +1,11 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function Inkaso() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -11,11 +14,17 @@ export default function Inkaso() {
         <main className="max-w-6xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Առևտրի ֆինանսավորում</span> &gt; <span className="text-gray-700 font-medium">Ինկասո</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('collectionPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('collectionPage.breadcrumb.tradeFinance')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('collectionPage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Ինկասո
+            {t('collectionPage.title')}
           </h1>
 
           <div className="flex gap-8 items-start mb-12">
@@ -29,34 +38,33 @@ export default function Inkaso() {
             {/* Հիմնական բովանդակություն */}
             <div className="flex-1 space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed w-full">
               <p className="text-gray-800 leading-relaxed">
-                Ինկասոն վճարումների ստացման և պարտքերի մարման արագ, պարզ ու արդյունավետ գործիք է:
+                {t('collectionPage.p1')}
               </p>
 
               <p className="text-gray-800 leading-relaxed">
-                Այն վաճառողի հանձնարարությունն է մեզ՝ մատակարարված ապրանքների փաստաթղթերը, վճարի դիմաց, փոխանցելու գնորդին: Ընդ որում, մենք վճարման որևէ պարտավորություն չենք ստանձնում, այլ կատարում ենք փաստաթղթերը փոխանցողի (միջնորդի) դեր:
+                {t('collectionPage.p2')}
               </p>
 
               <h3 className="text-sm sm:text-base font-bold text-[#6400dc] pt-2">
-                Ինկասոյի վճարման հիմնական ձևերն են՝
+                {t('collectionPage.formsTitle')}
               </h3>
 
               <ul className="list-disc pl-5 space-y-3 text-gray-700">
                 <li>
-                  <strong>Փաստաթղթեր՝ վճարման դիմաց (Documents Against Payment or D/P).</strong> փաստաթղթերը տրամադրում ենք գնորդին՝ միայն նրա կողմից ապրանքների դիմաց վճարելուց հետո:
+                  <strong>{t('collectionPage.dpBold')}</strong> {t('collectionPage.dpText')}
                 </li>
                 <li>
-                  <strong>Փաստաթղթեր՝ ակցեպտի դիմաց (Documents Against Acceptance or D/A).</strong> փաստաթղթերը տրամադրում ենք գնորդին՝ ապրանքների դիմաց հետագայում վճարելու պայմանով (վճարումների հետաձգման պարտավորագրի (մուրհակ) ակցեպտի դեպքում): Ինկասոյի այս ձևը կիրառվում է, երբ գնորդն ու վաճառողը պայմանավորվածություն ունեն վճարման հետաձգման վերաբերյալ:
+                  <strong>{t('collectionPage.daBold')}</strong> {t('collectionPage.daText')}
                 </li>
               </ul>
 
               <h2 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-wide pt-6 mb-4">
-                Սակագներ
+                {t('collectionPage.tariffsTitle')}
               </h2>
 
               <p className="text-gray-800 leading-relaxed">
-                Ինկասոյի գործառնությունների վերաբերյալ լրացուցիչ տեղեկություններ և խորհրդատվություն ստանալու համար կարող եք դիմել մեր Գլխամասային գրասենյակ՝ «Միջազգային և արտարժութային գործառնությունների» բաժին:
+                {t('collectionPage.tariffsDesc')}
               </p>
-
             </div>
           </div>
         </main>

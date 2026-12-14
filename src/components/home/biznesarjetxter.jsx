@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function BiznesArjetxter() {
+  const { t } = useTranslation();
   const [openSection, setOpenSection] = useState(null);
 
   const toggleSection = (index) => {
-    setOpenSection(openSection === index ? null : index);
+    setOpenSection((prev) => (prev === index ? null : index));
   };
 
   return (
@@ -17,11 +19,17 @@ export default function BiznesArjetxter() {
         <main className="max-w-6xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Արժեթղթերի շուկա</span> &gt; <span className="text-gray-700 font-medium">Ներդրումային ծառայություններ</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('businessSecuritiesPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('businessSecuritiesPage.breadcrumb.securitiesMarket')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('businessSecuritiesPage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Ներդրումային ծառայություններ
+            {t('businessSecuritiesPage.title')}
           </h1>
 
           <div className="flex gap-8 items-start mb-12">
@@ -35,66 +43,94 @@ export default function BiznesArjetxter() {
             {/* Հիմնական տեքստեր */}
             <div className="flex-1 space-y-6 text-xs md:text-sm text-gray-700 leading-relaxed w-full">
               <p className="text-sm sm:text-base text-gray-800 font-medium">
-                Բանկն իր հաճախորդներին ներդրումային ծառայություններ է մատուցում ինչպես տեղական, այնպես էլ՝ միջազգային շուկաներում: Բանկի կողմից առաջարկվող ծառայությունները հասանելի են իրավաբանական և ֆիզիկական անձ հանդիսացող հաճախորդներին:
+                {t('businessSecuritiesPage.intro')}
               </p>
 
               <div className="space-y-2 pt-2">
                 <h3 className="text-sm sm:text-base font-bold text-[#6400dc]">
-                  Ինչպե՞ս դառնալ հաճախորդ։
+                  {t('businessSecuritiesPage.howToBecomeClientTitle')}
                 </h3>
                 <p>
-                  Ներդրումային ծառայություններից օգտվելու համար անհրաժեշտ է Բանկում ունենալ ընթացիկ բանկային հաշիվ, որի բացման համար պահանջվող փաստաթղթերին կարող եք ծանոթանալ <span className="text-[#6400dc] font-bold underline cursor-pointer">այստեղ</span>:
+                  {t('businessSecuritiesPage.howToBecomeClientBefore')}{' '}
+                  <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                    {t('businessSecuritiesPage.hereLink')}
+                  </span>
+                  {t('businessSecuritiesPage.howToBecomeClientAfter')}
                 </p>
-                <p>
-                  Բրոքերային հաշվի բացման համար անհրաժեշտ է այցելել Բանկի գլխամասային գրասենյակ։
-                </p>
+                <p>{t('businessSecuritiesPage.brokerAccountNote')}</p>
               </div>
 
               <div className="space-y-1 bg-gray-50 p-4 sm:p-5 rounded-2xl border border-gray-100">
-                <p className="font-bold text-gray-900">Հասցե՝</p>
-                <p>Երևան, Հանրապետության 44/2</p>
-                <p className="font-bold text-gray-900 pt-2">Հետադարձ կապ՝</p>
-                <p>Հեռ.՝ 374 10 205555</p>
-                <p>Էլ․ հասցե՝ <a href="mailto:invest@evoca.am" className="text-[#6400dc] font-bold underline">invest@evoca.am</a></p>
+                <p className="font-bold text-gray-900">{t('businessSecuritiesPage.addressLabel')}</p>
+                <p>{t('businessSecuritiesPage.addressValue')}</p>
+                <p className="font-bold text-gray-900 pt-2">
+                  {t('businessSecuritiesPage.contactLabel')}
+                </p>
+                <p>{t('businessSecuritiesPage.phoneValue')}</p>
+                <p>
+                  {t('businessSecuritiesPage.emailLabel')}{' '}
+                  <a
+                    href="mailto:invest@evoca.am"
+                    className="text-[#6400dc] font-bold underline"
+                  >
+                    invest@evoca.am
+                  </a>
+                </p>
               </div>
 
               <div className="bg-purple-50/70 p-4 rounded-2xl border border-purple-100 text-gray-800 text-xs leading-relaxed">
-                <strong className="text-[#6400dc] font-bold">ՈՒՇԱԴՐՈՒԹՅՈՒՆ․</strong> Ֆինանսական շուկաներում գործարքների իրականացման հետ կապված <strong>ՌԻՍԿԸ ԿՐՈՒՄ Է ՀԱՃԱԽՈՐԴԸ:</strong> Բանկը <strong>ՉԻ ՓՈԽՀԱՏՈՒՑԵԼՈՒ</strong> հաճախորդի վնասները, եթե դրանք չեն պատճառվել Բանկի կողմից անբարեխիղճ վարքագծի արդյունքում։
+                <strong className="text-[#6400dc] font-bold">
+                  {t('businessSecuritiesPage.riskWarningLabel')}
+                </strong>{' '}
+                {t('businessSecuritiesPage.riskWarningBefore')}{' '}
+                <strong>{t('businessSecuritiesPage.riskWarningBold1')}</strong>{' '}
+                {t('businessSecuritiesPage.riskWarningMid')}{' '}
+                <strong>{t('businessSecuritiesPage.riskWarningBold2')}</strong>{' '}
+                {t('businessSecuritiesPage.riskWarningAfter')}
               </div>
 
               {/* Accordion Section */}
               <h2 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-wide pt-6 mb-4">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('businessSecuritiesPage.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
                 {/* Accordion 1 */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(1)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-xs sm:text-sm"
                   >
                     <span className="flex items-center gap-3">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 1 ? 'rotate-180' : ''}`}>
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 1 ? 'rotate-180' : ''
+                        }`}
+                      >
                         ▼
                       </span>
-                      Ներդրումային ծառայությունների մատուցման կանոններ
+                      {t('businessSecuritiesPage.acc1.title')}
                     </span>
                   </button>
 
                   {openSection === 1 && (
                     <div className="p-4 sm:p-6 border-t border-gray-100 text-xs md:text-sm text-gray-700 space-y-4 bg-gray-50/50">
                       <div>
-                        <h4 className="font-bold text-[#6400dc] mb-1">Արժեթղթերի շուկայում Բրոքերային ծառայությունների մատուցման կանոններ</h4>
+                        <h4 className="font-bold text-[#6400dc] mb-1">
+                          {t('businessSecuritiesPage.acc1.brokerageTitle')}
+                        </h4>
                         <p className="leading-relaxed text-gray-600">
-                          Այս կանոնները սահմանում են մեր հաճախորդների կողմից մեզ ներկայացված արժեթղթերով գործարքների կնքման պատվերների ընդունման/հաղորդման, հաճախորդների հետ կապի իրականացման, հաճախորդների հաշվին արժեթղթերով գործարքների կատարման կարգն ու պայմանները, ինչպես նաև տրամադրում գործառնությունների իրականացման հետ կապված հնարավոր ռիսկերի վերաբերյալ ընդհանրական տեղեկություններ: Կանոնները մշակված են Հայաստանի քաղաքացիական օրենսգրքին, «Արժեթղթերի շուկայի մասին» ՀՀ օրենքին, ՀՀ Կենտրոնական բանկի նորմատիվ և այլ իրավական ակտերին համապատասխան:
+                          {t('businessSecuritiesPage.acc1.brokerageDesc')}
                         </p>
                       </div>
 
                       <div>
-                        <h4 className="font-bold text-[#6400dc] mb-1">Արժեթղթերի Պահառության գործունեության կանոններ</h4>
+                        <h4 className="font-bold text-[#6400dc] mb-1">
+                          {t('businessSecuritiesPage.acc1.custodyTitle')}
+                        </h4>
                         <p className="leading-relaxed text-gray-600">
-                          Այս կանոնները սահմանում են արժեթղթերի հաշիվների հետ կատարվող գործառնությունների ցանկը, ծառայությունների մատուցման/կատարման կարգն ու պայմանները, պահառության հետ կապված հարաբերությունները, ինչպես նաև պահառուի աշխատանքների կանոնները: Կանոնները մշակված են Հայաստանի քաղաքացիական օրենսգրքին, «Արժեթղթերի շուկայի մասին» ՀՀ օրենքին և պահառության գործունեությունը կանոնակարգող իրավական այլ ակտերին (այդ թվում` Հայաստանի կենտրոնական դեպոզիտարիայի կանոնների պահանջներին) համապատասխան:
+                          {t('businessSecuritiesPage.acc1.custodyDesc')}
                         </p>
                       </div>
                     </div>
@@ -104,24 +140,29 @@ export default function BiznesArjetxter() {
                 {/* Accordion 2 */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(2)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-xs sm:text-sm"
                   >
                     <span className="flex items-center gap-3">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 2 ? 'rotate-180' : ''}`}>
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 2 ? 'rotate-180' : ''
+                        }`}
+                      >
                         ▼
                       </span>
-                      Ծառայությունների մատուցման սակագներ
+                      {t('businessSecuritiesPage.acc2.title')}
                     </span>
                   </button>
 
                   {openSection === 2 && (
                     <div className="p-4 sm:p-6 border-t border-gray-100 text-xs md:text-sm text-gray-700 space-y-2 bg-gray-50/50">
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - Տեղական և Ռուսական շուկաներում ծառայությունների մատուցման սակագներ
+                        - {t('businessSecuritiesPage.acc2.item1')}
                       </p>
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - Միջազգային շուկաներում ծառայությունների մատուցման սակագներ
+                        - {t('businessSecuritiesPage.acc2.item2')}
                       </p>
                     </div>
                   )}
@@ -130,36 +171,40 @@ export default function BiznesArjetxter() {
                 {/* Accordion 3 */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(3)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-xs sm:text-sm"
                   >
                     <span className="flex items-center gap-3">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 3 ? 'rotate-180' : ''}`}>
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 3 ? 'rotate-180' : ''
+                        }`}
+                      >
                         ▼
                       </span>
-                      Լրացուցիչ տեղեկատվություն
+                      {t('businessSecuritiesPage.acc3.title')}
                     </span>
                   </button>
 
                   {openSection === 3 && (
                     <div className="p-4 sm:p-6 border-t border-gray-100 text-xs md:text-sm text-gray-700 space-y-2 bg-gray-50/50">
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - «Արժեթղթերով գործարքներ կնքելու նպատակով պատվերների ընդունման և կատարման» ընթացակարգ
+                        - {t('businessSecuritiesPage.acc3.item1')}
                       </p>
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - «Շահերի բախման սահմանափակման» ընթացակարգ
+                        - {t('businessSecuritiesPage.acc3.item2')}
                       </p>
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - Ֆոնդային բորսաներ
+                        - {t('businessSecuritiesPage.acc3.item3')}
                       </p>
                       <p className="text-[#6400dc] font-bold cursor-pointer hover:underline">
-                        - Տեղեկացումներ հնարավոր ռիսկերի վերաբերյալ
+                        - {t('businessSecuritiesPage.acc3.item4')}
                       </p>
                     </div>
                   )}
                 </div>
               </div>
-
             </div>
           </div>
         </main>

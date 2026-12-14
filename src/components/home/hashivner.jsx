@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function Hashivner() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('metal'); // 'saving', 'opening', 'metal'
   const [openAccordions, setOpenAccordions] = useState({});
 
   const toggleAccordion = (index) => {
-    setOpenAccordions(prev => ({
+    setOpenAccordions((prev) => ({
       ...prev,
-      [index]: !prev[index]
+      [index]: !prev[index],
     }));
   };
 
@@ -22,23 +24,35 @@ export default function Hashivner() {
         {/* Purple Sub-bar #6400dc */}
         <div className="bg-[#6400dc] text-white py-3 px-4 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-6 sm:space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
-            <span 
-              onClick={() => setActiveTab('saving')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'saving' ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('saving')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'saving'
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Evoca խնայողական հաշիվ
+              {t('accountsPage.tabs.saving')}
             </span>
-            <span 
-              onClick={() => setActiveTab('opening')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'opening' ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('opening')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'opening'
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Հաշիվների բացում և սպասարկում
+              {t('accountsPage.tabs.opening')}
             </span>
-            <span 
-              onClick={() => setActiveTab('metal')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'metal' ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('metal')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'metal'
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Առարկայազուրկ մետաղական հաշիվներ
+              {t('accountsPage.tabs.metal')}
             </span>
           </div>
         </div>
@@ -48,23 +62,25 @@ export default function Hashivner() {
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             {/* Breadcrumbs */}
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Հաշիվներ</span> &gt; <span className="text-gray-700 font-medium">Առարկայազուրկ մետաղական հաշիվներ</span>
+              <span>🏠</span> {'>'} <span>{t('accountsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span>{t('accountsPage.breadcrumb.accounts')}</span> {'>'}{' '}
+              <span className="text-gray-700 font-medium">{t('accountsPage.tabs.metal')}</span>
             </div>
 
             {/* Banner Section */}
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-10 md:mb-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Առարկայազուրկ մետաղական հաշիվներ
+                  {t('accountsPage.metal.title')}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  Առաջարկում ենք բացել առարկայազուրկ մետաղական հաշիվներ, որոնք նախատեսված են անկանխիկ ոսկու հաշվառման համար: Այս ցպահանջ հաշիվները հնարավորություն են ընձեռում խնայողություններ կատարել անկանխիկ ոսկով, ինչպես նաև ավելացնել դրանք՝ միջազգային շուկայում ոսկու գնի բարձրացման շնորհիվ:
+                  {t('accountsPage.metal.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/17092121924185/780x585.png" 
-                  alt="Առարկայազուրկ մետաղական հաշիվներ" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/17092121924185/780x585.png"
+                  alt={t('accountsPage.metal.title')}
                   className="rounded-xl md:rounded-2xl max-h-64 md:max-h-80 object-cover shadow-md w-full max-w-md"
                 />
               </div>
@@ -73,70 +89,64 @@ export default function Hashivner() {
             {/* Main Conditions Section */}
             <div className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed mb-16">
               <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900">
-                Հիմնական պայմաններ
+                {t('accountsPage.metal.conditionsTitle')}
               </h2>
 
               <ul className="space-y-4 pl-2">
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>
-                    Հաշիվներ ենք բացում ռեզիդենտ և ոչ ռեզիդենտ հաճախորդների համար, միայն 999.9 հարգի ոսկով, առանց նվազագույն մնացորդի պահանջի: Մեզ մոտ կարելի է գնել անկանխիկ ոսկի՝ սկսած 31 գրամից (ոսկու գնանշումը կատարվում է գրամով): Մեր կայքում հրապարակվում են ոսկու գնանշման օրական տվյալները, որոնք փոփոխվում են՝ կախված միջազգային շուկաներում ոսկու գնից:
-                  </span>
+                  <span>{t('accountsPage.metal.c1')}</span>
                 </li>
 
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>
-                    Հաշիվներում անկանխիկ ոսկին հաշվառում ենք դրամով` ՀՀ Կենտրոնական բանկի հայտարարած հաշվարկային գնով և կշռային (գրամային) արտահայտությամբ՝ 0.01 գրամ ճշտությամբ կամ տրոյական ունցիաներով՝ 0.001 տրոյական ունցիա ճշտությամբ (մեկ տրոյական ունցիան հավասար է 31.10348 գրամի):
-                  </span>
+                  <span>{t('accountsPage.metal.c2')}</span>
                 </li>
 
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>
-                    Մետաղական հաշիվ/ներ բացելիս ղեկավարվում ենք ՀՀ օրենսդրությամբ, ՀՀ Կենտրոնական բանկի նորմատիվ ակտերով, որոշումներով, մեր ներքին իրավական ակտերով:
-                  </span>
+                  <span>{t('accountsPage.metal.c3')}</span>
                 </li>
 
                 <li className="space-y-2">
                   <div className="flex items-start gap-2">
                     <span className="text-[#6400dc] font-bold">•</span>
-                    <span className="font-bold text-[#6400dc]">Այս հաշիվներով կարող ենք իրականացնել հետևյալ գործառնությունները՝</span>
+                    <span className="font-bold text-[#6400dc]">{t('accountsPage.metal.opsTitle')}</span>
                   </div>
                   <ul className="space-y-2 pl-6">
                     <li className="flex items-start gap-2">
                       <span className="text-gray-400 font-bold">-</span>
-                      <span>հաշվի համալրում՝ բանկից անկանխիկ ոսկի գնելու և այն հաշվին մուտքագրելու, ինչպես նաև ձեր կամ այլ անձի՝ նույն բանկում կամ այլ բանկում առկա մետաղական հաշվից անկանխիկ ոսկի փոխանցելու միջոցով,</span>
+                      <span>{t('accountsPage.metal.opsTopUp')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-gray-400 font-bold">-</span>
-                      <span>հաշվի ելքագրում՝ հաշվին առկա անկանխիկ ոսկին բանկին վաճառելու, ինչպես նաև ձեր կամ այլ անձի՝ նույն բանկում կամ այլ բանկում առկա մետաղական հաշվին անկանխիկ ոսկի փոխանցելու միջոցով:</span>
+                      <span>{t('accountsPage.metal.opsWithdraw')}</span>
                     </li>
                   </ul>
                 </li>
 
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>Մետաղական հաշիվները կարող են գրավադրվել:</span>
+                  <span>{t('accountsPage.metal.c5')}</span>
                 </li>
 
                 <li className="space-y-2">
                   <div className="flex items-start gap-2">
                     <span className="text-[#6400dc] font-bold">•</span>
-                    <span className="font-bold text-[#6400dc]">Հաշիվ բացելու համար անհրաժեշտ փաստաթղթերը՝</span>
+                    <span className="font-bold text-[#6400dc]">{t('accountsPage.metal.docsTitle')}</span>
                   </div>
                   <ul className="space-y-1 pl-6">
                     <li className="flex items-start gap-2">
                       <span className="text-gray-400 font-bold">-</span>
-                      <span>Դիմում՝ մեր ձևանմուշի համաձայն:</span>
+                      <span>{t('accountsPage.metal.doc1')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-gray-400 font-bold">-</span>
-                      <span>Անձնագիր և սոցիալական քարտ կամ այն չունենալու մասին տեղեկանք, կամ միայն նույնականացման քարտ:</span>
+                      <span>{t('accountsPage.metal.doc2')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-gray-400 font-bold">-</span>
-                      <span>Մեր պահանջով այլ փաստաթղթեր:</span>
+                      <span>{t('accountsPage.metal.doc3')}</span>
                     </li>
                   </ul>
                 </li>
@@ -144,7 +154,11 @@ export default function Hashivner() {
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
                   <span>
-                    Հաշիվներ բացելու համար կարող եք դիմել մեր Գլխամասային գրասենյակ և ցանկացած մասնաճյուղ: Մետաղական հաշիվների սպասարկման, գործառնությունների կատարման սակագներին և պայմաններին կարող եք ծանոթանալ <a href="#" className="text-[#6400dc] underline font-medium">այստեղ</a>:
+                    {t('accountsPage.metal.c7BeforeLink')}{' '}
+                    <a href="#" className="text-[#6400dc] underline font-medium">
+                      {t('accountsPage.here')}
+                    </a>
+                    {t('accountsPage.metal.c7AfterLink')}
                   </span>
                 </li>
               </ul>
@@ -152,13 +166,17 @@ export default function Hashivner() {
               {/* Extra Loans Note */}
               <div className="bg-purple-50 p-5 rounded-2xl border border-purple-100 my-6">
                 <p>
-                  Evocabank-ում նաև կարող եք ձեռք բերել ոսկու գրավով վարկեր՝ ամենահարմար պայմաններով։ <a href="#" className="text-[#6400dc] font-bold underline">Ոսկու գրավով վարկը</a> տրամադրվում է ոսկյա իրերի գրավադրմամբ անձնական, ընտանեկան, տնային կամ այլ օգտագործման համար նախատեսված, ձեռնարկատիրական գործունեության հետ չկապված, ապրանքների (աշխատանքների, ծառայությունների) պատվիրման կամ ձեռքբերման նպատակով:
+                  {t('accountsPage.metal.goldLoanBeforeLink')}{' '}
+                  <a href="#" className="text-[#6400dc] font-bold underline">
+                    {t('accountsPage.metal.goldLoanLinkText')}
+                  </a>{' '}
+                  {t('accountsPage.metal.goldLoanAfterLink')}
                 </p>
               </div>
 
               {/* Warning Notice */}
               <div className="bg-red-50 p-4 rounded-xl border-l-4 border-red-500 text-red-700 font-semibold text-xs md:text-sm">
-                Ուշադրություն։ Ավանդների հատուցումը երաշխավորող հիմնադրամը չի հատուցում մետաղական հաշիվները:
+                {t('accountsPage.metal.warning')}
               </div>
             </div>
 
@@ -168,22 +186,24 @@ export default function Hashivner() {
           /* ================= ՀԱՇԻՎՆԵՐԻ ԲԱՑՈՒՄ ԵՎ ՍՊԱՍԱՐԿՈՒՄ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Հաշիվներ</span> &gt; <span className="text-gray-700 font-medium">Հաշիվների բացում և սպասարկում</span>
+              <span>🏠</span> {'>'} <span>{t('accountsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span>{t('accountsPage.breadcrumb.accounts')}</span> {'>'}{' '}
+              <span className="text-gray-700 font-medium">{t('accountsPage.tabs.opening')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-10 md:mb-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Հաշիվների բացում և սպասարկում
+                  {t('accountsPage.opening.title')}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  Առաջարկում ենք բացել դրամային և արտարժութային ընթացիկ բանկային հաշիվներ, որոնց սպասարկումն իրականացնում ենք մեր սակագների համաձայն: Մեզ մոտ հաշիվներ կարող են բացել Հայաստանի ռեզիդենտ և ոչ ռեզիդենտ ֆիզիկական անձիք:
+                  {t('accountsPage.opening.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16111691720299/780x585.jpg" 
-                  alt="Հաշիվների բացում և սպասարկում" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16111691720299/780x585.jpg"
+                  alt={t('accountsPage.opening.title')}
                   className="rounded-xl md:rounded-2xl max-h-64 md:max-h-80 object-cover shadow-md w-full max-w-md"
                 />
               </div>
@@ -191,26 +211,32 @@ export default function Hashivner() {
 
             <div className="bg-purple-50 p-5 sm:p-6 rounded-2xl border border-purple-100 text-xs sm:text-sm text-gray-700 leading-relaxed mb-10">
               <p>
-                Մեր և ձեր պայմանագրային փոխհարաբերությունները կարգավորվում են <strong>ՀԱՄԱԼԻՐ ԲԱՆԿԱՅԻՆ ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐԻ ՄԱՏՈՒՑՄԱՆ ՊԱՅՄԱՆՆԵՐՈՎ</strong>, որը հրապարակային առաջարկ (օֆերտա) է և ձեր կողմից համարվում է ընդունված այն պահից, երբ առձեռն կամ հեռակառավարման համակարգերի միջոցով մեզ եք ներկայացնում պատշաճ լրացված և վավերացված՝ բանկային ծառայություններից օգտվելու հայտ/դիմում: Համալիր բանկային ծառայությունների մատուցման պայմաններին կարող եք ծանոթանալ <a href="#" className="text-[#6400dc] underline font-medium">այստեղ</a>:
+                {t('accountsPage.opening.offerBeforeBold')}{' '}
+                <strong>{t('accountsPage.opening.offerBold')}</strong>
+                {t('accountsPage.opening.offerAfterBold')}{' '}
+                <a href="#" className="text-[#6400dc] underline font-medium">
+                  {t('accountsPage.here')}
+                </a>
+                {t('accountsPage.opening.offerEnd')}
               </p>
             </div>
 
             <div className="relative rounded-2xl md:rounded-[32px] overflow-hidden mb-12 shadow-md">
-              <img 
-                src="https://www.evoca.am/images-cache/menu/1/16111710051163/1920x530.jpg" 
-                alt="Հաշիվներ բացելու նպատակով" 
+              <img
+                src="https://www.evoca.am/images-cache/menu/1/16111710051163/1920x530.jpg"
+                alt={t('accountsPage.opening.branchBanner')}
                 className="w-full h-56 sm:h-64 md:h-80 object-cover"
               />
               <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-4 sm:p-6 text-center">
                 <h2 className="text-lg sm:text-xl md:text-3xl font-extrabold text-white max-w-3xl leading-snug">
-                  Հաշիվներ բացելու նպատակով կարող եք դիմել մեր Գլխամասային գրասենյակ կամ ցանկացած մասնաճյուղ (բացառությամբ «Էրեբունի»-ի):
+                  {t('accountsPage.opening.branchBanner')}
                 </h2>
               </div>
             </div>
 
             <div className="space-y-6 mb-16">
               <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('accountsPage.opening.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
@@ -220,15 +246,17 @@ export default function Hashivner() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer text-xs sm:text-sm"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Անհրաժեշտ փաստաթղթեր
+                      <span className="text-[#6400dc]">⌄</span> {t('accountsPage.opening.acc1Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal shrink-0 ml-2">{openAccordions[0] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal shrink-0 ml-2">
+                      {openAccordions[0] ? t('accountsPage.close') : t('accountsPage.open')}
+                    </span>
                   </button>
                   {openAccordions[0] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-2 text-xs md:text-sm text-gray-700">
-                      <p>• Հաշվի բացման դիմում՝ մեր ձևանմուշի համաձայն:</p>
-                      <p>• Անձնագիր և սոցիալական քարտ կամ այն չունենալու մասին տեղեկանք, կամ միայն նույնականացման քարտ:</p>
-                      <p>• Մեր պահանջով այլ փաստաթղթեր:</p>
+                      <p>• {t('accountsPage.opening.acc1Item1')}</p>
+                      <p>• {t('accountsPage.opening.acc1Item2')}</p>
+                      <p>• {t('accountsPage.opening.acc1Item3')}</p>
                     </div>
                   )}
                 </div>
@@ -239,15 +267,17 @@ export default function Hashivner() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer text-xs sm:text-sm"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Հաշիվ բացելու ընթացակարգ
+                      <span className="text-[#6400dc]">⌄</span> {t('accountsPage.opening.acc2Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal shrink-0 ml-2">{openAccordions[1] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal shrink-0 ml-2">
+                      {openAccordions[1] ? t('accountsPage.close') : t('accountsPage.open')}
+                    </span>
                   </button>
                   {openAccordions[1] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-2 text-xs md:text-sm text-gray-700 leading-relaxed">
-                      <p>• Ընթացիկ հաշիվ կարող եք բացել դրամով, դոլարով, եվրոյով, ռուբլով, կանադական դոլարով, ֆրանկով և ֆունտ ստեռլինգով:</p>
-                      <p>• Նախքան հաշվի բացումը մեր աշխատակիցները ձեզ տեղեկացնում են հաշիվների բացման ու սպասարկման պայմանների մասին:</p>
-                      <p>• Ներկայացված փաստաթղթերի իսկությունն ու վավերականությունը ստուգելուց հետո ձեզ հետ կնքում ենք պայմանագիրը:</p>
+                      <p>• {t('accountsPage.opening.acc2Item1')}</p>
+                      <p>• {t('accountsPage.opening.acc2Item2')}</p>
+                      <p>• {t('accountsPage.opening.acc2Item3')}</p>
                     </div>
                   )}
                 </div>
@@ -260,31 +290,31 @@ export default function Hashivner() {
           /* ================= EVOCA ԽՆԱՅՈՂԱԿԱՆ ՀԱՇԻՎ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Հաշիվներ</span> &gt; <span className="text-gray-700 font-medium">Evoca խնայողական հաշիվ</span>
+              <span>🏠</span> {'>'} <span>{t('accountsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span>{t('accountsPage.breadcrumb.accounts')}</span> {'>'}{' '}
+              <span className="text-gray-700 font-medium">{t('accountsPage.tabs.saving')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-10 md:mb-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Evoca խնայողական հաշիվ
+                  {t('accountsPage.saving.title')}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  Ստացիր եկամուտ՝ պարզապես գումարդ պահելով խնայողական հաշվիդ վրա։
+                  {t('accountsPage.saving.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/17906902726456/780x585.png" 
-                  alt="Evoca խնայողական հաշիվ" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/17906902726456/780x585.png"
+                  alt={t('accountsPage.saving.title')}
                   className="rounded-xl md:rounded-2xl max-h-64 md:max-h-80 object-cover shadow-md w-full max-w-md"
                 />
               </div>
             </div>
 
             <div className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed mb-12">
-              <p>
-                Գումարդ ավելանա՞, թե՞ միշտ հասանելի մնա։ Այլևս պետք չէ ընտրել։ Evoca խնայողական հաշվի միջոցով կարող ես միաժամանակ և՛ խնայել, և՛ ավելացնել գումարդ, և՛ անհրաժեշտ պահին ունենալ դրա հասանելիությունը։
-              </p>
+              <p>{t('accountsPage.saving.desc')}</p>
             </div>
 
             <EvocaOnlineMobile />

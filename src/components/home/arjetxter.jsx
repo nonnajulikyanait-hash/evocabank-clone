@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function Arjetxter() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('investment'); // 'investment', 'bonds', 'hpd', 'repo', 'invest'
   const [openAccordions, setOpenAccordions] = useState({});
   const [openBondsAccordions, setOpenBondsAccordions] = useState({});
@@ -16,41 +18,41 @@ export default function Arjetxter() {
 
   const faqList = [
     {
-      question: "Ի՞նչ է բաժնետոմսը։",
-      answer: "Բաժնետոմսը ընկերության սեփականության մասնաբաժին ներկայացնող արժեթուղթ է։ Բաժնետոմս գնելիս՝ ներդրողը դառնում է տվյալ ընկերության մասնակի սեփականատեր և կարող է շահույթ ստանալ բաժնետոմսի գնի աճից կամ ընկերության կողմից վճարվող դիվիդենտներից։ Բաժնետոմսերի արժեքը կարող է փոփոխվել՝ շուկայական պահանջարկից, ընկերության արդյունքներից և տնտեսական պայմաններից կախված։"
+      question: t('securitiesPage.invest.faq.q1'),
+      answer: t('securitiesPage.invest.faq.a1'),
     },
     {
-      question: "Ի՞նչ է պարտատոմսը։",
-      answer: "Պարտատոմսը պարտքային արժեթուղթ է։ Այն գնելիս` փաստացի գումար ես տրամադրում ընկերությանը կամ պետությանը որոշակի ժամկետով և դրա դիմաց ստանում ես կանխատեսելի տոկոսային եկամուտ։"
+      question: t('securitiesPage.invest.faq.q2'),
+      answer: t('securitiesPage.invest.faq.a2'),
     },
     {
-      question: "Ի՞նչ է ETF-ը։",
-      answer: "ETF-ը (Exchange Traded Fund) ներդրումային ֆոնդ է, որը վաճառվում և գնվում է բորսայում սովորական բաժնետոմսի նման։ Այն սովորաբար միավորում է բազմաթիվ ակտիվներ մեկ գործիքի մեջ, օրինակ՝ բաժնետոմսեր, պարտատոմսեր կամ ամբողջ ինդեքս։"
+      question: t('securitiesPage.invest.faq.q3'),
+      answer: t('securitiesPage.invest.faq.a3'),
     },
     {
-      question: "Ո՞րն է տարբերությունը բաժնետոմսերի, պարտատոմսերի և ETF-ների միջև։",
-      answer: "Բաժնետոմսը կապվում է մեկ ընկերության հետ և սովորաբար ունի ավելի բարձր եկամտաբերության, բայց նաև ավելի բարձր ռիսկի պոտենցիալ։\nՊարտատոմսը սովորաբար ավելի կայուն գործիք է և կարող է ապահովել կանխատեսելի տոկոսային եկամուտ։\nETF-ը թույլ է տալիս մեկ գործիքի միջոցով ներդրում կատարել միանգամից բազմաթիվ ակտիվներում, ինչը հաճախ օգնում է դիվերսիֆիկացնել ռիսկը։"
-    }
+      question: t('securitiesPage.invest.faq.q4'),
+      answer: t('securitiesPage.invest.faq.a4'),
+    },
   ];
 
   const toggleAccordion = (index) => {
-    setOpenAccordions(prev => ({
+    setOpenAccordions((prev) => ({
       ...prev,
-      [index]: !prev[index]
+      [index]: !prev[index],
     }));
   };
 
   const toggleBondsAccordion = (index) => {
-    setOpenBondsAccordions(prev => ({
+    setOpenBondsAccordions((prev) => ({
       ...prev,
-      [index]: !prev[index]
+      [index]: !prev[index],
     }));
   };
 
   const toggleHpdAccordion = (index) => {
-    setOpenHpdAccordions(prev => ({
+    setOpenHpdAccordions((prev) => ({
       ...prev,
-      [index]: !prev[index]
+      [index]: !prev[index],
     }));
   };
 
@@ -62,35 +64,45 @@ export default function Arjetxter() {
         {/* Purple Sub-bar #6400dc */}
         <div className="bg-[#6400dc] text-white py-3 px-4 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-6 md:space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap scrollbar-none">
-            <span 
-              onClick={() => setActiveTab('investment')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'investment' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('investment')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'investment' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Ներդրումային ծառայություններ
+              {t('securitiesPage.tabs.investment')}
             </span>
-            <span 
-              onClick={() => setActiveTab('bonds')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'bonds' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('bonds')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'bonds' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Պարտատոմսեր
+              {t('securitiesPage.tabs.bonds')}
             </span>
-            <span 
-              onClick={() => setActiveTab('hpd')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'hpd' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('hpd')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'hpd' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              ՀՊԴ ծառայություններ
+              {t('securitiesPage.tabs.hpd')}
             </span>
-            <span 
-              onClick={() => setActiveTab('repo')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'repo' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('repo')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'repo' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Ռեպո/Հակադարձ Ռեպո գործարքներ
+              {t('securitiesPage.tabs.repo')}
             </span>
-            <span 
-              onClick={() => setActiveTab('invest')} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'invest' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => setActiveTab('invest')}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'invest' ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              EvocaINVEST
+              {t('securitiesPage.tabs.invest')}
             </span>
           </div>
         </div>
@@ -99,69 +111,79 @@ export default function Arjetxter() {
           /* ================= ՆԵՐԴՐՈՒՄԱՅԻՆ ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Արժեթղթեր</span> &gt; <span className="text-gray-700 font-medium">Ներդրումային ծառայություններ</span>
+              <span>🏠</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.individual')}</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.securities')}</span>
+              <span>/</span>
+              <span className="text-gray-700 font-medium">{t('securitiesPage.tabs.investment')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-8 md:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Ներդրումային ծառայություններ
+                  {t('securitiesPage.investment.title')}
                 </h1>
                 <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
-                  Evocabank-ն առաջարկում է ներդրումային ծառայություններ և տալիս եկամտի նոր աղբյուրների հնարավորություն՝ ձեր պահանջներին և ցանկություններին համապատասխան։
+                  {t('securitiesPage.investment.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16781890566687/780x585.jpg" 
-                  alt="Ներդրումային ծառայություններ" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16781890566687/780x585.jpg"
+                  alt={t('securitiesPage.investment.title')}
                   className="rounded-2xl max-h-60 sm:max-h-80 object-cover shadow-md w-full md:w-auto"
                 />
               </div>
             </div>
 
             <div className="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed mb-10">
-              <p>
-                Բանկն իր հաճախորդներին ներդրումային ծառայություններ է մատուցում ինչպես տեղական, այնպես էլ՝ միջազգային շուկաներում: Բանկի կողմից առաջարկվող ծառայությունները հասանելի են իրավաբանական and ֆիզիկական անձ հանդիսացող հաճախորդներին:
-              </p>
+              <p>{t('securitiesPage.investment.p1')}</p>
             </div>
 
             <div className="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed mb-10">
               <h2 className="text-xl md:text-2xl font-black text-neutral-900">
-                Ինչպե՞ս դառնալ հաճախորդ։
+                {t('securitiesPage.investment.howToBecomeTitle')}
               </h2>
               <p>
-                Ներդրումային ծառայություններից օգտվելու համար անհրաժեշտ է Բանկում ունենալ ընթացիկ բանկային հաշիվ, որի բացման համար պահանջվող փաստաթղթերին կարող եք ծանոթանալ <a href="#" className="text-[#6400dc] underline font-medium">այստեղ</a>:
+                {t('securitiesPage.investment.howToP1BeforeLink')}{' '}
+                <a href="#" className="text-[#6400dc] underline font-medium">
+                  {t('securitiesPage.here')}
+                </a>
+                {t('securitiesPage.investment.howToP1AfterLink')}
               </p>
-              <p>
-                Բրոքերային հաշվի բացման համար անհրաժեշտ է այցելել Բանկի գլխամասային գրասենյակ։
-              </p>
+              <p>{t('securitiesPage.investment.howToP2')}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10 bg-purple-50 p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-purple-100 text-xs md:text-sm">
               <div className="space-y-2">
-                <h3 className="font-bold text-[#6400dc] text-base">Հասցե՝</h3>
-                <p className="text-gray-700">Երևան, Հանրապետության 44/2</p>
+                <h3 className="font-bold text-[#6400dc] text-base">{t('securitiesPage.investment.addressLabel')}</h3>
+                <p className="text-gray-700">{t('securitiesPage.investment.addressValue')}</p>
               </div>
               <div className="space-y-2">
-                <h3 className="font-bold text-[#6400dc] text-base">Հետադարձ կապ՝</h3>
+                <h3 className="font-bold text-[#6400dc] text-base">{t('securitiesPage.investment.contactLabel')}</h3>
                 <p className="text-gray-700">
-                  <strong>Հեռ.՝</strong> 374 33 777 453<br />
+                  <strong>{t('securitiesPage.investment.phoneLabel')}</strong> 374 33 777 453
+                  <br />
                   374 33 603 055
                 </p>
                 <p className="text-gray-700 pt-1">
-                  <strong>Էլ․ հասցե՝</strong> <a href="mailto:investsecurities@evoca.am" className="text-[#6400dc] underline">investsecurities@evoca.am</a>
+                  <strong>{t('securitiesPage.investment.emailLabel')}</strong>{' '}
+                  <a href="mailto:investsecurities@evoca.am" className="text-[#6400dc] underline">
+                    investsecurities@evoca.am
+                  </a>
                 </p>
               </div>
             </div>
 
             <div className="bg-red-50 p-4 sm:p-5 rounded-2xl border-l-4 border-red-500 text-red-700 font-semibold text-xs md:text-sm mb-12">
-              ՈՒՇԱԴՐՈՒԹՅՈՒՆ․ Ֆինանսական շուկաներում գործարքների իրականացման հետ կապված ՌԻՍԿԸ ԿՐՈՒՄ Է ՀԱՃԱԽՈՐԴԸ: Բանկը ՉԻ ՓՈԽՀԱՏՈՒՑԵԼՈՒ հաճախորդի վնասները, եթե դրանք չեն պատճառվել Բանկի կողմից անբարեխիղճ վարքագծի արդյունքում։
+              {t('securitiesPage.investment.riskWarning')}
             </div>
 
             <div className="space-y-6 mb-16">
               <h2 className="text-xl md:text-2xl font-black text-neutral-900">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('securitiesPage.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
@@ -171,16 +193,16 @@ export default function Arjetxter() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Ներդրումային ծառայությունների մատուցման կանոններ
+                      <span className="text-[#6400dc]">⌄</span> {t('securitiesPage.investment.acc1Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal">{openAccordions[0] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal">
+                      {openAccordions[0] ? t('securitiesPage.close') : t('securitiesPage.open')}
+                    </span>
                   </button>
                   {openAccordions[0] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-3 text-xs md:text-sm text-gray-700 leading-relaxed">
-                      <p className="font-bold text-[#6400dc]">Արժեթղթերի շուկայում Բրոքերային ծառայությունների մատուցման կանոններ</p>
-                      <p>
-                        Այս կանոնները սահմանում են մեր հաճախորդների կողմից մեզ ներկայացված արժեթղթերով գործարքների կնքման պատվերների ընդունման/հաղորդման, հաճախորդների հետ կապի իրականացման, հաճախորդների հաշվին արժեթղթերով գործարքների կատարման կարգն ու պայմանները:
-                      </p>
+                      <p className="font-bold text-[#6400dc]">{t('securitiesPage.investment.acc1Sub')}</p>
+                      <p>{t('securitiesPage.investment.acc1Body')}</p>
                     </div>
                   )}
                 </div>
@@ -191,14 +213,18 @@ export default function Arjetxter() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Ծառայությունների մատուցման սակագներ
+                      <span className="text-[#6400dc]">⌄</span> {t('securitiesPage.investment.acc2Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal">{openAccordions[1] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal">
+                      {openAccordions[1] ? t('securitiesPage.close') : t('securitiesPage.open')}
+                    </span>
                   </button>
                   {openAccordions[1] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-2 text-xs md:text-sm text-gray-700">
                       <p>
-                        <a href="#" className="text-[#6400dc] underline font-medium">Տեղական և Ռուսական շուկաներում ծառայությունների մատուցման սակագներ</a>
+                        <a href="#" className="text-[#6400dc] underline font-medium">
+                          {t('securitiesPage.investment.acc2Link')}
+                        </a>
                       </p>
                     </div>
                   )}
@@ -212,49 +238,51 @@ export default function Arjetxter() {
           /* ================= ՊԱՐՏԱՏՈՄՍԵՐ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Արժեթղթեր</span> &gt; <span className="text-gray-700 font-medium">Պարտատոմսեր</span>
+              <span>🏠</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.individual')}</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.securities')}</span>
+              <span>/</span>
+              <span className="text-gray-700 font-medium">{t('securitiesPage.tabs.bonds')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-8 md:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Պարտատոմսեր
+                  {t('securitiesPage.bonds.title')}
                 </h1>
                 <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
-                  Evocabank-ը հնարավորություն է տալիս ձեռք բերել պարտատոմսեր և ստանալ բարձր եկամուտներ։ Մենք ցանկանում ենք դառնալ Ձեր բարեկեցիկ ապագայի մի մասնիկը։
+                  {t('securitiesPage.bonds.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16783548543339/780x585.jpg" 
-                  alt="Պարտատոմսեր" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16783548543339/780x585.jpg"
+                  alt={t('securitiesPage.bonds.title')}
                   className="rounded-2xl max-h-60 sm:max-h-80 object-cover shadow-md w-full md:w-auto"
                 />
               </div>
             </div>
 
             <div className="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed mb-12">
-              <p>
-                Առաջին անգամ հայաստանյան ֆինանսական համակարգում Evocabank-ը, որպես նորարար և ժամանակակից Բանկ, իրականացրել է իր կողմից թողարկված պարտատոմսերի օնլայն տեղաբաշխում՝ EvocaTOUCH հավելվածի միջոցով։
-              </p>
-              <p>
-                Պարտատոմսերը պահանջված և բարձր եկամտաբեր ֆինանսական գործիքներ են: Դրանք ապահով են և ունեն մի շարք առավելություններ՝
-              </p>
+              <p>{t('securitiesPage.bonds.p1')}</p>
+              <p>{t('securitiesPage.bonds.p2')}</p>
               <ul className="space-y-2 pl-4">
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>Անվանական պարտատոմսերով ներգրավված դրամական միջոցները համարվում են երաշխավորված բանկային ավանդ և ՀՀ օրենսդրությամբ սահմանված չափերով երաշխավորված են «Ավանդների հատուցումը երաշխավորող հիմնադրամ»-ի կողմից:</span>
+                  <span>{t('securitiesPage.bonds.b1')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#6400dc] font-bold">•</span>
-                  <span>ՀՀ Ֆոնդային Բորսայում ցուցակված պարտատոմսերից ստացված եկամուտները ազատվում են եկամտային հարկից և ոչ ռեզիդենտի շահութահարկից՝ ապահովելով ավելի բարձր եկամտաբերություն:</span>
+                  <span>{t('securitiesPage.bonds.b2')}</span>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-6 mb-16">
               <h2 className="text-xl md:text-2xl font-black text-neutral-900">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('securitiesPage.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
@@ -264,32 +292,54 @@ export default function Arjetxter() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Պարտատոմսերի թողարկում
+                      <span className="text-[#6400dc]">⌄</span> {t('securitiesPage.bonds.acc1Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal">{openBondsAccordions[0] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal">
+                      {openBondsAccordions[0] ? t('securitiesPage.close') : t('securitiesPage.open')}
+                    </span>
                   </button>
                   {openBondsAccordions[0] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-4 text-xs md:text-sm text-gray-700">
-                      <p className="font-bold text-[#6400dc]">ԹՈՂԱՐԿՎԱԾ ՊԱՐՏԱՏՈՄՍԵՐԻ ՊԱՅՄԱՆՆԵՐ</p>
+                      <p className="font-bold text-[#6400dc]">{t('securitiesPage.bonds.tableTitle')}</p>
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse min-w-[450px]">
                           <thead>
                             <tr className="border-b border-gray-200 text-gray-500">
-                              <th className="py-2">Ցուցանիշ</th>
-                              <th className="py-2">ՀՀ դրամ</th>
-                              <th className="py-2">ԱՄՆ դոլար</th>
+                              <th className="py-2">{t('securitiesPage.bonds.colIndicator')}</th>
+                              <th className="py-2">{t('securitiesPage.bonds.colAmd')}</th>
+                              <th className="py-2">{t('securitiesPage.bonds.colUsd')}</th>
                             </tr>
                           </thead>
                           <tbody>
-                            <tr className="border-b border-gray-100"><td className="py-2 font-semibold">Անվանական արժեք</td><td>10,000 ՀՀ դրամ</td><td>100 ԱՄՆ դոլար</td></tr>
-                            <tr className="border-b border-gray-100"><td className="py-2 font-semibold">Ընդհանուր ծավալ</td><td>3,000,000,000 ՀՀ դրամ</td><td>15,000,000 ԱՄՆ դոլար</td></tr>
-                            <tr className="border-b border-gray-100"><td className="py-2 font-semibold">Շրջանառության ժամկետ</td><td>36 ամիս</td><td>36 ամիս</td></tr>
-                            <tr className="border-b border-gray-100"><td className="py-2 font-semibold">Տարեկան տոկոսադրույք</td><td>10%</td><td>5%</td></tr>
-                            <tr className="border-b border-gray-100"><td className="py-2 font-semibold">Վճարման պարբերականություն</td><td>Եռամսյակային</td><td>Եռամսյակային</td></tr>
+                            <tr className="border-b border-gray-100">
+                              <td className="py-2 font-semibold">{t('securitiesPage.bonds.r1Label')}</td>
+                              <td>{t('securitiesPage.bonds.r1Amd')}</td>
+                              <td>{t('securitiesPage.bonds.r1Usd')}</td>
+                            </tr>
+                            <tr className="border-b border-gray-100">
+                              <td className="py-2 font-semibold">{t('securitiesPage.bonds.r2Label')}</td>
+                              <td>{t('securitiesPage.bonds.r2Amd')}</td>
+                              <td>{t('securitiesPage.bonds.r2Usd')}</td>
+                            </tr>
+                            <tr className="border-b border-gray-100">
+                              <td className="py-2 font-semibold">{t('securitiesPage.bonds.r3Label')}</td>
+                              <td>{t('securitiesPage.bonds.r3Val')}</td>
+                              <td>{t('securitiesPage.bonds.r3Val')}</td>
+                            </tr>
+                            <tr className="border-b border-gray-100">
+                              <td className="py-2 font-semibold">{t('securitiesPage.bonds.r4Label')}</td>
+                              <td>{t('securitiesPage.bonds.r4Amd')}</td>
+                              <td>{t('securitiesPage.bonds.r4Usd')}</td>
+                            </tr>
+                            <tr className="border-b border-gray-100">
+                              <td className="py-2 font-semibold">{t('securitiesPage.bonds.r5Label')}</td>
+                              <td>{t('securitiesPage.bonds.r5Val')}</td>
+                              <td>{t('securitiesPage.bonds.r5Val')}</td>
+                            </tr>
                           </tbody>
                         </table>
                       </div>
-                      <p className="text-gray-500 italic pt-2">Պարտատոմսերի ծրագրային ազդագիրը գրանցվել է ՀՀ ԿԲ նախագահի 03.07.2024թ-ի թիվ 1/254Ա որոշմամբ:</p>
+                      <p className="text-gray-500 italic pt-2">{t('securitiesPage.bonds.prospectusNote')}</p>
                     </div>
                   )}
                 </div>
@@ -300,19 +350,21 @@ export default function Arjetxter() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> Հաճախ տրվող հարցեր պարտատոմսերի մասին
+                      <span className="text-[#6400dc]">⌄</span> {t('securitiesPage.bonds.acc2Title')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal">{openBondsAccordions[1] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal">
+                      {openBondsAccordions[1] ? t('securitiesPage.close') : t('securitiesPage.open')}
+                    </span>
                   </button>
                   {openBondsAccordions[1] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed">
                       <div>
-                        <strong className="text-[#6400dc]">? Ի՞նչ է պարտատոմսը:</strong>
-                        <p className="pt-1">Պարտատոմսը պարտքային արժեթուղթ է, որը հավաստում է դրա տիրապետողի իրավունքը՝ ստանալու անվանական արժեքն ու տոկոսը։</p>
+                        <strong className="text-[#6400dc]">{t('securitiesPage.bonds.q1')}</strong>
+                        <p className="pt-1">{t('securitiesPage.bonds.a1')}</p>
                       </div>
                       <div>
-                        <strong className="text-[#6400dc]">? Պարտատոմսերը երաշխավորված են՞:</strong>
-                        <p className="pt-1">Այո՛, երաշխավորված են «Ավանդների հատուցումը երաշխավորող հիմնադրամի» կողմից:</p>
+                        <strong className="text-[#6400dc]">{t('securitiesPage.bonds.q2')}</strong>
+                        <p className="pt-1">{t('securitiesPage.bonds.a2')}</p>
                       </div>
                     </div>
                   )}
@@ -326,42 +378,42 @@ export default function Arjetxter() {
           /* ================= ՀՊԴ ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Արժեթղթեր</span> &gt; <span className="text-gray-700 font-medium">ՀԿԴ ծառայություններ</span>
+              <span>🏠</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.individual')}</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.securities')}</span>
+              <span>/</span>
+              <span className="text-gray-700 font-medium">{t('securitiesPage.hpd.crumbLabel')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-8 md:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Հայաստանի կենտրոնական դեպոզիտարիայի (ՀԿԴ) ծառայություններ
+                  {t('securitiesPage.hpd.title')}
                 </h1>
                 <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
-                  Evocabank-ը հանդիսանում է ՀՀ Կենտրոնական Դեպոզիտարիայի Հաշվի Օպերատոր՝ միջնորդավորելով ՀՀ Կենտրոնական Դեպոզիտարիայի կողմից մատուցվող ռեեստրավարման և արժեթղթերի պահառության հետ կապված բոլոր ծառայությունները:
+                  {t('securitiesPage.hpd.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16783474498811/780x585.jpg" 
-                  alt="ՀԿԴ ծառայություններ" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16783474498811/780x585.jpg"
+                  alt={t('securitiesPage.hpd.title')}
                   className="rounded-2xl max-h-60 sm:max-h-80 object-cover shadow-md w-full md:w-auto"
                 />
               </div>
             </div>
 
             <div className="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed mb-12">
-              <p>
-                ՀՀ Կենտրոնական Դեպոզիտարիան հաճախորդների սպասարկումը իրականացնում է բացառապես Հաշվի Օպերատորների միջնորդությամբ:
-              </p>
-              <p>
-                Հաշվի Օպերատորը ՀՀ Կենտրոնական Դեպոզիտարիայի հետ կնքած պայմանագրի հիման վրա միջնորդավորում է ՀՀ Կենտրոնական Դեպոզիտարիայի կողմից մատուցվող ծառայությունները:
-              </p>
-              <p>
-                Evocabank-ը, որպես ՀՀ Կենտրոնական Դեպոզիտարիայի Հաշվի Օպերատոր և կարգավորվող շուկայի հաշվարկային համակարգի անդամ (ԿՇՀՀԱ), մատուցում է ռեեստրավարման և պահառության ծառայություններ՝ ապահովելով դրանց մատուցումը ինչպես Բանկի Գլխամասային գրասենյակում, այնպես էլ՝ մասնաճյուղերում։
-              </p>
+              <p>{t('securitiesPage.hpd.p1')}</p>
+              <p>{t('securitiesPage.hpd.p2')}</p>
+              <p>{t('securitiesPage.hpd.p3')}</p>
             </div>
 
             <div className="space-y-6 mb-16">
               <h2 className="text-xl md:text-2xl font-black text-neutral-900">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('securitiesPage.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
@@ -371,17 +423,23 @@ export default function Arjetxter() {
                     className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[#6400dc]">⌄</span> ՀԿԴ ծառայությունների միջնորդավորման սակագներ և կանոններ
+                      <span className="text-[#6400dc]">⌄</span> {t('securitiesPage.hpd.accTitle')}
                     </span>
-                    <span className="text-xs text-gray-400 font-normal">{openHpdAccordions[0] ? 'Փակել' : 'Բացել'}</span>
+                    <span className="text-xs text-gray-400 font-normal">
+                      {openHpdAccordions[0] ? t('securitiesPage.close') : t('securitiesPage.open')}
+                    </span>
                   </button>
                   {openHpdAccordions[0] && (
                     <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-2 text-xs md:text-sm text-gray-700">
                       <p>
-                        <a href="#" className="text-[#6400dc] underline font-medium">Հայաստանի կենտրոնական դեպոզիտարիայի կողմից մատուցվող ծառայությունների միջնորդավորման գործունեության սակագներ</a>
+                        <a href="#" className="text-[#6400dc] underline font-medium">
+                          {t('securitiesPage.hpd.tariffsLink')}
+                        </a>
                       </p>
                       <p>
-                        <a href="#" className="text-[#6400dc] underline font-medium">Հայաստանի կենտրոնական դեպոզիտարիայի կողմից մատուցվող ծառայությունների միջնորդավորման գործունեության կանոններ</a>
+                        <a href="#" className="text-[#6400dc] underline font-medium">
+                          {t('securitiesPage.hpd.rulesLink')}
+                        </a>
                       </p>
                     </div>
                   )}
@@ -395,37 +453,37 @@ export default function Arjetxter() {
           /* ================= ՌԵՊՈ/ՀԱԿԱԴԱՐՁ ՌԵՊՈ ԳՈՐԾԱՐՔՆԵՐ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Արժեթղթեր</span> &gt; <span className="text-gray-700 font-medium">Ռեպո/Հակադարձ Ռեպո գործարքներ</span>
+              <span>🏠</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.individual')}</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.securities')}</span>
+              <span>/</span>
+              <span className="text-gray-700 font-medium">{t('securitiesPage.tabs.repo')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-8 md:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  Ռեպո/Հակադարձ Ռեպո գործարքներ
+                  {t('securitiesPage.tabs.repo')}
                 </h1>
                 <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
-                  Կարճաժամկետ դրամական միջոցներ ներգրավելու և տեղաբաշխելու նպատակով Evocabank-ն իրականացնում է Ռեպո/Հակադարձ Ռեպո գործարքներ։ Ռեպո/Հակադարձ Ռեպո գործարքների շնորհիվ՝ Բանկը կատարում է կարճաժամկետ իրացվելիության կառավարում։
+                  {t('securitiesPage.repo.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16783548886405/780x585.jpg" 
-                  alt="Ռեպո/Հակադարձ Ռեպո գործարքներ" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16783548886405/780x585.jpg"
+                  alt={t('securitiesPage.tabs.repo')}
                   className="rounded-2xl max-h-60 sm:max-h-80 object-cover shadow-md w-full md:w-auto"
                 />
               </div>
             </div>
 
             <div className="space-y-4 text-xs md:text-sm text-gray-700 leading-relaxed mb-16">
-              <p>
-                Բանկը Ռեպո/Հակադարձ Ռեպո գործարքներ է կնքում բացառապես Հայաստանի Հանրապետության Կենտրոնական բանկի կողմից գրանցված և լիցենզավորված, մասնագիտացված ընկերությունների հետ (Բանկեր, Ներդրումային ընկերություններ, Ներդրումային ֆոնդեր, Վարկային կազմակերպություններ, Ապահովագրական ընկերություններ):
-              </p>
-              <p>
-                Գործարքները կնքվում են ՀՀ պետական գանձապետական և ԿԲ-ի կողմից թողարկված պարտատոմսերով, ինչպես նաև ՀՀ առևտրային բանկերի, վարկային կազմակերպությունների կողմից թողարկված և Հայաստանի Ֆոնդային Բորսայում ցուցակված այլ կորպորատիվ պարտատոմսերով:
-              </p>
-              <p>
-                Գործարքի հիմնական պայմանները որոշվում են երկկողմ բանակցությունների արդյունքում:
-              </p>
+              <p>{t('securitiesPage.repo.p1')}</p>
+              <p>{t('securitiesPage.repo.p2')}</p>
+              <p>{t('securitiesPage.repo.p3')}</p>
             </div>
 
             <EvocaOnlineMobile />
@@ -434,58 +492,82 @@ export default function Arjetxter() {
           /* ================= EVOCAINVEST ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span>Արժեթղթեր</span> &gt; <span className="text-gray-700 font-medium">EvocaINVEST</span>
+              <span>🏠</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.individual')}</span>
+              <span>/</span>
+              <span>{t('securitiesPage.breadcrumb.securities')}</span>
+              <span>/</span>
+              <span className="text-gray-700 font-medium">{t('securitiesPage.tabs.invest')}</span>
             </div>
 
             <div className="bg-[#f5efff] rounded-2xl md:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-8 md:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight">
-                  EvocaINVEST
+                  {t('securitiesPage.tabs.invest')}
                 </h1>
                 <p className="text-xs md:text-sm text-gray-700 leading-relaxed">
-                  EvocaINVEST-ի միջոցով Դուք կարող եք ներդրումներ կատարել և կառավարել Ձեր ակտիվները առցանց եղանակով։
+                  {t('securitiesPage.invest.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/16781890566687/780x585.jpg" 
-                  alt="EvocaINVEST" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/16781890566687/780x585.jpg"
+                  alt={t('securitiesPage.tabs.invest')}
                   className="rounded-2xl max-h-60 sm:max-h-80 object-cover shadow-md w-full md:w-auto"
                 />
               </div>
             </div>
 
-            {/* EvocaInvest Bottom Section (Անհրաժեշտ տեղեկատվություն, օգտակար նյութեր և ՀՏՀ) */}
+            {/* EvocaInvest Bottom Section */}
             <div className="py-5">
-              
-              {/* ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ */}
               <h2 className="text-xl md:text-2xl font-black text-[#6400dc] border-b-2 border-[#6400dc] pb-2 mb-6">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('securitiesPage.necessaryInfo')}
               </h2>
 
               {/* EvocaINVEST օգտակար նյութեր (Dropdown) */}
               <div className="mb-5 border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                <div 
+                <div
                   onClick={() => setOpenUseful(!openUseful)}
                   className="bg-gray-50 p-4 sm:p-5 cursor-pointer flex justify-between items-center text-[#6400dc] font-bold text-base sm:text-lg"
                 >
-                  <span>EvocaINVEST օգտակար նյութեր</span>
+                  <span>{t('securitiesPage.invest.usefulTitle')}</span>
                   <span>{openUseful ? '▲' : '▼'}</span>
                 </div>
 
                 {openUseful && (
                   <div className="p-5 flex flex-col gap-3 bg-white text-xs md:text-sm">
-                    <a href="https://www.youtube.com/watch?v=5kUF-3KueZ8&t=2s" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                      ▶ Տեսանյութ 1 (Դիտել YouTube-ում)
+                    <a
+                      href="https://www.youtube.com/watch?v=5kUF-3KueZ8&t=2s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      ▶ {t('securitiesPage.invest.v1')}
                     </a>
-                    <a href="https://www.youtube.com/watch?v=wax5BjEOAGQ&t=32s" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                      ▶ Տեսանյութ 2 (Դիտել YouTube-ում)
+                    <a
+                      href="https://www.youtube.com/watch?v=wax5BjEOAGQ&t=32s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      ▶ {t('securitiesPage.invest.v2')}
                     </a>
-                    <a href="https://www.youtube.com/watch?v=oxxOZXf2kPA&t=12s" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                      ▶ Տեսանյութ 3 (Դիտել YouTube-ում)
+                    <a
+                      href="https://www.youtube.com/watch?v=oxxOZXf2kPA&t=12s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      ▶ {t('securitiesPage.invest.v3')}
                     </a>
-                    <a href="https://www.youtube.com/watch?v=XCz2N5eicHs" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                      ▶ Տեսանյութ 4 (Դիտել YouTube-ում)
+                    <a
+                      href="https://www.youtube.com/watch?v=XCz2N5eicHs"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      ▶ {t('securitiesPage.invest.v4')}
                     </a>
                   </div>
                 )}
@@ -493,11 +575,11 @@ export default function Arjetxter() {
 
               {/* Հաճախ տրվող հարցեր */}
               <div className="mb-10 border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                <div 
+                <div
                   onClick={() => setOpenFaq(!openFaq)}
                   className="bg-gray-50 p-4 sm:p-5 cursor-pointer flex justify-between items-center text-[#6400dc] font-bold text-base sm:text-lg"
                 >
-                  <span>Հաճախ տրվող հարցեր</span>
+                  <span>{t('securitiesPage.invest.faqTitle')}</span>
                   <span>{openFaq ? '▲' : '▼'}</span>
                 </div>
 
@@ -505,7 +587,7 @@ export default function Arjetxter() {
                   <div className="bg-white">
                     {faqList.map((item, index) => (
                       <div key={index} className={index !== faqList.length - 1 ? 'border-b border-gray-200' : ''}>
-                        <div 
+                        <div
                           onClick={() => setActiveFaqIndex(activeFaqIndex === index ? null : index)}
                           className="p-4 sm:p-5 cursor-pointer flex justify-between items-center text-gray-700 font-semibold text-xs md:text-sm"
                         >
@@ -522,7 +604,6 @@ export default function Arjetxter() {
                   </div>
                 )}
               </div>
-
             </div>
 
             <EvocaOnlineMobile />

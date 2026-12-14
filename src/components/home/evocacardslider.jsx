@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
@@ -10,9 +11,9 @@ import 'swiper/css/navigation';
 const slidesData = [
   {
     id: 1,
-    title: 'Evoca Travel Card',
-    description: 'Այս քարտն իր բազմաթիվ առավելություններով կդառնա քո ճամփորդական անբաժան ընկերը',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide1.title',
+    descKey: 'slider.slide1.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#dadada]',
     textColor: 'text-gray-900',
     descColor: 'text-gray-700',
@@ -23,9 +24,9 @@ const slidesData = [
   },
   {
     id: 2,
-    title: 'Evoca Աշխատավարձային Նախագիծ',
-    description: 'Բեր աշխատավարձդ Evoca: Տար շատ ավելին...',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide2.title',
+    descKey: 'slider.slide2.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#6539aa]',
     textColor: 'text-white',
     descColor: 'text-gray-200',
@@ -35,9 +36,9 @@ const slidesData = [
   },
   {
     id: 3,
-    title: 'Կարճ հեռախոսահամար՝ 8444',
-    description: 'Բարի գալուստ, Evocabank։ Մենք սպասում ենք Ձեր զանգին․․․',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide3.title',
+    descKey: 'slider.slide3.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#000000]',
     textColor: 'text-white',
     descColor: 'text-gray-300',
@@ -48,9 +49,9 @@ const slidesData = [
   },
   {
     id: 4,
-    title: 'Visa Vision',
-    description: 'Ձեռք բեր Visa Vision քարտ քո նախընտրած գույնով, դիզայնով ու ոճով և օգտվիր բազմաթիվ առավելություններից',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide4.title',
+    descKey: 'slider.slide4.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#27292b]',
     textColor: 'text-white',
     descColor: 'text-gray-300',
@@ -61,9 +62,9 @@ const slidesData = [
   },
   {
     id: 5,
-    title: 'Visa Infinite',
-    description: 'Ձեռք բեր Visa վճարային համակարգի ամենաբարձր դասի քարտը հենց հիմա',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide5.title',
+    descKey: 'slider.slide5.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#000000]',
     textColor: 'text-white',
     descColor: 'text-gray-300',
@@ -74,9 +75,9 @@ const slidesData = [
   },
   {
     id: 6,
-    title: 'Հիփոթեքային վարկեր Evocabank-ում` ամենահարմար պայմաններով',
-    description: 'Ձե՛ռք բեր քո երազանքի բնակարանը` ցածր տոկոսադրույքով:',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide6.title',
+    descKey: 'slider.slide6.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#E4DFFF]',
     textColor: 'text-gray-900',
     descColor: 'text-gray-700',
@@ -86,9 +87,9 @@ const slidesData = [
   },
   {
     id: 7,
-    title: 'UnionPay Gold',
-    description: 'Ամբողջ աշխարհում քո արագ և հարմար վճարումների ուղեկիցը',
-    btnText: 'Իմանալ ավելին',
+    titleKey: 'slider.slide7.title',
+    descKey: 'slider.slide7.description',
+    btnKey: 'slider.learnMore',
     bgColor: 'bg-[#b6a44f]',
     textColor: 'text-white',
     descColor: 'text-gray-100',
@@ -99,9 +100,9 @@ const slidesData = [
   },
   {
     id: 8,
-    title: 'Օնլայն ավանդ EvocaTOUCH հավելվածով',
-    description: 'Դի’ր ավանդ Evocabank-ում` բարձր, շա՜տ բարձր տոկոսներով:',
-    btnText: 'Ծանոթանալ պայմաններին',
+    titleKey: 'slider.slide8.title',
+    descKey: 'slider.slide8.description',
+    btnKey: 'slider.seeTerms',
     bgColor: 'bg-[#FFDCFB]',
     textColor: 'text-gray-900',
     descColor: 'text-gray-800',
@@ -112,6 +113,7 @@ const slidesData = [
 ];
 
 export default function EvocaCardSlider() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -126,7 +128,7 @@ export default function EvocaCardSlider() {
     } else if (slide.path === '/norutyunner') {
       navigate('/norutyunner', { state: { openNewsId: slide.newsId } });
     } else if (slide.path === '/qarter') {
-      navigate('/qarter', { state: { cardTitle: slide.cardTitle || slide.title } });
+      navigate('/qarter', { state: { cardTitle: slide.cardTitle || t(slide.titleKey) } });
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -159,17 +161,17 @@ export default function EvocaCardSlider() {
                 
                 <div className="max-w-xl text-left space-y-4 md:space-y-6 z-10 w-full">
                   <h1 className={`text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight ${slide.textColor}`}>
-                    {slide.title}
+                    {t(slide.titleKey)}
                   </h1>
                   <p className={`text-xs sm:text-sm md:text-lg font-normal ${slide.descColor} leading-relaxed`}>
-                    {slide.description}
+                    {t(slide.descKey)}
                   </p>
                   <div className="pt-2">
                     <button 
                       onClick={() => handleCardClick(slide)}
                       className={`${slide.btnBg} font-bold text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-3.5 rounded-full transition cursor-pointer shadow-md hover:opacity-90`}
                     >
-                      {slide.btnText}
+                      {t(slide.btnKey)}
                     </button>
                   </div>
                 </div>
@@ -177,7 +179,7 @@ export default function EvocaCardSlider() {
                 <div className="w-full md:w-1/2 flex justify-center items-center z-10 mt-8 md:mt-0">
                   <img 
                     src={slide.image} 
-                    alt={slide.title} 
+                    alt={t(slide.titleKey)} 
                     className="max-h-[260px] sm:max-h-[320px] md:max-h-[380px] object-contain drop-shadow-xl"
                   />
                 </div>

@@ -1,9 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function EvocaTouch() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -12,64 +15,48 @@ export default function EvocaTouch() {
         <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="text-gray-700 font-medium">EvocaTOUCH</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('touchPage.breadcrumb.individual')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('touchPage.title')}</span>
           </div>
 
           {/* Title Header */}
           <div className="mb-8 md:mb-10">
             <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-neutral-900 leading-tight tracking-tight mb-4">
-              EvocaTOUCH
+              {t('touchPage.title')}
             </h1>
           </div>
 
           {/* Content Description */}
           <div className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed mb-12">
-            <p>
-              Շատերին թվում է՝ դժվար ու անիրական է ֆինանսական ոլորտում լինել կրեատիվ, սակայն Evocabank-ին տարիներ շարունակ հաջողվում է գտնել out of box լուծումներ և շուկային ներկայանալ նոր և ժամանակակից պրոդուկտներով։
-            </p>
-            <p>
-              Այդ գաղափարների շարքից է նոր EvocaTOUCH հավելվածը, որն առանձնանում է ժամանակակից թվային լուծումներով և հնարավորություններով։
-            </p>
-            <p>
-              EvocaTOUCH հավելվածն անվտանգ է, հարմար և նախատեսված է անմիջապես smartphone-ից մի շարք բանկային ծառայություններից օգտվելու համար։ Կարևորելով հավելվածի անվտանգ օգտագործումը՝ Բանկն ապահովում է օգտատերերի մասին ինֆորմացիայի և կատարած գործարքների պաշտպանությունը՝ օգտագործելով գաղտնագրման վերջին տեխնոլոգիաները:
-            </p>
-            <p>
-              EvocaTOUCH հավելվածը կառուցված է այս պահին հայտնի ամենավերջին մոբայլ տեխնոլոգիաներով:
-            </p>
-            <p>
-              Հավելվածը գրվել է User Interface և User Experience նորագույն սկզբունքներով, ունի գունային 2 appearance` Dark և Light։ Այն ավելի նման է facebook-ի կամ instagram-ի feed-ի՝ ամենակարևոր ու շատ օգտագործվող ֆունկցիաներն անմիջապես առաջին էջին են` Քարտեր, Հաշիվներ, Վարկեր, Ավանդներ: Օգտատերերը հնարավորություն ունեն ստեղծել Template-ներ, որի շնորհիվ բանկային փոխանցումները կատարվում են ավելի արագ ու հեշտ։ Հնարավոր է ծանոթանալ Բանկի նորություններին ու ամենաակտուալ պրոդուկտներին՝ թերթվող story-ների միջոցով։
-            </p>
-            <p>
-              EvocaTOUCH հավելվածը 24/7 հասանելի է իր բոլոր օգտատերերին աշխարհի ցանկացած կետից, ցանկացած ժամի:
-            </p>
-            <p>
-              Նոր հավելվածն առաջարկում է գործառույթների լայն շրջանակ, որը ներառում է ամենօրյա բանկային գործընթացները՝ վերացնելով ֆիզիկական մասնաճյուղ այցելելու անհրաժեշտությունը: Առանց գրանցման և սպասարկման վճարի՝ օգտատերերը կարող են․
-            </p>
+            <p>{t('touchPage.p1')}</p>
+            <p>{t('touchPage.p2')}</p>
+            <p>{t('touchPage.p3')}</p>
+            <p>{t('touchPage.p4')}</p>
+            <p>{t('touchPage.p5')}</p>
+            <p>{t('touchPage.p6')}</p>
+            <p>{t('touchPage.p7')}</p>
 
             <ul className="space-y-2 pl-4 list-disc">
-              <li>Բացել բանկային հաշիվներ,</li>
-              <li>Պատվիրել քարտ կամ բացել թվային քարտ վայրկյանների ընթացքում,</li>
-              <li>Ստանալ վարկ,</li>
-              <li>Ներդնել ավանդ,</li>
-              <li>Կատարել փոխանցումներ հաշիվներին և քարտերին, ինչպես հայաստանյան, այնպես էլ արտերկրյա բանկերին,</li>
-              <li>Կատարել բանկային փոխանցումներ և վճարումներ,</li>
-              <li>Կատարել կոմունալ վճարումներ,</li>
-              <li>Առցանց ստանալ ավտոմեքենաների տուգանքները և իրականացնել վճարումներ մեկ հպումով,</li>
-              <li>Կատարել փոխանցումներ կոնտակտային տվյալներով,</li>
-              <li>24/7 ուղղել հարցեր նամակի միջոցով:</li>
+              <li>{t('touchPage.f1')}</li>
+              <li>{t('touchPage.f2')}</li>
+              <li>{t('touchPage.f3')}</li>
+              <li>{t('touchPage.f4')}</li>
+              <li>{t('touchPage.f5')}</li>
+              <li>{t('touchPage.f6')}</li>
+              <li>{t('touchPage.f7')}</li>
+              <li>{t('touchPage.f8')}</li>
+              <li>{t('touchPage.f9')}</li>
+              <li>{t('touchPage.f10')}</li>
             </ul>
 
-            <p>
-              Հավելվածի հիմնական ուժեղ կողմերից մեկն անհատականացված բանկային ծառայության տրամադրումն է: Հաճախորդակենտրոն մոտեցման շնորհիվ՝ Բանկը հնարավորություն է տալիս օգտատերերին հավելվածը հարմարեցնել իրենց նախասիրություններին և կարիքներին:
-            </p>
-            <p>
-              Հավելվածից օգտվելու հարմարավետությունն ու անվտանգությունը բարձրացնելու համար օգտատերը կարող է ակտիվացնել կենսաչափական նույնականացումը՝ օգտագործելով մատնահետքի կամ դեմքի ճանաչման համակարգերը: Բացի այդ, նոր հավելվածն առաջարկում է արագ և հեշտ ինտեգրում այլ ֆինանսական գործիքների հետ, ինչը թույլ է տալիս օգտատերերին կառավարել իրենց ֆինանսները մեկ հավելվածի միջոցով:
-            </p>
-            <p>
-              EvocaTOUCH-ի միջոցով օգտատերերը կարող են 24/7 հասանելիություն ունենալ իրենց ֆինանսներին, վերահսկել իրենց դրամական միջոցները, արագ ու անվտանգ գործարքներ կատարել աշխարհի ցանկացած կետից, ցանկացած ժամի:
-            </p>
+            <p>{t('touchPage.p8')}</p>
+            <p>{t('touchPage.p9')}</p>
+            <p>{t('touchPage.p10')}</p>
             <p className="font-bold text-[#6400dc] text-sm sm:text-base pt-2">
-              EvocaTOUCH-ը պարզապես բանկային հավելված չէ․ կարծում ենք, այն ձեզ համար դառնալու է ապրելակերպի մի մաս։
+              {t('touchPage.tagline')}
             </p>
           </div>
 

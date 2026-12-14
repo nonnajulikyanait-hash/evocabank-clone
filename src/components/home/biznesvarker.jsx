@@ -1,179 +1,181 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function BiznesVarker() {
+  const { t } = useTranslation();
   const [selectedLoan, setSelectedLoan] = useState(null);
 
   const loans = [
     {
       id: 1,
-      image: "https://www.evoca.am/images-cache/loans/1/17721008940374/415x261.png",
-      title: "Արագ բիզնես վարկ/վարկային գիծ",
-      description: "Արագ ֆինանսավորում Ձեր բիզնեսի զարգացման համար միայն երաշխավորությամբ և ցածր տոկոսադրույքով։",
+      image: 'https://www.evoca.am/images-cache/loans/1/17721008940374/415x261.png',
+      title: t('businessLoansPage.loans.l1.title'),
+      description: t('businessLoansPage.loans.l1.desc'),
       details: [
-        { label: "Ժամկետ", value: "Մինչև 60 ամիս" },
-        { label: "Սահմանաչափ կամ համարժեք արտարժույթ", value: "Մինչև 30 մլն ֏" },
-        { label: "Տարեկան տոկոսադրույք", value: "9.22%-17.89%" }
+        { label: t('businessLoansPage.labels.term'), value: t('businessLoansPage.loans.l1.d1') },
+        { label: t('businessLoansPage.labels.limitOrEq'), value: t('businessLoansPage.loans.l1.d2') },
+        { label: t('businessLoansPage.labels.annualRate'), value: t('businessLoansPage.loans.l1.d3') },
       ],
-      fullInfo: "Արագ բիզնես վարկը նախատեսված է շրջանառու միջոցների համալրման, հիմնական միջոցների ձեռքբերման և բիզնեսի ընթացիկ ծախսերի ֆինանսավորման համար։ Ձևակերպումը կատարվում է սեղմ ժամկետներում՝ նվազագույն փաստաթղթերի փաթեթով։"
+      fullInfo: t('businessLoansPage.loans.l1.full'),
     },
     {
       id: 2,
-      image: "https://www.evoca.am/images-cache/loans/1/17749381045652/415x261.png",
-      title: "Տեքստիլ ոլորտում հումքի ներմուծմանն ուղղված վարկ",
-      description: "Evocabank-ը տրամադրում է բիզնես վարկ՝ տեքստիլ հումքի ներմուծման համար։ Շտապեք դիմել, զարգացնել Ձեր բիզնեսը և դառնալ ոլորտում մրցունակ։",
+      image: 'https://www.evoca.am/images-cache/loans/1/17749381045652/415x261.png',
+      title: t('businessLoansPage.loans.l2.title'),
+      description: t('businessLoansPage.loans.l2.desc'),
       details: [
-        { label: "Ժամկետ", value: "Մինչև 36 ամիս" },
-        { label: "Սահմանաչափ կամ համարժեք արտարժույթ", value: "Մինչև 500 մլն ֏" },
-        { label: "Տոկոսադրույքի սուբսիդավորման չափ", value: "8%" }
+        { label: t('businessLoansPage.labels.term'), value: t('businessLoansPage.loans.l2.d1') },
+        { label: t('businessLoansPage.labels.limitOrEq'), value: t('businessLoansPage.loans.l2.d2') },
+        { label: t('businessLoansPage.labels.subsidyRate'), value: t('businessLoansPage.loans.l2.d3') },
       ],
-      fullInfo: "Այս վարկատեսակը հնարավորություն է տալիս տեքստիլ արդյունաբերությամբ զբաղվող ընկերություններին ձեռք բերել որակյալ հումք արտերկրից շահավետ պայմաններով և պետական սուբսիդավորման աջակցությամբ։"
+      fullInfo: t('businessLoansPage.loans.l2.full'),
     },
     {
       id: 3,
-      image: "https://www.evoca.am/images-cache/loans/1/17822121684763/415x261.png",
-      title: "Բիզնես վարկերի վերաֆինանսավորում",
-      description: "Տեղափոխեք Ձեր բիզնես վարկը Evocabank, ստացեք վարկի վերաֆինանսավորում և լրացուցիչ ֆինանսավորում՝ ավելի հարմար պայմաններով։",
+      image: 'https://www.evoca.am/images-cache/loans/1/17822121684763/415x261.png',
+      title: t('businessLoansPage.loans.l3.title'),
+      description: t('businessLoansPage.loans.l3.desc'),
       details: [
-        { label: "Ժամկետ", value: "36-120 ամիս" },
-        { label: "Գումար", value: "15մլն-500մլն ՀՀ դրամ կամ համարժեք արտարժույթ" },
-        { label: "Տարեկան անվանական տոկոսադրույք", value: "Սկսած ՀՀ դրամ՝ 12% | ԱՄՆ դոլար՝ 9%" }
+        { label: t('businessLoansPage.labels.term'), value: t('businessLoansPage.loans.l3.d1') },
+        { label: t('businessLoansPage.labels.amount'), value: t('businessLoansPage.loans.l3.d2') },
+        { label: t('businessLoansPage.labels.annualNominalRate'), value: t('businessLoansPage.loans.l3.d3') },
       ],
-      fullInfo: "Վերաֆինանսավորման միջոցով դուք կարող եք միավորել ձեր գործող վարկերը մեկտեղ, նվազեցնել ամսական մարումների բեռը և ստանալ լրացուցիչ միջոցներ բիզնեսի ընդլայնման համար։"
+      fullInfo: t('businessLoansPage.loans.l3.full'),
     },
     {
       id: 4,
-      image: "https://www.evoca.am/images-cache/loans/1/17848707149538/415x261.png",
-      title: "Պարտատոմսերով ապահովված վարկ",
-      description: "Ստացեք վարկ՝ Բանկի պարտատոմսերի գրավով և շարունակեք զարգացնել Ձեր բիզնեսը։",
+      image: 'https://www.evoca.am/images-cache/loans/1/17848707149538/415x261.png',
+      title: t('businessLoansPage.loans.l4.title'),
+      description: t('businessLoansPage.loans.l4.desc'),
       details: [
-        { label: "Ապահովում", value: "Evocabank-ի պարտատոմսեր" },
-        { label: "Արագություն", value: "Անհապաղ ձևակերպում" }
+        { label: t('businessLoansPage.labels.collateral'), value: t('businessLoansPage.loans.l4.d1') },
+        { label: t('businessLoansPage.labels.speed'), value: t('businessLoansPage.loans.l4.d2') },
       ],
-      fullInfo: "Ձեր ներդրումները պարտատոմսերում կարող են ծառայել որպես հուսալի գրավ՝ բիզնեսի ընթացիկ խնդիրները լուծելու և արագ շրջանառու միջոցներ ներգրավելու համար։"
+      fullInfo: t('businessLoansPage.loans.l4.full'),
     },
     {
       id: 5,
-      image: "https://www.evoca.am/images-cache/loans/1/16148637167789/415x261.jpg",
-      title: "Խոշոր և ՓՄՁ բիզնես վարկ",
-      description: "Զարգացրե'ք Ձեր բիզնեսը Evocabank-ի հետ փոխշահավետ պայմաններով:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148637167789/415x261.jpg',
+      title: t('businessLoansPage.loans.l5.title'),
+      description: t('businessLoansPage.loans.l5.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 4 մլրդ ֏ կամ համարժեք արտարժույթ" },
-        { label: "Մարման ժամկետ", value: "Մինչև 180 ամիս" },
-        { label: "Տոկոսադրույք", value: "Սկսած 8.2%-ից" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l5.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l5.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l5.d3') },
       ],
-      fullInfo: "Նախատեսված է խոշոր և միջին բիզնեսների մասշտաբային նախագծերի, հիմնական միջոցների ձեռքբերման և երկարաժամկետ ներդրումների իրականացման համար։"
+      fullInfo: t('businessLoansPage.loans.l5.full'),
     },
     {
       id: 6,
-      image: "https://www.evoca.am/images-cache/loans/1/1614870243661/415x261.jpg",
-      title: "Evoca GO",
-      description: "Օգտվեք Եվրոպական Ներդրումային Բանկի (ԵՆԲ) կողմից ֆինանսավորվող ծրագրի շրջանակներում վարկավորման փոխշահավետ հնարավորությունից:",
+      image: 'https://www.evoca.am/images-cache/loans/1/1614870243661/415x261.jpg',
+      title: t('businessLoansPage.loans.l6.title'),
+      description: t('businessLoansPage.loans.l6.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 500 մլն. ֏" },
-        { label: "Մարման ժամկետ", value: "Մինչև 90 ամիս" },
-        { label: "Տոկոսադրույք", value: "10.5%" },
-        { label: "Արտոնյալ ժամկետ", value: "Մինչև 30 ամիս մայր գումարի համար" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l6.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l6.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l6.d3') },
+        { label: t('businessLoansPage.labels.gracePeriod'), value: t('businessLoansPage.loans.l6.d4') },
       ],
-      fullInfo: "Evoca GO ծրագիրն իրականացվում է Եվրոպական ներդրումային բանկի հետ համատեղ՝ առաջարկելով արտոնյալ պայմաններ և երկարաժամկետ ֆինանսավորում բիզնեսին։"
+      fullInfo: t('businessLoansPage.loans.l6.full'),
     },
     {
       id: 7,
-      image: "https://www.evoca.am/images-cache/loans/1/16148681592638/415x261.jpg",
-      title: "Վարկեր ԳՀՀ - Էներգաարդյունավետություն ՓՄՁ-ների համար ծրագիր",
-      description: "Եթե Դուք ցանկանում եք ձեռք բերել ԷԱ սարքավորումներ և մեքենաներ կամ իրականացնել այլ Էներգաարդյունավետ ներդրումներ, այս վարկատեսակը Ձեզ համար է:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148681592638/415x261.jpg',
+      title: t('businessLoansPage.loans.l7.title'),
+      description: t('businessLoansPage.loans.l7.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 500 մլն. ֏" },
-        { label: "Մարման ժամկետ", value: "Մինչև 5 տարի" },
-        { label: "Տոկոսադրույք", value: "Սկսած 9%-ից" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l7.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l7.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l7.d3') },
       ],
-      fullInfo: "Այս ծրագիրն օգնում է կրճատել էներգախնայողության ծախսերը՝ ձեռք բերելով արդիական էկոլոգիապես մաքուր սարքավորումներ և տեխնոլոգիաներ։"
+      fullInfo: t('businessLoansPage.loans.l7.full'),
     },
     {
       id: 8,
-      image: "https://www.evoca.am/images-cache/loans/1/16142658362638/415x261.jpg",
-      title: "Ավանդի գրավով ապահովված վարկ / վարկային սահմանաչափ",
-      description: "Մի՛ օգտագործեք կուտակված խնայողությունները․ Ձեր ֆինանսական խնդիրները կարգավորելու համար մենք ավելի շահավետ տարբերակ ունենք։",
+      image: 'https://www.evoca.am/images-cache/loans/1/16142658362638/415x261.jpg',
+      title: t('businessLoansPage.loans.l8.title'),
+      description: t('businessLoansPage.loans.l8.desc'),
       details: [
-        { label: "Ավանդի սահմանաչափ", value: "Մինչև ավանդի գումարի 95%" },
-        { label: "Պարտատոմսի սահմանաչափ", value: "Մինչև պարտատոմսի գումարի 80%" }
+        { label: t('businessLoansPage.labels.depositLimit'), value: t('businessLoansPage.loans.l8.d1') },
+        { label: t('businessLoansPage.labels.bondLimit'), value: t('businessLoansPage.loans.l8.d2') },
       ],
-      fullInfo: "Ստացեք անհրաժեշտ վարկային միջոցներ՝ առանց ձեր ավանդային կամ խնայողական հաշիվները փակելու, շարունակելով ստանալ տոկոսային եկամուտ։"
+      fullInfo: t('businessLoansPage.loans.l8.full'),
     },
     {
       id: 9,
-      image: "https://www.evoca.am/images-cache/loans/1/16148706367372/415x261.jpg",
-      title: "KFW ծրագիր՝ Բիզնեսի կանաչ ֆինանսավորում",
-      description: "Եթե ցանկանում եք իրականացնել էներգաարդյունավետ և էներգախնայող ներդրումներ բիզնեսի ծախսերը կրճատելու և արդյունավետությունը բարձրացնելու նպատակով, այս ֆինանսավորումը Ձեզ համար է:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148706367372/415x261.jpg',
+      title: t('businessLoansPage.loans.l9.title'),
+      description: t('businessLoansPage.loans.l9.desc'),
       details: [
-        { label: "Առանց գրավի սահմանաչափ", value: "Մինչև 10 մլն. ֏" },
-        { label: "Տոկոսադրույք ՎԷԷԿ", value: "9.5% (փաստացի մինչև 10%)" },
-        { label: "Տոկոսադրույք ԷԱՆ", value: "10.25% (փաստացի մինչև 10.75%)" },
-        { label: "Մարման ժամկետ", value: "Մինչև 120 ամիս" }
+        { label: t('businessLoansPage.labels.unsecuredLimit'), value: t('businessLoansPage.loans.l9.d1') },
+        { label: t('businessLoansPage.labels.rateReec'), value: t('businessLoansPage.loans.l9.d2') },
+        { label: t('businessLoansPage.labels.rateEec'), value: t('businessLoansPage.loans.l9.d3') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l9.d4') },
       ],
-      fullInfo: "KfW գերմանական բանկի հետ համագործակցությամբ իրականացվող այս ծրագիրը տրամադրում է վարկեր կանաչ և վերականգնվող էներգիայի նախագծերի համար։"
+      fullInfo: t('businessLoansPage.loans.l9.full'),
     },
     {
       id: 10,
-      image: "https://www.evoca.am/images-cache/loans/1/1614869229831/415x261.jpg",
-      title: "Պարզ բիզնես վարկ",
-      description: "Ստացեք Պարզ բիզնես վարկ՝ անշարժ գույքի ապահովմամբ և ցածր տարեկան տոկոսադրույքով: Վարկի տրամադրման վերաբերյալ որոշումը կայացվում է ընդամենը 2-4 աշխատանքային օրվա ընթացքում:",
+      image: 'https://www.evoca.am/images-cache/loans/1/1614869229831/415x261.jpg',
+      title: t('businessLoansPage.loans.l10.title'),
+      description: t('businessLoansPage.loans.l10.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 50 մլն. ֏ կամ համարժեք արտարժույթ" },
-        { label: "Մարման ժամկետ", value: "Մինչև 60 ամիս" },
-        { label: "Տոկոսադրույք", value: "Սկսած 7.5%-ից" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l10.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l10.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l10.d3') },
       ],
-      fullInfo: "Արագ և հարմարավետ վարկային պրոդուկտ անշարժ գույքի գրավադրմամբ՝ բիզնեսի ընդլայնման և նոր հնարավորությունների ստեղծման համար։"
+      fullInfo: t('businessLoansPage.loans.l10.full'),
     },
     {
       id: 11,
-      image: "https://www.evoca.am/images-cache/loans/1/16148678149192/415x261.jpg",
-      title: "Հաշվի վարկավորում",
-      description: "Հանդիսանո՞ւմ եք Evocabank-ի հաշվետեր հաճախորդ առնվազն 1 տարի, ուրեմն Evocabank-ը կօգնի հոգալ Ձեր բիզնեսի ընթացիկ ծախսերը:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148678149192/415x261.jpg',
+      title: t('businessLoansPage.loans.l11.title'),
+      description: t('businessLoansPage.loans.l11.desc'),
       details: [
-        { label: "Առավելագույն սահմանաչափ", value: "500 մլն ֏ կամ համարժեք արտարժույթ" },
-        { label: "Մարման ժամկետ", value: "Առավելագույնը 12 ամիս" },
-        { label: "Տոկոսադրույք", value: "Սկսած 7%-ից" }
+        { label: t('businessLoansPage.labels.maxLimit'), value: t('businessLoansPage.loans.l11.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l11.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l11.d3') },
       ],
-      fullInfo: "Նախատեսված է բանկում հաշիվ ունեցող հաճախորդների համար՝ օվերդրաֆտային սկզբունքով ընթացիկ և հրատապ ծախսերը արագ հոգալու նպատակով։"
+      fullInfo: t('businessLoansPage.loans.l11.full'),
     },
     {
       id: 12,
-      image: "https://www.evoca.am/images-cache/loans/1/16148665659945/415x261.jpg",
-      title: "Վարկային գիծ",
-      description: "Եթե Դուք ունեք կազմակերպություն կամ անհատ ձեռնարկատեր եք և ցանկանում եք մշտապես ունենալ հասանելի վարկային միջոցներ, ապա կարող եք օգտվել Evocabank-ի վերականգնվող և չվերականգնվող վարկային գծերից:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148665659945/415x261.jpg',
+      title: t('businessLoansPage.loans.l12.title'),
+      description: t('businessLoansPage.loans.l12.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 1.5 մլրդ. ֏" },
-        { label: "Մարման ժամկետ", value: "Մինչև 5 տարի" },
-        { label: "Տոկոսադրույք", value: "Սկսած 6%-ից" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l12.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l12.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l12.d3') },
       ],
-      fullInfo: "Ապահովեք ձեր բիզնեսի անընդհատությունը վարկային գծի միջոցով, որը թույլ է տալիս վերցնել և մարել գումարներ ըստ անհրաժեշտության։"
+      fullInfo: t('businessLoansPage.loans.l12.full'),
     },
     {
       id: 13,
-      image: "https://www.evoca.am/images-cache/loans/1/16148696068365/415x261.jpg",
-      title: "Արտադրողականության խթանման ծրագրի ներքո վարկ (գործում է մինչև 31.12.2026թ.)",
-      description: "Մատչելի ֆինանսավորում Ձեր բիզնեսը արդիականացնելու և արտադրողականությունը խթանելու նպատակով:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16148696068365/415x261.jpg',
+      title: t('businessLoansPage.loans.l13.title'),
+      description: t('businessLoansPage.loans.l13.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 1 մլրդ ֏ կամ համարժեք արտարժույթ" },
-        { label: "Մարման ժամկետ", value: "Մինչև 120 ամիս" },
-        { label: "Տոկոսադրույք / Սուբսիդավորում", value: "Սկսած 6% | Սուբսիդավորում՝ մինչև 6%" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l13.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l13.d2') },
+        { label: t('businessLoansPage.labels.rateSubsidy'), value: t('businessLoansPage.loans.l13.d3') },
       ],
-      fullInfo: "Պետական աջակցությամբ իրականացվող այս ծրագիրը տրամադրում է բարձր մատչելիություն արտադրական հզորությունների ընդլայնման համար։"
+      fullInfo: t('businessLoansPage.loans.l13.full'),
     },
     {
       id: 14,
-      image: "https://www.evoca.am/images-cache/loans/1/16394873850552/415x261.png",
-      title: "KFW բանկի կողմից ՄՓՄՁ-ների ֆինանսավորում",
-      description: "Կատարե'ք Ձեր կապիտալ ներդրումները և իրականացրե'ք բիզնես գործունեության նպատակները Evocabank-ի հետ:",
+      image: 'https://www.evoca.am/images-cache/loans/1/16394873850552/415x261.png',
+      title: t('businessLoansPage.loans.l14.title'),
+      description: t('businessLoansPage.loans.l14.desc'),
       details: [
-        { label: "Սահմանաչափ", value: "Մինչև 160 մլն. ֏" },
-        { label: "Մարման ժամկետ", value: "Մինչև 60 ամիս" },
-        { label: "Տոկոսադրույք", value: "Սկսած 9,5%-ից" }
+        { label: t('businessLoansPage.labels.limit'), value: t('businessLoansPage.loans.l14.d1') },
+        { label: t('businessLoansPage.labels.repaymentTerm'), value: t('businessLoansPage.loans.l14.d2') },
+        { label: t('businessLoansPage.labels.rate'), value: t('businessLoansPage.loans.l14.d3') },
       ],
-      fullInfo: "ՄՓՄՁ սուբյեկտներին ուղղված այս վարկն ապահովում է հուսալի և երկարաժամկետ ֆինանսական հենք ձեր բիզնես նախաձեռնությունների համար։"
-    }
+      fullInfo: t('businessLoansPage.loans.l14.full'),
+    },
   ];
 
   return (
@@ -184,21 +186,33 @@ export default function BiznesVarker() {
         <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Վարկեր</span> &gt; <span className="text-gray-700 font-medium">Բիզնես վարկեր</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('businessLoansPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('businessLoansPage.breadcrumb.loans')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('businessLoansPage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-8 md:mb-10">
-            Բիզնես վարկեր
+            {t('businessLoansPage.title')}
           </h1>
 
           {/* Loans List */}
           <div className="space-y-8 md:space-y-12">
             {loans.map((loan) => (
-              <div key={loan.id} className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-5 sm:p-6 md:p-8 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8 hover:shadow-md transition">
-                
+              <div
+                key={loan.id}
+                className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-5 sm:p-6 md:p-8 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8 hover:shadow-md transition"
+              >
                 {/* Left side: Image */}
                 <div className="lg:w-1/3 flex justify-center bg-gray-50 rounded-2xl p-4 w-full">
-                  <img src={loan.image} alt={loan.title} className="max-h-48 sm:max-h-56 object-contain rounded-xl" />
+                  <img
+                    src={loan.image}
+                    alt={loan.title}
+                    className="max-h-48 sm:max-h-56 object-contain rounded-xl"
+                  />
                 </div>
 
                 {/* Right side: Info */}
@@ -226,15 +240,15 @@ export default function BiznesVarker() {
 
                   {/* Details Button */}
                   <div>
-                    <button 
+                    <button
                       onClick={() => setSelectedLoan(loan)}
-                      className="bg-purple-50 hover:bg-[#6400dc] hover:text-white text-[#6400dc] text-xs font-bold px-6 py-2.5 rounded-xl transition cursor-pointer"
+                      className="bg-purple-50 hover:bg-[#6400dc] hover:text-white text-[#6400dc] text-xs font-bold px-6 py-2.5 rounded-xl transition cursor-pointer inline-flex items-center gap-1"
                     >
-                      Մանրամասն &gt;
+                      <span>{t('businessLoansPage.moreDetails')}</span>
+                      <span>›</span>
                     </button>
                   </div>
                 </div>
-
               </div>
             ))}
           </div>
@@ -245,20 +259,24 @@ export default function BiznesVarker() {
       {selectedLoan && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl space-y-6 text-left max-h-[90vh] overflow-y-auto">
-            <button 
+            <button
               onClick={() => setSelectedLoan(null)}
               className="absolute right-4 top-4 text-gray-400 hover:text-black text-lg cursor-pointer font-bold"
             >
               ✕
             </button>
             <div className="flex justify-center bg-gray-50 p-4 rounded-2xl">
-              <img src={selectedLoan.image} alt={selectedLoan.title} className="h-36 sm:h-40 object-contain" />
+              <img
+                src={selectedLoan.image}
+                alt={selectedLoan.title}
+                className="h-36 sm:h-40 object-contain"
+              />
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-neutral-900">{selectedLoan.title}</h2>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{selectedLoan.fullInfo}</p>
-            
+
             <div className="space-y-2 bg-purple-50 p-4 rounded-2xl">
-              <h4 className="text-xs font-bold text-[#6400dc]">Հիմնական պայմաններ՝</h4>
+              <h4 className="text-xs font-bold text-[#6400dc]">{t('businessLoansPage.mainTerms')}</h4>
               {selectedLoan.details.map((d, i) => (
                 <div key={i} className="text-xs flex justify-between gap-4">
                   <span className="text-gray-600">{d.label}:</span>
@@ -268,11 +286,11 @@ export default function BiznesVarker() {
             </div>
 
             <div className="flex justify-end">
-              <button 
+              <button
                 onClick={() => setSelectedLoan(null)}
                 className="bg-[#6400dc] text-white font-bold px-6 py-2 rounded-xl text-xs transition cursor-pointer"
               >
-                Փակել
+                {t('businessLoansPage.close')}
               </button>
             </div>
           </div>

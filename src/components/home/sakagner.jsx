@@ -1,9 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function Sakagner() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -12,15 +15,21 @@ export default function Sakagner() {
         <main className="max-w-6xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-4 md:mb-6 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Դիջիթալ</span> &gt; <span className="text-gray-700 font-medium">Սակագներ</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('terminalTariffsPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('terminalTariffsPage.breadcrumb.digital')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('terminalTariffsPage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Սակագներ
+            {t('terminalTariffsPage.title')}
           </h1>
 
           <div className="flex flex-col md:flex-row gap-8 items-start mb-12">
-            {/* Սոց․ ցանցերի կոճակներ (մեծ էկրանների վրա sticky, փոքրերի վրա թաքնված կամ հորիզոնական) */}
+            {/* Սոց․ ցանցերի կոճակներ */}
             <div className="hidden md:flex flex-col gap-3 p-3 bg-gray-50 rounded-2xl border border-gray-100 text-gray-500 sticky top-28 shrink-0">
               <span className="cursor-pointer hover:text-[#6400dc] text-sm font-bold">f</span>
               <span className="cursor-pointer hover:text-[#6400dc] text-sm font-bold">in</span>
@@ -29,53 +38,72 @@ export default function Sakagner() {
 
             {/* Հիմնական բովանդակություն */}
             <div className="flex-1 w-full space-y-8 md:space-y-10 text-xs sm:text-sm text-gray-700 leading-relaxed">
-              
               <div className="space-y-4">
                 <p className="text-gray-800 leading-relaxed">
-                  Տերմինալը փողոցում, ինչպես նաև առևտրի կետերում վճարումների համար նախատեսված սարք է։ Տերմինալների միջոցով Դուք նաև կարող եք կատարել բանկային ծառայություններ՝ առանց բանկ այցելելու՝ հեշտ և հարմար տարբերակով.
+                  {t('terminalTariffsPage.intro1')}
                 </p>
                 <p className="text-gray-800 leading-relaxed">
-                  Եթե Ձեր տարածքում չկա Evocabank-ի մասնաճյուղ, Դուք կարող եք կատարել Ձեր վճարումները հետևյալ տերմինալների միջոցով.
+                  {t('terminalTariffsPage.intro2')}
                 </p>
               </div>
 
               {/* 1. Telcell */}
               <div className="space-y-4 pt-4 border-t border-gray-100">
-                <h2 className="text-xl md:text-2xl font-black text-neutral-900">Telcell</h2>
+                <h2 className="text-xl md:text-2xl font-black text-neutral-900">
+                  {t('terminalTariffsPage.telcell.title')}
+                </h2>
                 <div className="py-2">
-                  <img 
-                    src="https://www.evoca.am/file_manager/telcell-evoca-logo.png" 
-                    alt="Telcell Logo" 
+                  <img
+                    src="https://www.evoca.am/file_manager/telcell-evoca-logo.png"
+                    alt="Telcell Logo"
                     className="h-12 md:h-16 object-contain max-w-full"
                   />
                 </div>
                 <p className="text-gray-800 leading-relaxed">
-                  Telcell վճարային տերմինալների միջոցով Դուք կարող եք 24/7 ռեժիմով կատարել ընթացիկ և քարտային հաշիվների համալրում և վարկի մարումներ.
+                  {t('terminalTariffsPage.telcell.p1')}
                 </p>
                 <p className="text-gray-800 leading-relaxed">
-                  Telcell համակարգը հասանելի է ինչպես Հայաստանի Հանրապետության տարածքում, այնպես էլ Արցախի Հանրապետությունում: Տերմինալների ցանկին և հասցեներին կարող եք ծանոթանալ <span className="text-[#6400dc] font-bold underline cursor-pointer">այստեղ</span>:
+                  {t('terminalTariffsPage.telcell.p2Prefix')}{' '}
+                  <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                    {t('terminalTariffsPage.hereLink')}
+                  </span>
+                  :
                 </p>
                 <p className="text-gray-800 leading-relaxed">
-                  Evocabank-ի մասնաճյուղերում տեղադրված Telcell տերմինալներից օգտվելիս գործում է <strong>0% միջնորդավճար</strong>։ Այլ վայրերում տեղադրված Telcell տերմինալով Evocabank-ի վճարում կատարելիս գործում են հետևյալ միջնորդավճարները՝
+                  {t('terminalTariffsPage.telcell.p3Prefix')}{' '}
+                  <strong>{t('terminalTariffsPage.zeroPercent')}</strong>{' '}
+                  {t('terminalTariffsPage.telcell.p3Suffix')}
                 </p>
 
                 <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
                   <table className="w-full text-left border-collapse text-xs md:text-sm min-w-[320px]">
                     <tbody className="divide-y divide-gray-200 text-gray-700">
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Հաշվի համալրում</td>
-                        <td className="p-3">մինչև 100,000 դրամը ներառյալ</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.accountTopup')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo100kIncl')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Քարտային հաշվի համալրում</td>
-                        <td className="p-3">մինչև 100,000 դրամը ներառյալ</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.cardTopup')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo100kIncl')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Վարկի մարում</td>
-                        <td className="p-3">մինչև 100,000 դրամը ներառյալ</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.loanRepayment')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo100kIncl')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -84,19 +112,21 @@ export default function Sakagner() {
 
               {/* 2. uPay */}
               <div className="space-y-4 pt-6 border-t border-gray-100">
-                <h2 className="text-xl md:text-2xl font-black text-neutral-900">uPay</h2>
+                <h2 className="text-xl md:text-2xl font-black text-neutral-900">
+                  {t('terminalTariffsPage.upay.title')}
+                </h2>
                 <div className="py-2">
-                  <img 
-                    src="https://www.evoca.am/file_manager/uPay-evoca.png" 
-                    alt="uPay Logo" 
+                  <img
+                    src="https://www.evoca.am/file_manager/uPay-evoca.png"
+                    alt="uPay Logo"
                     className="h-12 md:h-16 object-contain max-w-full"
                   />
                 </div>
                 <p className="text-gray-800 leading-relaxed">
-                  uPay-ի միջոցով վճարումներ կարող եք կատարել՝ ինչպես uPay հավելվածով, այնպես էլ այցելելով Ucom սպասարկման կենտրոններ.
+                  {t('terminalTariffsPage.upay.p1')}
                 </p>
                 <p className="text-gray-800 leading-relaxed font-semibold">
-                  uPay-ում վճարում կատարելիս գործում են հետևյալ միջնորդավճարները՝
+                  {t('terminalTariffsPage.upay.p2')}
                 </p>
 
                 <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
@@ -104,14 +134,18 @@ export default function Sakagner() {
                     <tbody className="divide-y divide-gray-200 text-gray-700">
                       <tr>
                         <td className="p-3 font-medium bg-gray-50" rowSpan="2">
-                          Վարկերի մարում և փոխանցում բանկային հաշիվներին
+                          {t('terminalTariffsPage.upay.rowLabel')}
                         </td>
-                        <td className="p-3">մինչև 35,000 ՀՀ դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">200 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.upay.upTo35k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee200Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3">35,001-ից ավելի ՀՀ դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">0.6%, բայց ոչ ավել 1200 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.upay.over35k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.upay.over35kFee')}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -120,41 +154,59 @@ export default function Sakagner() {
 
               {/* 3. ՄոբիԴրամ */}
               <div className="space-y-4 pt-6 border-t border-gray-100">
-                <h2 className="text-xl md:text-2xl font-black text-neutral-900">ՄոբիԴրամ</h2>
+                <h2 className="text-xl md:text-2xl font-black text-neutral-900">
+                  {t('terminalTariffsPage.mobidram.title')}
+                </h2>
                 <div className="py-2">
-                  <img 
-                    src="https://www.evoca.am/file_manager/mobidram-evoca.jpg" 
-                    alt="MobiDram Logo" 
+                  <img
+                    src="https://www.evoca.am/file_manager/mobidram-evoca.jpg"
+                    alt="MobiDram Logo"
                     className="h-12 md:h-16 object-contain rounded-lg max-w-full"
                   />
                 </div>
                 <p className="text-gray-800 leading-relaxed">
-                  Տերմինալների ցանկին և հասցեներին կարող եք ծանոթանալ <span className="text-[#6400dc] font-bold underline cursor-pointer">այստեղ</span>:
+                  {t('terminalTariffsPage.listPrefix')}{' '}
+                  <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                    {t('terminalTariffsPage.hereLink')}
+                  </span>
+                  :
                 </p>
                 <p className="text-gray-800 leading-relaxed font-semibold">
-                  ՄոբիԴրամի տերմինալներով Evocabank-ի վճարում կատարելիս գործում են հետևյալ միջնորդավճարները՝
+                  {t('terminalTariffsPage.mobidram.p2')}
                 </p>
 
                 <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
                   <table className="w-full text-left border-collapse text-xs md:text-sm min-w-[320px]">
                     <tbody className="divide-y divide-gray-200 text-gray-700">
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50" rowSpan="2">Վարկի մարում</td>
-                        <td className="p-3">մինչև 50,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">200 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50" rowSpan="2">
+                          {t('terminalTariffsPage.loanRepayment')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo50k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee200Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3">50,001 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.range50to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50" rowSpan="2">Բանկային հաշիվների/քարտերի համալրում</td>
-                        <td className="p-3">մինչև 50,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">200 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50" rowSpan="2">
+                          {t('terminalTariffsPage.mobidram.accountsCardsTopup')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo50k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee200Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3">50,001 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.range50to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -163,33 +215,43 @@ export default function Sakagner() {
 
               {/* 4. iDram */}
               <div className="space-y-4 pt-6 border-t border-gray-100">
-                <h2 className="text-xl md:text-2xl font-black text-neutral-900">iDram</h2>
+                <h2 className="text-xl md:text-2xl font-black text-neutral-900">
+                  {t('terminalTariffsPage.idram.title')}
+                </h2>
                 <div className="py-2">
-                  <img 
-                    src="https://www.evoca.am/file_manager/idram-evoca.png" 
-                    alt="iDram Logo" 
+                  <img
+                    src="https://www.evoca.am/file_manager/idram-evoca.png"
+                    alt="iDram Logo"
                     className="h-12 md:h-16 object-contain max-w-full"
                   />
                 </div>
                 <p className="text-gray-800 leading-relaxed font-semibold">
-                  Idram հավելվածով կարող եք կատարել գործարքներ հետևյալ միջնորդավճարներով՝
+                  {t('terminalTariffsPage.idram.p1')}
                 </p>
 
                 <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
                   <table className="w-full text-left border-collapse text-xs md:text-sm min-w-[320px]">
                     <tbody className="divide-y divide-gray-200 text-gray-700">
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50" rowSpan="3">Վարկի մարում</td>
-                        <td className="p-3">մինչև 15,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">100 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50" rowSpan="3">
+                          {t('terminalTariffsPage.loanRepayment')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.upTo15k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee100Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3">15,001 - 50,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">200 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.range15to50k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee200Amd')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3">50,001 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3">{t('terminalTariffsPage.range50to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -198,44 +260,63 @@ export default function Sakagner() {
 
               {/* 5. EasyPay */}
               <div className="space-y-4 pt-6 border-t border-gray-100">
-                <h2 className="text-xl md:text-2xl font-black text-neutral-900">EasyPay</h2>
+                <h2 className="text-xl md:text-2xl font-black text-neutral-900">
+                  {t('terminalTariffsPage.easypay.title')}
+                </h2>
                 <div className="py-2">
-                  <img 
-                    src="https://www.evoca.am/file_manager/easypay-evoca.png" 
-                    alt="EasyPay Logo" 
+                  <img
+                    src="https://www.evoca.am/file_manager/easypay-evoca.png"
+                    alt="EasyPay Logo"
                     className="h-12 md:h-16 object-contain max-w-full"
                   />
                 </div>
                 <p className="text-gray-800 leading-relaxed">
-                  2,000-ից ավել վճարային տերմինալ, որոնց ցանկին և հասցեներին կարող եք ծանոթանալ <span className="text-[#6400dc] font-bold underline cursor-pointer">այստեղ</span>:
+                  {t('terminalTariffsPage.easypay.p1Prefix')}{' '}
+                  <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                    {t('terminalTariffsPage.hereLink')}
+                  </span>
+                  :
                 </p>
                 <p className="text-gray-800 leading-relaxed">
-                  Evocabank-ի մասնաճյուղերում տեղադրված EasyPay տերմինալներից օգտվելիս գործում է <strong>0% միջնորդավճար</strong>։ Այլ վայրերում տեղադրված EasyPay տերմինալներով Evocabank-ի վճարում կատարելիս գործում են հետևյալ միջնորդավճարները՝
+                  {t('terminalTariffsPage.easypay.p2Prefix')}{' '}
+                  <strong>{t('terminalTariffsPage.zeroPercent')}</strong>{' '}
+                  {t('terminalTariffsPage.easypay.p2Suffix')}
                 </p>
 
                 <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
                   <table className="w-full text-left border-collapse text-xs md:text-sm min-w-[320px]">
                     <tbody className="divide-y divide-gray-200 text-gray-700">
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Հաշվի համալրում</td>
-                        <td className="p-3">1,000 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ (առավելագույնը 1,200 ՀՀ դրամ)</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.accountTopup')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.range1to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.easypay.feeMax1200')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Քարտային հաշվի համալրում</td>
-                        <td className="p-3">1,000 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ (առավելագույնը 1,200 ՀՀ դրամ)</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.cardTopup')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.range1to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.easypay.feeMax1200')}
+                        </td>
                       </tr>
                       <tr>
-                        <td className="p-3 font-medium bg-gray-50">Վարկի մարում</td>
-                        <td className="p-3">1,000 - 100,000 դրամի դեպքում</td>
-                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">300 ՀՀ դրամ</td>
+                        <td className="p-3 font-medium bg-gray-50">
+                          {t('terminalTariffsPage.loanRepayment')}
+                        </td>
+                        <td className="p-3">{t('terminalTariffsPage.range1to100k')}</td>
+                        <td className="p-3 font-bold text-neutral-900 whitespace-nowrap">
+                          {t('terminalTariffsPage.fee300Amd')}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
               </div>
-
             </div>
           </div>
         </main>

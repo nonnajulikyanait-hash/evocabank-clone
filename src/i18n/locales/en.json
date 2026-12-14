@@ -18,9 +18,84 @@
     "transfers": "Transfers",
     "securities": "Securities",
     "leasing": "Leasing",
-    "digital": "Digital",
     "tradeFinance": "Trade Finance",
+    "digital": "Digital Banking",
     "other": "Other"
+  },
+  "navbarPage": {
+    "onlineAppsMenu": {
+      "smeLoans": "SME Lending",
+      "visaInfinite": "Visa Infinite",
+      "mastercardGold": "MasterCard Gold",
+      "visaGold": "Visa Gold"
+    },
+    "icons": {
+      "locationAlt": "Locations",
+      "helpAlt": "Help",
+      "searchAlt": "Search",
+      "languageAlt": "Language",
+      "menuAlt": "Menu"
+    },
+    "mainNav": {
+      "evocaLife": "Evoca Life",
+      "workAndInternship": "Work and Internship",
+      "reports": "Reports",
+      "announcements": "Announcements"
+    },
+    "megaMenu": {
+      "individual": {
+        "loanHistoryScore": "Credit History and Score",
+        "importantInfo": "Important Information",
+        "moneyTransfers": "Money Transfers",
+        "paymentSystems": "Payment Systems",
+        "cardIssuanceMaintenance": "Card Issuance and Maintenance",
+        "socialSecurityCards": "Social Security Payment Cards",
+        "evocaSavingsAccount": "Evoca Savings Account",
+        "accountOpeningMaintenance": "Account Opening and Maintenance",
+        "unallocatedMetalAccounts": "Unallocated Metal Accounts",
+        "nonResidentRemoteService": "Remote Service for Non-Resident Clients"
+      },
+      "business": {
+        "businessLoans": "Business Loans",
+        "securitiesMarket": "Securities Market",
+        "vposTerminal": "V-POS Terminal",
+        "posTerminal": "POS Terminal",
+        "terminalApplication": "Terminal Installation Application",
+        "evocaMobilePos": "Evoca Mobile POS' mPOS",
+        "classicDeposit": "Classic Deposit"
+      },
+      "aboutUs": {
+        "auditConclusion": "Audit Opinion",
+        "financialStatements": "Financial Statements",
+        "forInvestors": "For Investors",
+        "semiAnnualReport": "Semi-Annual Report",
+        "annualReport": "Annual Report"
+      },
+      "career": {
+        "culture": "Culture",
+        "benefits": "Benefits",
+        "faq": "Frequently Asked Questions",
+        "howToJoin": "How to Join Evocabank",
+        "workAtEvoca": "Work at Evoca",
+        "educationalInternship": "Educational Internship"
+      }
+    },
+    "searchModal": {
+      "placeholder": "Search...",
+      "emptyPrompt": "Enter a keyword to search...",
+      "loansIndividual": "Loans (Individual)",
+      "cardsAndTypes": "Cards and Types",
+      "addressesAndBranches": "Bank Addresses and Branches",
+      "goLink": "Go"
+    },
+    "callModal": {
+      "title": "Callback Request",
+      "description": "Please enter your phone number and our specialists will contact you as soon as possible.",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "XX XX XX XX",
+      "submitBtn": "Confirm",
+      "sentAlert": "Callback request sent"
+    }
   },
   "akreditiv": {
     "breadcrumbBusiness": "Business",
@@ -6655,5 +6730,2307 @@
       "captchaPlaceholder": "Enter the code",
       "submitButton": "I want to work at Evoca :)"
     }
+  },"slider": {
+    "learnMore": "Learn more",
+    "seeTerms": "See terms",
+    "slide1": {
+      "title": "Evoca Travel Card",
+      "description": "With its many benefits, this card will become your indispensable travel companion"
+    },
+    "slide2": {
+      "title": "Evoca Salary Project",
+      "description": "Bring your salary to Evoca: Get much more..."
+    },
+    "slide3": {
+      "title": "Short number: 8444",
+      "description": "Welcome to Evocabank. We are waiting for your call..."
+    },
+    "slide4": {
+      "title": "Visa Vision",
+      "description": "Get a Visa Vision card in your preferred color, design, and style and enjoy numerous benefits"
+    },
+    "slide5": {
+      "title": "Visa Infinite",
+      "description": "Get the highest-tier card of the Visa payment system right now"
+    },
+    "slide6": {
+      "title": "Mortgage loans at Evocabank on the most convenient terms",
+      "description": "Get your dream home at a low interest rate."
+    },
+    "slide7": {
+      "title": "UnionPay Gold",
+      "description": "Your companion for fast and convenient payments worldwide"
+    },
+    "slide8": {
+      "title": "Online deposit with the EvocaTOUCH app",
+      "description": "Open a deposit at Evocabank with high, very high interest rates."
+    }
+  },"creditHistory": {
+    "subNav": {
+      "loans": "Loans",
+      "historyAndScore": "Credit History and uScore",
+      "importantInfo": "Important Information"
+    },
+    "breadcrumb": {
+      "individual": "Individual",
+      "loans": "Loans",
+      "current": "Credit History and Score"
+    },
+    "title": "Credit History and Score",
+    "sectionTitle": "Important Information on Credit History",
+    "warningPrefix": "Failure to fulfill or improper fulfillment of credit obligations will affect your",
+    "warningHighlight": "CREDIT HISTORY",
+    "warningSuffix": ".",
+    "whatIsTitle": "What is a credit history",
+    "whatIsDesc": "Under the RA Law on Circulation of Credit Information and Activities of Credit Bureaus, credit information is information regarding obligations assumed by a data subject that shows the data subject's debts, payments, payment habits, or information regarding obligations or their fulfillment.",
+    "sourcesTitle": "What are the sources of credit history formation",
+    "sourcesDesc": "The sources of credit history formation are ACRA partners (banks, credit organizations, insurance companies, etc.) that provide information about the data subject.",
+    "documentsTitle": "Documents",
+    "summaryPdf": "Information Summary (PDF)"
+  },"importantInfo": {
+    "subNav": {
+      "loans": "Loans",
+      "historyAndScore": "Credit History and uScore",
+      "importantInfo": "Important Information"
+    },
+    "breadcrumb": {
+      "individual": "Individual",
+      "loans": "Loans",
+      "current": "Important Information"
+    },
+    "title": "Important Information",
+    "attentionTitle": "Attention",
+    "attention": {
+      "i1": "Interest calculations are performed for 365 calendar days. If the payment date is a non-working day, payment is made on the next working day.",
+      "i2": "For mortgage loans, you have the right to make partial or full early repayment of the loan, in which case no penalties are applied by the Bank.",
+      "i3": "If you breach the loan repayment schedule, the bank interest calculation rate set by the Central Bank of Armenia, as stipulated in the loan agreement, may be applied to the overdue part of the loan.",
+      "i4": "You have the right to review the draft loan agreement before signing it.",
+      "i5": "WHEN APPLYING FOR A LOAN, THE LENDER WILL PROVIDE YOU WITH AN INDIVIDUAL FACT SHEET ON ESSENTIAL CONSUMER LOAN TERMS PRESENTING THE INDIVIDUAL TERMS OF THE LOAN TO BE PROVIDED TO YOU.",
+      "i6": "Loan interest is calculated based on the NOMINAL INTEREST RATE, while the ANNUAL PERCENTAGE RATE (APR) shows how much the loan will cost you when interest and other fees are paid within the specified deadlines and amounts. You can familiarize yourself with the APR calculation procedure (CBA Regulation 8/01) on the official website of the Central Bank of Armenia (www.cba.am).",
+      "i7": "Exchange rate fluctuations may affect repayments on loans provided in foreign currency.",
+      "i8": "The Bank will provide you with a loan statement every 30 days in the manner and cases prescribed by RA legislation and via your preferred communication channel.",
+      "i9": "If you have complaints during the term of the agreement, you can submit them to the Bank. The complaint review process is available at www.evoca.am and Bank branches. You may submit claims arising from the agreement to the Financial System Mediator as prescribed by RA law, or protect your rights through court. The rights protection process is described at www.evoca.am and in the 'What to do if you have a complaint' form at Bank locations.",
+      "i10": "WARNING: IF YOU FAIL TO FULFILL OR IMPROPERLY FULFILL YOUR OBLIGATION WITHIN THE DEADLINES SET BY THE REPAYMENT SCHEDULE, THE BANK WILL SEND YOUR DATA (INFORMATION ON NON-FULFILLMENT OR IMPROPER FULFILLMENT) TO THE CREDIT BUREAU WITHIN 3 WORKING DAYS.",
+      "i11": "NOTICE. Dear customer, please be informed that the number of loan applications you submit, including remotely (via various technical-software solutions and apps), regardless of approval or rejection, will negatively affect your summary credit score.",
+      "i12": "Failure to fulfill or improper fulfillment of credit obligations will affect your CREDIT HISTORY. CREDIT HISTORY is the totality of information regarding the fulfillment of your financial obligations collected, accumulated, and periodically updated by lending organizations and/or the Credit Bureau. Credit history is reviewed by lending organizations when considering your loan application and plays a major role in loan approval decisions.",
+      "i13": "If you fail to fulfill or improperly fulfill obligations assumed under the loan agreement, you may lose your rights to real estate.",
+      "i14": "IN CASE OF FAILURE TO MAKE INTEREST AND PRINCIPAL REPAYMENTS ON TIME, PLEDGED PROPERTY MAY BE FORECLOSED IN THE MANNER PRESCRIBED BY LAW.",
+      "i15": "If obligations are repaid from collateral due to default and the value of the collateral is insufficient to cover your credit obligations, the Bank may repay credit obligations from your other property in accordance with RA legislation."
+    },
+    "creditHistorySection": {
+      "title": "Important Information on Credit History",
+      "subtitle": "Failure to fulfill or improper fulfillment of credit obligations will affect your CREDIT HISTORY.",
+      "q1Title": "What is a credit history",
+      "q1P1": "Under the RA Law on Circulation of Credit Information and Activities of Credit Bureaus, credit information is information regarding obligations assumed by a data subject that shows the data subject's debts, payments, payment habits, or information regarding obligations or their fulfillment.",
+      "q1P2": "It is generally used by financial organizations when granting loans, as well as by manufacturers, sellers, or service providers when deciding on selling goods/services on deferred payment ('installment') terms.",
+      "q2Title": "What are the sources of credit history formation",
+      "q2P1": "Sources of credit history formation are ACRA partners (banks, credit organizations, insurance companies, organizations conducting deferred payment transactions, as well as state bodies providing information about persons from public databases to the credit bureau as prescribed by the RA Government) that provide data about the data subject.",
+      "q3Title": "What is a credit bureau",
+      "q3P1": "A credit bureau collects, processes, stores, and provides information on the fulfillment of financial obligations of legal entities and individuals (credit information), and prepares credit reports based on it.",
+      "q4Title": "What is a credit report",
+      "q4P1": "A credit report is a written or electronic document containing information on the fulfillment of financial obligations of a data subject (individual or legal entity) toward economic entities.",
+      "q5Title": "How long is credit history kept",
+      "q5P1": "Under Article 11 of the RA Law on Circulation of Credit Information and Activities of Credit Bureaus, credit reports provided by a credit bureau must not include credit information older than five years prior to the date of providing the credit report.",
+      "q6Title": "How to improve credit history",
+      "q6P1": "First, previously accrued overdue obligations must be fully repaid. In addition, for active loans, even one day of overdue obligations should be avoided.",
+      "q7Title": "Where to apply if credit history is incorrect",
+      "q7P1": "If there are incorrect or incomplete data in a borrower's credit history, the borrower may apply to the credit bureau or directly to the data-providing entity for clarification and correction."
+    },
+    "criteria": {
+      "title": "Criteria for Loan Approval Decisions",
+      "positiveTitle": "Positive decision criteria:",
+      "pos1": "Collateral property and guarantees acceptable to us",
+      "pos2": "Permanent place of residence",
+      "pos3": "Stable source of income",
+      "pos4": "Positive or neutral credit history",
+      "pos5": "Reliable and complete documents",
+      "negativeTitle": "Negative decision criteria:",
+      "neg1": "Submitting unreliable documents",
+      "neg2": "Negative credit history",
+      "neg3": "Riskiness of income source",
+      "neg4": "Failure to submit documents required for the pledge agreement"
+    },
+    "fees": {
+      "title": "State Duties and Other Costs",
+      "f1Label": "Collateral valuation:",
+      "f1Val": "10,000–150,000 AMD depending on property type and area.",
+      "f2Label": "Notarial registration costs:",
+      "f2Val": "10,000–30,000 AMD.",
+      "f3Label": "Pledge registration costs:",
+      "f3Val": "for real estate, starting from 26,400 AMD.",
+      "f4Label": "Collateral insurance:",
+      "f4Val": "0.15% – 2.5% of the loan balance."
+    },
+    "apr": {
+      "title": "Example of Annual Percentage Rate (APR) Calculation",
+      "intro": "The Bank calculates the Annual Percentage Rate (APR) for a loan provided based on the following formula:",
+      "annuityIntro": "The annuity loan repayment amount is determined by the following formula:",
+      "resultPrefix": "Thus, the Annual Percentage Rate of the loan will be",
+      "resultSuffix": "."
+    },
+    "tables": {
+      "common": {
+        "name": "Name",
+        "address": "Address",
+        "phones": "Phone Numbers",
+        "email": "Email"
+      },
+      "floating": {
+        "title": "Past and Current Values of Floating Components",
+        "date": "Date",
+        "amd": "AMD",
+        "usd": "USD",
+        "eur": "EUR"
+      },
+      "insurance": {
+        "title": "List of Partner Insurance Companies",
+        "rows": {
+          "r1": { "name": "INGO ARMENIA Insurance CJSC", "address": "51/53 Hanrapetutyan St., Yerevan" },
+          "r2": { "name": "EFES Insurance CJSC", "address": "11 Zarobyan St., Yerevan" },
+          "r3": { "name": "NAIRI INSURANCE LLC", "address": "116/1 Avet Avetisyan St., Yerevan" },
+          "r4": { "name": "LIGA INSURANCE CJSC", "address": "1 Northern Ave., Yerevan" },
+          "r5": { "name": "SIL INSURANCE OJSC", "address": "3 & 5 Aram St., Yerevan" },
+          "r6": { "name": "ARMENIA INSURANCE LLC", "address": "16 Vardanants St., Yerevan" },
+          "r7": { "name": "REGO INSURANCE OJSC", "address": "62 Komitas Ave., Yerevan" }
+        }
+      },
+      "evaluators": {
+        "title": "List of Partner Valuation Organizations",
+        "rows": {
+          "r1": { "name": "RVM CONSULT LLC", "address": "9/114 Tpagrichneri St., Yerevan" },
+          "r2": { "name": "BUILD UP LLC", "address": "5-1 Zakyan St., Yerevan" },
+          "r3": { "name": "COST CONSULT LLC", "address": "67 Hanrapetutyan St., Yerevan" },
+          "r4": { "name": "VM-RP LLC", "address": "8 Vardanants St., Yerevan" },
+          "r5": { "name": "FINLAW LLC", "address": "50-3 Nalbandyan St., Yerevan" },
+          "r6": { "name": "OLIVER GROUP LLC", "address": "8 Tumanyan St., Yerevan" },
+          "r7": { "name": "INEX LLC", "address": "14 Tamantsineri St., Vanadzor" }
+        }
+      }
+    },
+    "docsTitle": "Documents",
+    "summaryPdf": "Information Summary (PDF)"
+  },"cardsPage": {
+    "title": "Cards",
+    "detailsBtn": "Details",
+    "docsTitle": "Documents",
+    "download": "Download",
+    "subNav": {
+      "cards": "Cards",
+      "provision": "Card Issuance and Servicing",
+      "social": "Social Security Payment Cards"
+    },
+    "breadcrumb": {
+      "individual": "Individual",
+      "cards": "Cards"
+    },
+    "detail": {
+      "back": "Back",
+      "aboutTab": "About Card",
+      "conditionsTab": "Terms",
+      "docsTab": "Required Documents",
+      "generalConditionsTitle": "General terms:",
+      "currencyCond": "Currency: AMD, USD, EUR",
+      "termCond": "Term: 3–5 years",
+      "doc1": "Passport or ID card",
+      "doc2": "PSN (Social card)",
+      "orderBtn": "Order Card",
+      "otherCards": "Other Cards"
+    },
+    "provision": {
+      "necessaryInfo": "NECESSARY INFORMATION",
+      "open": "Open",
+      "close": "Close",
+      "s1": {
+        "title": "Card Issuance and Activation",
+        "i1": "The Bank issues Debit or Credit cards of local ArCa and international Visa, Mastercard, and UnionPay payment systems to clients.",
+        "i2": "Card accounts are opened and maintained in AMD, USD, EUR, and RUB.",
+        "i3": "Funds received via money transfer systems may also be credited upon client instruction to another Card account held by the client at the Bank.",
+        "i4": "Upon application, the Bank may issue Supplementary cards to persons authorized by the Cardholder. The Card account is managed by the Primary Cardholder, who bears responsibility for all transactions carried out with issued Supplementary cards. A Supplementary card may be issued directly to its user only with prior written consent of the Primary Cardholder.",
+        "i5": "The Bank accrues interest on positive balances of the Cardholder's Card account at rates set by the Bank's tariffs.",
+        "i6": "A Payment Card is provided to the Cardholder at the Head Office, branches, or via delivery within 7 (seven) working days following submission of the card application.",
+        "i7": "When receiving a Payment Card, the Cardholder must present the ID document used to apply for the card (passport or ID card).",
+        "i8": "The Bank may issue a Payment Card with or without a PIN code. The Payment Card and PIN code are issued in separate sealed envelopes. If issued without a PIN code, activation and setting of the PIN code are performed via an OTP code sent to the phone number registered with the Bank.",
+        "i9": "Upon receiving the card and PIN code, the Cardholder must verify that the envelope is sealed and undamaged, the card and PIN code are inside, they match the card order application, and card details are accurate. In case of discrepancies, the Cardholder must immediately notify the Bank.",
+        "i10": "Upon receiving the Payment Card, the Cardholder must immediately sign on the signature panel on the back of the card. Absence or mismatch of signature on the back is lawful grounds to refuse servicing and seize the card.",
+        "i11": "Payment Cards are issued by the Bank for a term of up to 5 (five) years.",
+        "i12": "Based on a client application, the Bank may extend a credit line to the Card account by signing the corresponding credit limit agreement.",
+        "i13": "If the Client does not apply to collect the Payment Card within 30 calendar days after ordering, the Bank may destroy the card, close the card account, and not refund collected fees."
+      },
+      "s2": {
+        "title": "Payment Card Fees and Charges",
+        "i1": "The Cardholder pays the Bank fees related to Payment Card servicing according to the Bank's tariffs, unless otherwise agreed between the Bank and Cardholder.",
+        "i2": "The first servicing fee is paid when ordering the card, and subsequent fees periodically in advance per the Bank's tariffs. If the card ceases operation early, the collected servicing fee is not refunded.",
+        "i3": "In case of unpaid servicing fee debt, the Bank blocks the Payment Card until the Client fully repays the debt.",
+        "i4": "If card transactions or servicing fees exceed the card's payment limit, an Overdraft is formed on the Card account. The Bank's tariffs may set a penalty on Overdrafts, which the Cardholder must repay immediately.",
+        "i5": "Card fees, servicing charges, and Overdrafts are debited by the Bank without acceptance (without Cardholder instruction), primarily from the Card account, or from other accounts held at the Bank if funds are insufficient.",
+        "i6": "After a cancelled transaction amount is refunded by the merchant/service point, the Bank credits it to the Card account minus cancellation deductions (if any). Regardless of refund timing/circumstances, the Cardholder must pay obligations formed toward the Bank from the transaction.",
+        "i7": "The Bank is not liable for fees charged by a merchant/service point for services rendered and debited from the Cardholder's Card account."
+      },
+      "s3": {
+        "title": "Rules for Using, Keeping and Security of Payment Cards",
+        "i1": "Before using a Payment Card, the Cardholder must check supported transaction types (cash withdrawal, cash deposit, payments, etc.) and supported payment systems (ArCa, Mastercard, VISA, etc.) on the device.",
+        "i2": "The Cardholder bears full risk related to using the Payment Card, PIN code, CVV/CVC code, and password provided by the Bank.",
+        "i3": "The Cardholder must keep the PIN code confidential and not disclose it to others. The Bank is not liable for unauthorized use resulting from the Cardholder's PIN becoming accessible to third parties.",
+        "i4": "The Cardholder may change the PIN code at their discretion at an ATM supporting that feature by entering the current PIN and new PIN.",
+        "i5": "The Cardholder may not transfer the Payment Card or disclose the PIN code, CVV/CVC code, or password to others, and must prevent them and card data from being visible or accessible to third parties.",
+        "i6": "Writing the PIN code on the Payment Card or storing the card and PIN code together is prohibited.",
+        "i7": "When using the Payment Card, the PIN code must be entered so it is not visible to others and not recorded by any video/audio device.",
+        "i8": "The Cardholder must enter the PIN code when required by the terminal/equipment for the transaction, including NFC payments when exceeding the PIN-less threshold.",
+        "i9": "For online transactions (virtual merchants), entering the CVV/CVC code may be required instead of the PIN code.",
+        "i10": "Entering or disclosing the PIN code online (at virtual merchants) is prohibited. If disclosed, immediately stop the transaction, notify the Bank, and block the card.",
+        "i11": "For online card transactions, prefer secure-payment websites. Online casinos and bookmakers carry higher risk.",
+        "i12": "Exercise extra caution at entertainment and similar venues. Do not entrust the Payment Card to others or allow its use outside your line of sight.",
+        "i13": "Do not use ATMs, cash/service points, or equipment that appear untrustworthy or suspicious, or have extra devices, wires, tape, or suspicious items attached to card readers, keypads, or cash dispensers.",
+        "i14": "The Bank bears no liability for Cardholder losses resulting from transactions violating these rules, or from use, disclosure to third parties, or compromise of the card, PIN, password, card details (card number, CVV/CVC, expiry date), or OTP code."
+      },
+      "s4": {
+        "title": "Using the Payment Card",
+        "i1": "The following transactions are performed with a Payment Card: topping up the Card account, cash withdrawal from the Card account, non-cash payments, and card-to-card transfers.",
+        "i2": "The Cardholder may top up the Card account in cash or non-cash ways.",
+        "i3": "Cash top-ups can be made at the Bank's Head Office or branches, as well as via cash-in ATMs, payment terminals of the Bank, or payment terminals of other banks and payment organizations.",
+        "i4": "Non-cash top-ups are made by transfer to the Card account from bank accounts of the Cardholder or others at the Bank or other banks.",
+        "i5": "Cash deposited via Bank payment terminals at the Head Office or branches becomes available on the card immediately and in the account the next working day. Transfers from other Bank accounts usually become available on the card within up to 30 (thirty) minutes (absent technical/software issues at the ArCa processing center).",
+        "i6": "Cash-in capabilities and limits of other banks' and organizations' devices (currency, banknote denominations/types, etc.) are set by the device operator and/or payment system.",
+        "i7": "Cash withdrawals can be made via ATMs or POS terminals where the relevant payment system's cards are accepted.",
+        "i8": "During cash withdrawals, the withdrawal fee may be calculated and added to the requested amount during authorization.",
+        "i9": "When withdrawing cash at other banks' ATMs or cash points, the servicing bank may set additional withdrawal fees.",
+        "i10": "Transaction amounts are debited or credited (C2C) on the card immediately, and recorded on the Card account the next working day for ArCa transactions, or in 2–5 working days outside ArCa."
+      },
+      "s5": {
+        "title": "Performing Foreign Currency Transactions",
+        "i1": "Payment Card transactions can be carried out in the Card account currency or in a currency different from the Card account currency.",
+        "i2": "For transactions in the account currency, the amount is charged from the Card account in the same currency without conversion.",
+        "i3": "If the transaction currency differs from the Card account currency, the amount is converted into the Card account currency upon transaction processing.",
+        "i4": "Within the ArCa processing center, conversion is performed at the Central Bank of Armenia exchange rate taking into account established percentage deviations.",
+        "i5": "Outside the ArCa processing center, in Visa, Mastercard, and UnionPay systems, authorization, clearing, and settlement conversions occur, with an additional fee (2%) charged for currencies other than USD."
+      },
+      "s6": {
+        "title": "Capture / Seizure of Payment Card",
+        "i1": "If the Payment Card is used improperly by the Cardholder (for example, entering a wrong PIN 3 times or forgetting the card in an ATM), it may be captured by the ATM.",
+        "i2": "If a Payment Card is captured in an ATM during a transaction without a capture reason message, the Cardholder must immediately call the Bank and check the card status.",
+        "i3": "If the captured Payment Card is not blocked, the Cardholder visits the Bank and retrieves it with an ID document.",
+        "i4": "The Bank seizes a Payment Card if it is found stolen, used unlawfully, or in breach of agreement."
+      },
+      "s7": {
+        "title": "Reissuance of Payment Card",
+        "i1": "Before the Payment Card's validity expires, the Cardholder may reissue it upon application.",
+        "i2": "After expiration, a Payment Card is not reissued if the Cardholder did not notify of the desire to reissue within 10 (ten) days prior to expiry.",
+        "i3": "A reissued card is provided to the Cardholder no later than 5 (five) working days after the old card expires.",
+        "i4": "Reissuance is also carried out upon application in cases of card or PIN loss, damage, and other situations."
+      }
+    },
+    "social": {
+      "title": "Social Security Payment Cards",
+      "bannerDesc": "We offer ARCA pension payment cards to pensioners solely for servicing pension amounts, provided under the agreement signed on January 21, 2011 with the State Social Security Service.",
+      "p1": "We issue and service cards in accordance with our approved Pension Card Issuance and Servicing Tariffs.",
+      "p2": "You can submit an application to receive cards at our Head Office or any branch.",
+      "p3": "You can find detailed information on card issuance, servicing, and usage here.",
+      "noteLabel": "Note:",
+      "noteText": "Pensioner: a person whose pension is paid non-cash by transfer to a bank account opened at the Bank. Pension: monetary payments provided under pension, honorarium, cash assistance, and other social security programs.",
+      "opsTitle": "Operations Performed with Payment Cards",
+      "opsSubtitle": "With payment cards you can:",
+      "ops": {
+        "o1": "Withdraw funds available in your card account from ATMs and cash withdrawal points (POS terminals).",
+        "o2": "Make non-cash payments at retail and service points (for goods or services in stores, restaurants, hotels, and other service locations).",
+        "o3": "Make utility payments via ATMs or online (by registering a virtual card at www.arca.am).",
+        "o4": "Perform online transactions (payments, purchases).",
+        "o5": "Transfer money card-to-card via ATMs or online.",
+        "o6": "When using our online banking service, you can top up funds (from current account to card account) without visiting us and immediately manage those funds using your card."
+      },
+      "smsNoteLabel": "Note.",
+      "smsNoteText": "To monitor monetary movement on the card account, we activate the SMS notification service (you can submit a written request to opt out of SMS notifications). When making online payments, you can use the 3D Secure service.",
+      "usefulTitle": "Useful Information",
+      "usefulSubtitle": "When making card payments, remember:",
+      "useful": {
+        "u1": "You can pay with cards at retail and service points displaying the logo of the respective card system.",
+        "u2": "Before signing a receipt when paying by card, verify that the amount on the receipt matches your transaction amount.",
+        "u3": "Always keep your card in sight when paying by card.",
+        "u4": "If you cancel a purchase, request cancellation (VOID) of your payment and keep the receipt until receiving your next statement to verify no charge occurred."
+      },
+      "warnTitle": "Warning",
+      "warn": {
+        "w1": "Keep your PIN code confidential (do not disclose it to others). You bear responsibility for all transactions executed with the PIN code. We are not liable for unlawful or unauthorized card use resulting from your PIN becoming accessible to third parties.",
+        "w2": "In case of card loss or theft, immediately call us at (+374 10) 605555 or Armenian Card payment system at (+374 10) 592222 and provide the code word specified in your card application. Card operation will be stopped immediately after the call.",
+        "w3": "Delay in notifying US of card loss or theft may result in transactions by others using your card.",
+        "w4": "We are not liable for damage caused to you during the period between losing the card and notifying us.",
+        "w5": "You are responsible for all transactions performed with the card until the moment you notify us of the need to stop card operation due to loss or theft."
+      }
+    },
+    "docs": {
+      "d1": "Pension Cards",
+      "d2": "Evoca Gift Cards (Information Summary)",
+      "d3": "Information Summary (Bank Accounts) 08.06.26",
+      "d4": "Visa Digital Cards (Information Summary)",
+      "d5": "Main Terms and Conditions for Transactions with Cards Digitized in the EvocaTouch Mobile App Using Payment Cards of EVOCABANK CJSC",
+      "d6": "Visa Infinite Cards (Information Summary)",
+      "d7": "UnionPay Business Platinum Cards (Information Summary)"
+    },
+    "items": {
+      "c1": {
+        "desc": "Love to travel? Then it's time to get the Evoca Mastercard Travel Card, which will become your indispensable travel companion.",
+        "f1Val": "1.5%",
+        "f1Label": "Cashback for payments made abroad",
+        "f2Val": "6 entries",
+        "f2Label": "Lounge Key lounges for you and your guests",
+        "f3Val": "6 times",
+        "f3Label": "Fast track access for you and your guests",
+        "f4Val": "16,000֏",
+        "f4Label": "Annual card servicing"
+      },
+      "c2": {
+        "desc": "Premium benefits with a premium card.",
+        "f1Val": "30,000 ֏",
+        "f1Label": "Servicing fee",
+        "f2Val": "6 entries",
+        "f2Label": "Airport business lounges"
+      },
+      "c3": {
+        "desc": "Discover premium banking and a personalized financial experience with the Wilco Visa Infinite card."
+      },
+      "c4": {
+        "desc": "Buy an Evoca Gift Card and the best gift will be yours :)"
+      },
+      "c5": {
+        "desc": "Choosing a gift for loved ones is responsible and pleasant, yet also time-consuming and stressful."
+      },
+      "c6": {
+        "desc": "Visa Infinite is the highest-tier card of the Visa payment system.",
+        "f1Val": "1%",
+        "f1Label": "Cash withdrawal at Bank cash points",
+        "f2Val": "1.2%",
+        "f2Label": "Cash withdrawal at ArCa member banks' cash points",
+        "f3Val": "1.5%",
+        "f3Label": "Cash withdrawal at non-ArCa member banks' cash points",
+        "f4Val": "100,000 ֏",
+        "f4Label": "Annual servicing"
+      },
+      "c7": {
+        "desc": "Look at life through purple glasses and see the many benefits of the Visa Vision card :)"
+      },
+      "c8": {
+        "desc": "Mastercard World Digital is now available in the EvocaTOUCH app.",
+        "f1Val": "2%",
+        "f1Label": "Cash withdrawal at Bank ATMs",
+        "f2Val": "2.5%",
+        "f2Label": "Cash withdrawal at ATMs of RA banks that are ArCa members"
+      },
+      "c9": {
+        "desc": "This premium card will become your partner on the road to success.",
+        "f1Val": "0.5%",
+        "f1Label": "Cash withdrawal",
+        "f2Val": "5 years",
+        "f2Label": "Card validity",
+        "f3Val": "15,000 ֏",
+        "f3Label": "Annual servicing fee"
+      },
+      "c10": {
+        "desc": "One card, unlimited adventures :)"
+      },
+      "c11": {
+        "desc": "Your companion for fast and convenient payments worldwide.",
+        "f1Val": "0.5%",
+        "f1Label": "Cash withdrawal",
+        "f2Val": "5 years",
+        "f2Label": "Card validity",
+        "f3Val": "15,000 ֏",
+        "f3Label": "Annual servicing fee"
+      },
+      "c12": {
+        "desc": "When modern meets creative, the ideal gift is born."
+      },
+      "c13": {
+        "desc": "Highlight your status with your Mastercard Gold card.",
+        "f1Val": "0%",
+        "f1Label": "Cash withdrawal at Bank cash points up to 2 mln ֏",
+        "f2Val": "15,000 ֏",
+        "f2Label": "Annual servicing"
+      },
+      "c14": {
+        "desc": "Anywhere in the world you are, your funds will be available 24/7.",
+        "f1Val": "5,000 ֏",
+        "f1Label": "Annual card servicing"
+      },
+      "c15": {
+        "desc": "Order the Evoca Digital card now in the EvocaTOUCH app.",
+        "f1Val": "1,000 ֏",
+        "f1Label": "Annual servicing"
+      },
+      "c16": {
+        "desc": "Make contactless transactions up to 20,000 AMD with the Visa Classic card.",
+        "f1Val": "5,000 ֏",
+        "f1Label": "Annual servicing"
+      },
+      "c17": {
+        "desc": "Every purchase and payment with Evocabank is safe and reliable.",
+        "f1Val": "1,500 ֏",
+        "f1Label": "Annual servicing"
+      },
+      "c18": {
+        "desc": "One card, many possibilities.",
+        "f1Val": "2,500֏",
+        "f1Label": "annually (250֏ monthly)"
+      },
+      "c19": {
+        "desc": "When going on a business trip, you can cover representation expenses with the Visa Business card."
+      },
+      "c20": {
+        "desc": "Choosing a gift is no longer hard :)"
+      },
+      "c21": {
+        "desc": "Everything in one gift card"
+      },
+      "c22": {
+        "desc": "Issuance of new cards has been discontinued since 25.11.2024",
+        "f1Val": "15,000 ֏",
+        "f1Label": "Annual servicing"
+      }
+    }
+  },"depositsPage": {
+  "tabDeposits": "Deposits",
+  "tabImportant": "Important Information",
+  "breadcrumbIndividual": "Individual",
+  "back": "← Back",
+  "depositButton": "Place a Deposit",
+  "aboutDeposit": "About the Deposit",
+  "mainConditions": "Main Terms",
+  "indicators": "Key Indicators",
+  "importantTitle": "Important Information",
+  "generalProvisions": "General Provisions",
+  "detailsBtn": "Details >",
+  "money": "Amount",
+  "term": "Term",
+  "rate": "Interest Rate",
+  "replenishment": "Replenishment",
+  "startFrom": "From",
+  "upTo": "up to",
+  "d1TermVal": "31–1,825 days",
+  "d2TermVal": "turning 18",
+  "d3TermVal": "31–1,825 days",
+  "important": {
+    "p1": "EVOCABANK CJSC (hereinafter referred to as the Bank) attracts time deposits (hereinafter referred to as the Deposit) from legal entities and individuals (residents, non-residents).",
+    "p2": "Deposits are accepted in AMD, USD, EUR, and RUB.",
+    "p3": "Deposits are accepted both in cash and non-cash form.",
+    "p4": "Interest accrued on deposits is paid both in cash and non-cash form.",
+    "p5": "Placement of a Deposit by an individual client is formalized by signing the Application-Agreement in the form set by the Bank and/or submitting an electronic application.",
+    "p6": "The Application-Agreement / electronic application specifies the Deposit type, amount, currency, term, interest rate, and other necessary terms.",
+    "p7Intro": "An operating day for placing deposits is considered:",
+    "p7B1": "For deposits placed at the Head Office and branches — the hours set for client servicing at that branch,",
+    "p7B2": "For deposits placed via remote systems — the 24-hour period of the given calendar day",
+    "p8": "Applications for deposit placement and replenishment submitted during a given operating day are executed within the same operating day.",
+    "p9": "Deposits of individual Depositors are guaranteed in accordance with the RA Law on Guaranteeing the Recovery of Bank Deposits of Individuals. Clients can review guaranteed deposit limits on the Bank's website, in the Deposit Information Summary, and in the notice provided upon placing a Deposit.",
+    "p10": "Repayment of the Deposit amount is made on the last day of the Deposit agreement, or if that day is a non-working day, on the next working day.",
+    "p11": "Accrued interest is paid according to the interest payment frequency specified by the Client in the Application-Agreement / Agreement.",
+    "p12Intro": "Fees for cash operations related to deposits are set by the cash operation tariffs in the Bank's 'Tariffs and Rates' (TRM14-0002-02/1), except for RUB deposits.",
+    "p12B1": "A Deposit placed in cash RUB is repaid in cash RUB, and a Deposit placed in non-cash RUB is repaid in non-cash RUB without fees.",
+    "p12B2": "If a Deposit placed in non-cash RUB is repaid in cash RUB, the fee set for RUB cash withdrawal on the repayment day is charged.",
+    "p12B3": "If a Deposit placed in cash RUB is repaid in non-cash RUB, the fee set for RUB cash deposit on the repayment day is charged.",
+    "p13": "Interest accrued on foreign currency deposits may, at the depositor's wish, be paid in the currency in which the deposit was placed, as well as in AMD based on the Bank's non-cash buying exchange rate for that currency on the payment day."
+  }
+},"accountsPage": {
+    "here": "here",
+    "open": "Open",
+    "close": "Close",
+    "breadcrumb": {
+      "individual": "Individual",
+      "accounts": "Accounts"
+    },
+    "tabs": {
+      "saving": "Evoca Savings Account",
+      "opening": "Account Opening and Servicing",
+      "metal": "Unallocated Metal Accounts"
+    },
+    "metal": {
+      "title": "Unallocated Metal Accounts",
+      "bannerDesc": "We offer unallocated metal accounts intended for accounting non-cash gold. These demand accounts allow you to save in non-cash gold as well as grow your savings thanks to rising gold prices on the international market.",
+      "conditionsTitle": "Main Terms",
+      "c1": "We open accounts for resident and non-resident clients solely in 999.9 fineness gold, with no minimum balance requirement. You can buy non-cash gold from us starting from 31 grams (gold is quoted per gram). Daily gold quotes are published on our website and change depending on gold prices on international markets.",
+      "c2": "We account for non-cash gold in accounts in AMD at the settlement price announced by the Central Bank of Armenia and by weight in grams with 0.01-gram accuracy or in troy ounces with 0.001 troy ounce accuracy (one troy ounce equals 31.10348 grams).",
+      "c3": "When opening metal account(s), we are guided by RA legislation, normative acts and decisions of the Central Bank of Armenia, and our internal legal acts.",
+      "opsTitle": "The following operations can be performed with these accounts:",
+      "opsTopUp": "account top-up by buying non-cash gold from the Bank and crediting it to the account, as well as by transferring non-cash gold from your or another person's metal account at the same or another bank,",
+      "opsWithdraw": "account debiting by selling non-cash gold held in the account to the Bank, as well as by transferring non-cash gold to your or another person's metal account at the same or another bank.",
+      "c5": "Metal accounts may be pledged as collateral.",
+      "docsTitle": "Documents required to open an account:",
+      "doc1": "Application per our template.",
+      "doc2": "Passport and social card or a certificate of not having one, or only an ID card.",
+      "doc3": "Other documents upon our request.",
+      "c7BeforeLink": "To open accounts, you can apply to our Head Office and any branch. You can review the tariffs and terms for servicing and performing operations on metal accounts",
+      "c7AfterLink": ".",
+      "goldLoanBeforeLink": "At Evocabank you can also get gold-backed loans on the most convenient terms.",
+      "goldLoanLinkText": "The gold-backed loan",
+      "goldLoanAfterLink": "is provided against gold items for personal, family, household, or other use unrelated to entrepreneurial activity, for ordering or acquiring goods (works, services).",
+      "warning": "Attention. The Deposit Guarantee Fund does not compensate metal accounts."
+    },
+    "opening": {
+      "title": "Account Opening and Servicing",
+      "bannerDesc": "We offer current bank accounts in AMD and foreign currencies, serviced in accordance with our tariffs. Resident and non-resident individuals of Armenia can open accounts with us.",
+      "offerBeforeBold": "Our contractual relationship with you is governed by the ",
+      "offerBold": "TERMS AND CONDITIONS FOR PROVISION OF COMPREHENSIVE BANKING SERVICES",
+      "offerAfterBold": ", which is a public offer and is deemed accepted by you from the moment you submit a properly completed and authenticated application/request to use banking services in person or via remote systems. You can review the Terms and Conditions for Provision of Comprehensive Banking Services ",
+      "offerEnd": ".",
+      "branchBanner": "To open accounts, you can apply to our Head Office or any branch (except Erebuni).",
+      "necessaryInfo": "NECESSARY INFORMATION",
+      "acc1Title": "Required Documents",
+      "acc1Item1": "Account opening application per our template.",
+      "acc1Item2": "Passport and social card or a certificate of not having one, or only an ID card.",
+      "acc1Item3": "Other documents upon our request.",
+      "acc2Title": "Account Opening Procedure",
+      "acc2Item1": "You can open a current account in AMD, USD, EUR, RUB, CAD, CHF, and GBP.",
+      "acc2Item2": "Before opening the account, our staff inform you of account opening and servicing terms.",
+      "acc2Item3": "After verifying the authenticity and validity of submitted documents, we sign the agreement with you."
+    },
+    "saving": {
+      "title": "Evoca Savings Account",
+      "bannerDesc": "Earn income simply by keeping your money in your savings account.",
+      "desc": "Grow your money or keep it always accessible? No need to choose anymore. With the Evoca Savings Account, you can simultaneously save, add funds, and keep them accessible whenever needed."
+    }
+  },"transfersPage": {
+    "scheduleLabel": "Working hours:",
+    "transfersDesc": "We carry out money transfers within Armenia and abroad in AMD and foreign currency.",
+    "breadcrumb": {
+      "individual": "Individual",
+      "transfers": "Transfers"
+    },
+    "tabs": {
+      "transfers": "Money Transfers",
+      "systems": "Payment Systems"
+    },
+    "systems": {
+      "moneytun": {
+        "desc": "MoneyTun has been operating since 2007. The organization's goal is to ensure safe and secure transactions between America and Armenia based on decades of experience. Money transfers make up a significant share of services provided by MoneyTun.",
+        "phoneLabel": "MoneyTun Customer Service phone number:",
+        "phone": "+374 10 27 72 85",
+        "s1": "Monday–Friday 10:00–17:30",
+        "s2": "Saturday 10:00–14:00",
+        "s3": "Sunday 10:00–13:00"
+      },
+      "ria": {
+        "desc": "Operates in more than 509,000 service locations across 182 countries. Transfers are made in USD and EUR. Fees are charged according to the tariffs set by the RIA system.",
+        "phoneLabel": "Ria Customer Service phone number for Armenia:",
+        "phone": "+374 94 23 59 00",
+        "schedule": "Monday–Friday, 09:00–18:00 (Yerevan time)",
+        "langsLabel": "Customer support languages:",
+        "langs": "Russian, English"
+      },
+      "ubpay": {
+        "desc": "UBPay is a fast money transfer system designed for non-commercial money transfers between individuals. Through the system you can make transfers from Armenia to Russia and vice versa.",
+        "phoneLabel": "UBPay Customer Service phone number:",
+        "phone": "+374 43 00 49 35"
+      },
+      "intelexpress": {
+        "desc": "Operates in more than 57,000 locations across 90 countries (Russia, other CIS countries, Great Britain, China, European countries, etc.). Transfers are made in RUB, USD, and EUR. Fees are charged according to tariffs set by IntelExpress.",
+        "phoneLabel": "INTELEXPRESS Customer Service phone number:",
+        "phone": "+995 32 2 49 25 25"
+      },
+      "stak": {
+        "desc": "The goal of the Armenian unified money transfer system 'STAK' is to organize quality money transfers for resident and non-resident clients. The system allows sending and receiving transfers in USD and EUR.",
+        "title": "'STAK' transfer system"
+      },
+      "moneygram": {
+        "desc": "Operates in more than 125,000 locations across 170 countries. USD and EUR are transferred from abroad to Armenia, and only USD from Armenia abroad. Fees are charged according to MoneyGram's scale.",
+        "phoneLabel": "MoneyGram Customer Service phone number:",
+        "phone": "1-800-926-9400"
+      }
+    }
+  },"securitiesPage": {
+    "here": "here",
+    "open": "Open",
+    "close": "Close",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "breadcrumb": {
+      "individual": "Individual",
+      "securities": "Securities"
+    },
+    "tabs": {
+      "investment": "Investment Services",
+      "bonds": "Bonds",
+      "hpd": "CDA Services",
+      "repo": "Repo / Reverse Repo Transactions",
+      "invest": "EvocaINVEST"
+    },
+    "investment": {
+      "title": "Investment Services",
+      "bannerDesc": "Evocabank offers investment services and provides opportunities for new sources of income tailored to your needs and wishes.",
+      "p1": "The Bank provides investment services to its clients in both local and international markets. Services offered by the Bank are available to legal entity and individual clients.",
+      "howToBecomeTitle": "How to become a client?",
+      "howToP1BeforeLink": "To use investment services, you need a current bank account at the Bank; you can review the documents required to open one ",
+      "howToP1AfterLink": ".",
+      "howToP2": "To open a brokerage account, you need to visit the Bank's Head Office.",
+      "addressLabel": "Address:",
+      "addressValue": "Yerevan, 44/2 Hanrapetutyan St.",
+      "contactLabel": "Contact:",
+      "phoneLabel": "Tel:",
+      "emailLabel": "Email:",
+      "riskWarning": "ATTENTION. THE CLIENT BEARS THE RISK ASSOCIATED WITH EXECUTING TRANSACTIONS IN FINANCIAL MARKETS. The Bank WILL NOT COMPENSATE the client's losses unless they resulted from dishonest conduct by the Bank.",
+      "acc1Title": "Rules for Provision of Investment Services",
+      "acc1Sub": "Rules for Provision of Brokerage Services in the Securities Market",
+      "acc1Body": "These rules define the procedure and terms for accepting/transmitting orders to conclude securities transactions submitted by our clients, communicating with clients, and executing securities transactions on behalf of clients.",
+      "acc2Title": "Service Tariffs",
+      "acc2Link": "Tariffs for Provision of Services in Local and Russian Markets"
+    },
+    "bonds": {
+      "title": "Bonds",
+      "bannerDesc": "Evocabank gives you the opportunity to purchase bonds and earn high returns. We want to be part of your prosperous future.",
+      "p1": "For the first time in the Armenian financial system, Evocabank, as an innovative and modern Bank, carried out online placement of its issued bonds via the EvocaTOUCH app.",
+      "p2": "Bonds are in-demand and high-yield financial instruments. They are secure and have several advantages:",
+      "b1": "Funds attracted through nominal bonds are considered guaranteed bank deposits and are guaranteed by the Deposit Guarantee Fund in amounts defined by RA legislation.",
+      "b2": "Income received from bonds listed on the Armenia Securities Exchange is exempt from income tax and non-resident profit tax, ensuring higher yield.",
+      "acc1Title": "Bond Issuance",
+      "tableTitle": "TERMS OF ISSUED BONDS",
+      "colIndicator": "Indicator",
+      "colAmd": "AMD",
+      "colUsd": "USD",
+      "r1Label": "Nominal value",
+      "r1Amd": "10,000 AMD",
+      "r1Usd": "100 USD",
+      "r2Label": "Total volume",
+      "r2Amd": "3,000,000,000 AMD",
+      "r2Usd": "15,000,000 USD",
+      "r3Label": "Maturity / Term",
+      "r3Val": "36 months",
+      "r4Label": "Annual interest rate",
+      "r4Amd": "10%",
+      "r4Usd": "5%",
+      "r5Label": "Payment frequency",
+      "r5Val": "Quarterly",
+      "prospectusNote": "The bond program prospectus was registered by Decision No. 1/254A of the CBA Governor dated 03.07.2024.",
+      "acc2Title": "Frequently Asked Questions About Bonds",
+      "q1": "? What is a bond?",
+      "a1": "A bond is a debt security certifying the holder's right to receive the nominal value and interest.",
+      "q2": "? Are bonds guaranteed?",
+      "a2": "Yes, they are guaranteed by the Deposit Guarantee Fund."
+    },
+    "hpd": {
+      "crumbLabel": "CDA Services",
+      "title": "Central Depository of Armenia (CDA) Services",
+      "bannerDesc": "Evocabank is an Account Operator of the Central Depository of Armenia, intermediating all registry keeping and securities custody services provided by the Central Depository of Armenia.",
+      "p1": "The Central Depository of Armenia provides client servicing exclusively through Account Operators.",
+      "p2": "Based on an agreement with the Central Depository of Armenia, the Account Operator intermediates services provided by the Central Depository of Armenia.",
+      "p3": "Evocabank, as an Account Operator of the Central Depository of Armenia and a member of the regulated market settlement system, provides registry keeping and custody services at both the Bank's Head Office and branches.",
+      "accTitle": "Tariffs and Rules for Intermediation of CDA Services",
+      "tariffsLink": "Tariffs for Intermediation of Services Provided by the Central Depository of Armenia",
+      "rulesLink": "Rules for Intermediation of Services Provided by the Central Depository of Armenia"
+    },
+    "repo": {
+      "bannerDesc": "To attract and place short-term funds, Evocabank executes Repo / Reverse Repo transactions. Through Repo / Reverse Repo transactions, the Bank manages short-term liquidity.",
+      "p1": "The Bank concludes Repo / Reverse Repo transactions exclusively with specialized companies registered and licensed by the Central Bank of Armenia (Banks, Investment Companies, Investment Funds, Credit Organizations, Insurance Companies).",
+      "p2": "Transactions are concluded with RA government treasury and CBA-issued bonds, as well as other corporate bonds issued by RA commercial banks and credit organizations and listed on the Armenia Securities Exchange.",
+      "p3": "The main terms of a transaction are determined through bilateral negotiations."
+    },
+    "invest": {
+      "bannerDesc": "With EvocaINVEST you can invest and manage your assets online.",
+      "usefulTitle": "EvocaINVEST Useful Materials",
+      "v1": "Video 1 (Watch on YouTube)",
+      "v2": "Video 2 (Watch on YouTube)",
+      "v3": "Video 3 (Watch on YouTube)",
+      "v4": "Video 4 (Watch on YouTube)",
+      "faqTitle": "Frequently Asked Questions",
+      "faq": {
+        "q1": "What is a stock?",
+        "a1": "A stock is a security representing an ownership share in a company. When buying a stock, an investor becomes a partial owner of that company and can earn profit from share price appreciation or dividends paid by the company. Stock prices can change depending on market demand, company performance, and economic conditions.",
+        "q2": "What is a bond?",
+        "a2": "A bond is a debt security. When buying one, you effectively lend money to a company or government for a set period and receive predictable interest income in return.",
+        "q3": "What is an ETF?",
+        "a3": "An ETF (Exchange Traded Fund) is an investment fund bought and sold on an exchange like a regular stock. It typically combines many assets into one instrument, such as stocks, bonds, or an entire index.",
+        "q4": "What is the difference between stocks, bonds, and ETFs?",
+        "a4": "A stock is tied to a single company and generally carries higher return potential along with higher risk.\nA bond is typically a more stable instrument that can provide predictable interest income.\nAn ETF lets you invest in many assets at once through a single instrument, which often helps diversify risk."
+      }
+    }
+  },"salaryPage": {
+    "open": "Open",
+    "close": "Close",
+    "breadcrumb": {
+      "individual": "Individual",
+      "salary": "EvocaSALARY"
+    },
+    "title": "EVOCA SALARY PROJECT",
+    "bannerDesc": "Your salary can give you much more. You just need to choose Evocabank.",
+    "intro": "The Evoca salary project was launched for those who, in addition to receiving their salary on a card, want to gain new opportunities and benefits.",
+    "cards": {
+      "goldTitle": "Bring your salary to Evoca, get a free Mastercard Gold",
+      "gold1": "Premium-class card",
+      "gold2": "Available worldwide",
+      "gold3": "High level of fund security",
+      "gold4": "2% annual interest rate on positive balance",
+      "travelTitle": "Bring your salary to Evoca, get Evoca Travel Card at a 50% discount",
+      "travel1": "Up to 1.5% cashback for payments made abroad",
+      "travel2": "6 free visits to Lounge Key lounges for you and your guests",
+      "travel3": "6 free Fast Track uses for you and your guests",
+      "travel4": "Other travel benefits",
+      "benefitsTitle": "Bring your salary to Evoca, get a range of Benefits",
+      "benefitsDesc": "Becoming an Evoca cardholder gives you the opportunity to use the Evoca Benefits program and receive at more than 100 partners:",
+      "benefit1": "Up to 25% discount",
+      "benefit2": "Up to 25% cashback",
+      "benefit3": "Gift cards",
+      "loansTitle": "Bring your salary to Evoca, get loans at a lower interest rate"
+    },
+    "loans": {
+      "overdraftTitle": "Overdraft or Installment Loan",
+      "overdraft1": "Up to 15x of salary",
+      "overdraft2": "Amount up to 10 million AMD",
+      "overdraft3": "Repayment term up to 60 months",
+      "autoTitle": "Auto Loan",
+      "auto1": "0.5 percentage points lower interest rate",
+      "auto2": "Amount up to 50 million AMD",
+      "auto3": "Repayment term up to 84 months",
+      "auto4": "Purchase of your preferred car from both primary and secondary markets",
+      "realEstateTitle": "Consumer Loan Secured by Real Estate",
+      "realEstate1": "0.5 percentage points lower interest rate",
+      "realEstate2": "Amount up to 100 million AMD",
+      "realEstate3": "Repayment term up to 120 months"
+    },
+    "faqTitle": "Frequently Asked Questions",
+    "faq": {
+      "q1": "Who can join the Evoca salary project?",
+      "a1": "Any individual who wants to receive their salary on an Evocabank card can join the Evoca salary project, regardless of field of activity or employment.",
+      "q2": "Can I use it only if I have a new employer?",
+      "a2": "No. It is enough to provide your Evoca card details to your employer, and your salary will be transferred to the account already opened at Evoca.",
+      "q3": "Can I apply if I am not yet an Evoca client?",
+      "a3": "Of course. Even if you are not yet an Evoca client, you can still join the Evoca salary project.",
+      "q4": "When will I start using the benefits?",
+      "a4": "You can use the benefits from the moment your first salary is transferred to your Evocabank card. Card benefits apply immediately, and you can use loan benefits after receiving your salary on the Bank's card once.",
+      "q5": "Can I have multiple cards under the salary project?",
+      "a5": "Yes, you can have several active cards issued by the Bank, however under the salary project you can select one of the designated cards to receive your salary on, and you can get the Evoca Travel Card at a 50% discount.",
+      "q6": "How can I apply to join the salary project?",
+      "a6": "To join, you can:\n• Call +37410605555 | 8444\n• Visit any Evocabank branch and get a consultation"
+    }
+  },"touchPage": {
+    "breadcrumb": {
+      "individual": "Individual"
+    },
+    "title": "EvocaTOUCH",
+    "p1": "Many people think it is difficult and unrealistic to be creative in the financial sector, yet for years Evocabank has successfully found out-of-the-box solutions and presented the market with new and modern products.",
+    "p2": "Among those ideas is the new EvocaTOUCH app, which stands out with modern digital solutions and capabilities.",
+    "p3": "The EvocaTOUCH app is secure, convenient, and designed to use a range of banking services directly from a smartphone. Prioritizing safe use of the app, the Bank protects user information and completed transactions using the latest encryption technologies.",
+    "p4": "The EvocaTOUCH app is built with the latest mobile technologies known today.",
+    "p5": "The app was developed following modern User Interface and User Experience principles and has 2 color appearances: Dark and Light. It feels more like a Facebook or Instagram feed—the most important and frequently used features are right on the home screen: Cards, Accounts, Loans, Deposits. Users can create Templates, making bank transfers faster and easier. You can also browse the Bank's news and most relevant products via swipeable stories.",
+    "p6": "The EvocaTOUCH app is available 24/7 to all its users from anywhere in the world, at any time.",
+    "p7": "The new app offers a wide range of features covering everyday banking processes, eliminating the need to visit a physical branch. Without registration or maintenance fees, users can:",
+    "f1": "Open bank accounts,",
+    "f2": "Order a card or open a digital card within seconds,",
+    "f3": "Get a loan,",
+    "f4": "Place a deposit,",
+    "f5": "Make transfers to accounts and cards, both to Armenian and foreign banks,",
+    "f6": "Make bank transfers and payments,",
+    "f7": "Make utility payments,",
+    "f8": "Receive traffic fines online and pay them with one tap,",
+    "f9": "Make transfers using contact details,",
+    "f10": "Ask questions 24/7 via message.",
+    "p8": "One of the app's key strengths is providing personalized banking service. Through a client-centric approach, the Bank lets users tailor the app to their preferences and needs.",
+    "p9": "To increase convenience and security when using the app, users can enable biometric authentication using fingerprint or face recognition systems. In addition, the new app offers fast and easy integration with other financial tools, allowing users to manage their finances through a single app.",
+    "p10": "With EvocaTOUCH, users can have 24/7 access to their finances, monitor their funds, and carry out fast and secure transactions from anywhere in the world, at any time.",
+    "tagline": "EvocaTOUCH is not just a banking app—we believe it will become part of your lifestyle."
+  },"businessLoansPage": {
+    "title": "Business Loans",
+    "moreDetails": "More details",
+    "mainTerms": "Main terms:",
+    "close": "Close",
+    "breadcrumb": {
+      "business": "Business",
+      "loans": "Loans"
+    },
+    "labels": {
+      "term": "Term",
+      "limitOrEq": "Limit or equivalent currency",
+      "annualRate": "Annual interest rate",
+      "subsidyRate": "Interest rate subsidy",
+      "amount": "Amount",
+      "annualNominalRate": "Annual nominal interest rate",
+      "collateral": "Collateral",
+      "speed": "Speed",
+      "limit": "Limit",
+      "repaymentTerm": "Repayment term",
+      "rate": "Interest rate",
+      "gracePeriod": "Grace period",
+      "depositLimit": "Deposit limit",
+      "bondLimit": "Bond limit",
+      "unsecuredLimit": "Unsecured limit",
+      "rateReec": "REEC interest rate",
+      "rateEec": "EEC interest rate",
+      "maxLimit": "Maximum limit",
+      "rateSubsidy": "Interest rate / Subsidy"
+    },
+    "loans": {
+      "l1": {
+        "title": "Fast Business Loan / Credit Line",
+        "desc": "Fast financing for your business development with only a guarantee and a low interest rate.",
+        "d1": "Up to 60 months",
+        "d2": "Up to 30 mln AMD",
+        "d3": "9.22%–17.89%",
+        "full": "The Fast Business Loan is intended for replenishing working capital, acquiring fixed assets, and financing current business expenses. Processing is completed in short timeframes with a minimal document package."
+      },
+      "l2": {
+        "title": "Loan for Raw Material Import in the Textile Sector",
+        "desc": "Evocabank provides a business loan for importing textile raw materials. Apply now to grow your business and stay competitive in the sector.",
+        "d1": "Up to 36 months",
+        "d2": "Up to 500 mln AMD",
+        "d3": "8%",
+        "full": "This loan type enables companies operating in the textile industry to purchase quality raw materials from abroad on favorable terms and with state subsidy support."
+      },
+      "l3": {
+        "title": "Refinancing of Business Loans",
+        "desc": "Move your business loan to Evocabank, get loan refinancing and additional financing on more convenient terms.",
+        "d1": "36–120 months",
+        "d2": "15 mln–500 mln AMD or equivalent currency",
+        "d3": "From AMD: 12% | USD: 9%",
+        "full": "Through refinancing you can consolidate your active loans in one place, reduce your monthly repayment burden, and receive additional funds to expand your business."
+      },
+      "l4": {
+        "title": "Loan Secured by Bonds",
+        "desc": "Get a loan secured by the Bank's bonds and continue developing your business.",
+        "d1": "Evocabank bonds",
+        "d2": "Instant processing",
+        "full": "Your investments in bonds can serve as reliable collateral to solve current business tasks and quickly raise working capital."
+      },
+      "l5": {
+        "title": "Large and SME Business Loan",
+        "desc": "Grow your business with Evocabank on mutually beneficial terms.",
+        "d1": "Up to 4 bln AMD or equivalent currency",
+        "d2": "Up to 180 months",
+        "d3": "From 8.2%",
+        "full": "Designed for large-scale projects of large and medium businesses, acquisition of fixed assets, and long-term investments."
+      },
+      "l6": {
+        "title": "Evoca GO",
+        "desc": "Take advantage of mutually beneficial lending under the program financed by the European Investment Bank (EIB).",
+        "d1": "Up to 500 mln AMD",
+        "d2": "Up to 90 months",
+        "d3": "10.5%",
+        "d4": "Up to 30 months for principal",
+        "full": "The Evoca GO program is implemented in cooperation with the European Investment Bank, offering concessional terms and long-term financing for businesses."
+      },
+      "l7": {
+        "title": "GCF Loans — Energy Efficiency for SMEs Program",
+        "desc": "If you want to acquire EE equipment and machinery or make other energy-efficient investments, this loan is for you.",
+        "d1": "Up to 500 mln AMD",
+        "d2": "Up to 5 years",
+        "d3": "From 9%",
+        "full": "This program helps reduce energy-saving costs by acquiring modern eco-friendly equipment and technologies."
+      },
+      "l8": {
+        "title": "Loan / Credit Limit Secured by Deposit",
+        "desc": "Do not touch your accumulated savings—we have a more advantageous option to resolve your financial needs.",
+        "d1": "Up to 95% of deposit amount",
+        "d2": "Up to 80% of bond amount",
+        "full": "Get the loan funds you need without closing your deposit or savings accounts, while continuing to earn interest income."
+      },
+      "l9": {
+        "title": "KfW Program: Green Financing for Business",
+        "desc": "If you want to make energy-efficient and energy-saving investments to cut business costs and boost efficiency, this financing is for you.",
+        "d1": "Up to 10 mln AMD without collateral",
+        "d2": "9.5% (actual up to 10%)",
+        "d3": "10.25% (actual up to 10.75%)",
+        "d4": "Up to 120 months",
+        "full": "Implemented in cooperation with German bank KfW, this program provides loans for green and renewable energy projects."
+      },
+      "l10": {
+        "title": "Simple Business Loan",
+        "desc": "Get a Simple Business Loan secured by real estate at a low annual interest rate. The lending decision is made in just 2–4 business days.",
+        "d1": "Up to 50 mln AMD or equivalent currency",
+        "d2": "Up to 60 months",
+        "d3": "From 7.5%",
+        "full": "A fast and convenient loan product secured by real estate to expand your business and create new opportunities."
+      },
+      "l11": {
+        "title": "Account Lending",
+        "desc": "Have you been an account-holding client of Evocabank for at least 1 year? Then Evocabank will help cover your business's current expenses.",
+        "d1": "500 mln AMD or equivalent currency",
+        "d2": "Maximum 12 months",
+        "d3": "From 7%",
+        "full": "Designed for clients with an account at the Bank to quickly cover current and urgent expenses on an overdraft basis."
+      },
+      "l12": {
+        "title": "Credit Line",
+        "desc": "If you have an organization or are an individual entrepreneur and want to always have loan funds available, you can use Evocabank's revolving and non-revolving credit lines.",
+        "d1": "Up to 1.5 bln AMD",
+        "d2": "Up to 5 years",
+        "d3": "From 6%",
+        "full": "Ensure business continuity with a credit line that lets you draw and repay funds as needed."
+      },
+      "l13": {
+        "title": "Loan Under Productivity Promotion Program (valid until 31.12.2026)",
+        "desc": "Affordable financing to modernize your business and boost productivity.",
+        "d1": "Up to 1 bln AMD or equivalent currency",
+        "d2": "Up to 120 months",
+        "d3": "From 6% | Subsidy: up to 6%",
+        "full": "Implemented with state support, this program provides high affordability for expanding production capacities."
+      },
+      "l14": {
+        "title": "MSME Financing by KfW Bank",
+        "desc": "Make your capital investments and achieve your business goals with Evocabank.",
+        "d1": "Up to 160 mln AMD",
+        "d2": "Up to 60 months",
+        "d3": "From 9.5%",
+        "full": "Targeted at MSME entities, this loan provides a reliable and long-term financial base for your business initiatives."
+      }
+    }
+  },"leasingPage": {
+    "title": "Evoca Leasing",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "breadcrumb": {
+      "business": "Business",
+      "leasing": "Leasing"
+    },
+    "acc1": {
+      "title": "Evoca Leasing",
+      "intro": "The leased asset can be acquired both from Armenia and abroad, from primary and secondary markets. Leased assets can include:",
+      "obj1": "Production/industrial machinery/production lines,",
+      "obj2": "Cargo/passenger vehicles,",
+      "obj3": "Construction machinery,",
+      "obj4": "Solar power plants,",
+      "obj5": "Medical equipment,",
+      "obj6": "Commercial real estate,",
+      "obj7": "and more.",
+      "advTitle": "Advantages of Leasing",
+      "adv1": "Product without collateral requirement,",
+      "adv2": "No notary or cadastral expenses,",
+      "adv3": "Allows VAT deductions and expense accounting,",
+      "adv4": "Acquisition of the leased asset from abroad without client participation in the purchase process,",
+      "adv5": "Expert evaluation and consultation regarding the leasing project.",
+      "termsTitle": "Terms and tariffs:",
+      "tCurrencyLabel": "Currency:",
+      "tCurrencyVal": "AMD, USD, EUR",
+      "tLesseesLabel": "Lessees:",
+      "tLesseesVal": "RA resident and non-resident legal entities and individual entrepreneurs",
+      "tLimitsLabel": "Leasing limits:",
+      "tLimitsVal": "5,000,001–1,000,000,000 AMD or equivalent currency",
+      "tAdvanceLabel": "Down payment:",
+      "tAdvanceVal": "Minimum 10%",
+      "tTermLabel": "Repayment term:",
+      "tTermVal": "6–72 months depending on the leased asset",
+      "tMethodLabel": "Repayment method:",
+      "tMethodVal": "Annuity, Spring-shaped, Contractual",
+      "tRateLabel": "Annual interest rate:",
+      "tRateVal": "AMD: from 10.5% | USD: from 8% | EUR: from 6%"
+    },
+    "acc2": {
+      "title": "Productivity-Boosting Leasing Under the RA Government's Targeted Economy Modernization Program (valid until 31.12.2026)",
+      "financingLabel": "Financing:",
+      "financingVal": "Leasing",
+      "currencyLabel": "Currency:",
+      "currencyVal": "AMD, USD, or EUR",
+      "lesseeLabel": "Lessee:",
+      "lesseeVal": "RA resident legal entity and individual entrepreneur",
+      "purposeLabel": "Purpose:",
+      "purposeVal": "Purchase or import of new machinery/equipment, capital construction, digitalization programs, and consulting.",
+      "sectorsLabel": "Subsidized sectors:",
+      "sectorsVal": "Manufacturing and mining, construction, information and communication, healthcare, education, etc.",
+      "maxAmountLabel": "Maximum amount:",
+      "maxAmountVal": "Up to 1 bln AMD or equivalent currency.",
+      "termLabel": "Repayment term:",
+      "termVal": "Up to 120 months."
+    },
+    "acc3": {
+      "title": "Leasing for Acquisition of Agricultural Machinery (valid until 30.12.2026)",
+      "currencyLabel": "Currency:",
+      "currencyVal": "AMD",
+      "sectorLabel": "Field of activity:",
+      "sectorVal": "Agriculture",
+      "limitLabel": "Leasing limit:",
+      "limitVal": "5,100,000 – 500,000,000 AMD",
+      "advanceLabel": "Down payment:",
+      "advanceVal": "20%",
+      "termLabel": "Repayment term:",
+      "termVal": "36 – 120 months"
+    },
+    "acc4": {
+      "title": "Vehicle Leasing",
+      "desc": "With Evoca's vehicle leasing you can acquire a passenger, transport, or cargo vehicle from both Armenia and abroad, from the primary or secondary market."
+    }
+  },"specialOfferPage": {
+    "title": "Special Offer",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "breadcrumb": {
+      "business": "Business",
+      "leasing": "Leasing"
+    },
+    "acc1": {
+      "title": "Logic Group LLC",
+      "intro": "For clients not participating in the targeted Productivity Promotion program, Evocabank presents a new offer under which leases will be provided on the following terms:",
+      "colTerm": "Term (months)"
+    },
+    "acc2": {
+      "title": "Auto Gallery CJSC",
+      "intro": "Within the framework of the targeted Productivity Promotion program, Evocabank and its partner Auto Gallery CJSC jointly present a new offer under which leases will be provided with:",
+      "b1": "0.1% annual interest rate",
+      "b2": "up to 36 months repayment term",
+      "b3": "5% down payment",
+      "note": "The offer applies only to cargo vehicles.",
+      "cta": "Hurry to take advantage of this exclusive offer and get leasing on the most convenient and affordable terms today."
+    }
+  },"subNav": {
+    "businessLoans": "Business Loans",
+    "businessDeposits": "Business Deposits",
+    "leasing": {
+      "evocaLeasing": "Evoca Leasing",
+      "specialOffer": "Special Offer"
+    },
+    "accounts": {
+      "openAndMaintain": "Account Opening and Maintenance",
+      "metalAccounts": "Unallocated Metal Accounts"
+    },
+    "securities": {
+      "investmentServices": "Investment Services",
+      "bonds": "Bonds",
+      "cda": "CDA Services",
+      "repo": "Repo / Reverse Repo Transactions",
+      "evocaInvest": "EvocaINVEST"
+    },
+    "tradeFinance": {
+      "guarantee": "Guarantee",
+      "factoring": "Factoring Financing",
+      "letterOfCredit": "Letter of Credit",
+      "collection": "Collection"
+    },
+    "digital": {
+      "vpos": "V-POS Terminal",
+      "pos": "POS Terminal",
+      "tariffs": "Tariffs",
+      "application": "Terminal Installation Application",
+      "mpos": "Evoca Mobile POS' mPOS"
+    },
+    "other": {
+      "safeBoxes": "Safe Deposit Boxes",
+      "transfers": "Transfers"
+    }
+  },"businessDepositsPage": {
+    "title": "Classic Deposit",
+    "bannerDesc": "Classic Deposit will grow your savings with stable high profitability. We accept classic term deposits from individuals and legal entities. When placing a deposit, we provide you with a free international card.",
+    "necessaryInfo": "Necessary Information",
+    "breadcrumb": {
+      "business": "Business",
+      "deposits": "Deposits"
+    },
+    "general": {
+      "title": "General Information",
+      "i1Intro": "We accept term deposits from individual (including individual entrepreneur) and legal entity clients (resident, non-resident):",
+      "i1Sub1": "in AMD, USD, EUR, and RUB,",
+      "i1Sub2": "in cash and non-cash form.",
+      "i2": "We accept deposits under terms and interest rates approved by us.",
+      "i3": "In the process of accepting and returning deposits, we are guided by Legislation, Central Bank decisions, and other legal acts.",
+      "i4": "In accordance with legislative acts, we ensure the confidentiality of deposit placement and related transactions. Providing information about a deposit to third parties is carried out exclusively in cases and procedures established by the Law on Bank Secrecy.",
+      "attLabel": "Attention.",
+      "attText": "The terms of deposit campaigns periodically held by us differ from the general terms of attracting deposits in our system and apply only to deposits attracted within the framework of an officially published campaign."
+    },
+    "interest": {
+      "title": "Procedure for Calculation and Payment of Deposit Interest",
+      "i1": "We calculate interest on the actual balance of the deposit on a daily basis, using a simple method, for the entire term of the deposit agreement. We calculate the interest rate for each day of the deposit at 1/365 of the established interest rate, and for a leap year at 1/366.",
+      "i2": "We calculate interest for the calendar days of the period from the day the deposit enters the bank until the day preceding the day it is returned or debited from the deposit account on other grounds.",
+      "i3": "We pay accrued interest on deposits in cash and non-cash form; at the depositor's wish, interest may be paid in the currency in which the deposit was attracted, as well as in AMD based on the non-cash purchase exchange rate established by us for that currency on the payment day.",
+      "i4Intro": "At your choice, we pay interest under the following options:",
+      "i4Sub1Bold": "Periodic payment of interest,",
+      "i4Sub1Text": "in which case we pay you the interest accrued on the deposit according to a bilaterally agreed schedule, or:",
+      "i4Sub2Bold": "Payment of interest at the end of the agreement term,",
+      "i4Sub2Text": "in which case we pay the interest accrued on the deposit at the end of the agreement's validity (returning it together with the deposit amount).",
+      "attLabel": "Attention:",
+      "attBefore": "We calculate interest on funds in your account based on the NOMINAL interest rate, while the annual INTEREST YIELD shows how much income you would receive if you reinvested the interest earned on your deposit as a deposit. You can review the procedure for calculating annual interest yield (Regulation 8-02) on the",
+      "attAfter": "website."
+    },
+    "accountInfo": {
+      "title": "Information Provided Regarding the Deposit Account",
+      "i1": "During the validity of the agreement, we are obliged to provide you with a relevant statement for each deposit account at least once every 30 days.",
+      "i2": "We provide statements to you in writing by mail, except when you have refused in writing, including via electronic application, the right to receive account statements by mail, on the condition of receiving them electronically or by other means of communication, or in person at our premises. The method of providing account statements is stipulated in the Deposit Agreement.",
+      "i3": "For providing duplicates of deposit account statements or other information (account certificates), a commission is charged from you according to our tariffs presented in the Current Accounts section."
+    },
+    "otherTerms": {
+      "title": "Other Terms",
+      "i1": "If after the expiration of the agreement term you do not demand payment of the term deposit amount or return of the deposit amount placed under other terms after the occurrence of circumstances provided by the agreement, the deposit agreement is considered extended on demand deposit terms, unless otherwise provided by the agreement.",
+      "i2": "We cannot unilaterally reduce the amount of deposit interest determined by the agreement, which you placed on condition of receiving it back after the expiration of a certain term or occurrence of circumstances provided by the agreement, unless otherwise provided by law.",
+      "i3": "In accordance with legislation, you have the right to place a deposit in the name of third parties."
+    },
+    "guaranteed": {
+      "title": "Guaranteed Deposit Limits",
+      "intro": "In accordance with the RA Law on Guaranteeing Compensation of Bank Deposits of Individuals, funds on a settlement, current, term, savings, or other account opened with a bank are considered a bank deposit. Deposits guaranteed by RA law are compensated by the Deposit Guarantee Fund. If in an insolvent bank you have:",
+      "g1Bold": "Only an AMD deposit,",
+      "g1Text": "the guaranteed deposit amount is 16 million drams.",
+      "g2Bold": "Only a foreign currency deposit,",
+      "g2Text": "the guaranteed deposit amount is 7 million drams.",
+      "g3Bold": "AMD and foreign currency deposits,",
+      "g3Text": "and the AMD deposit exceeds 7 million drams, only the AMD deposit is guaranteed up to 16 million drams.",
+      "g4Bold": "AMD and foreign currency bank deposits,",
+      "g4Text": "and your AMD deposit amount is less than 7 million drams, the AMD deposit is guaranteed in full and the foreign currency deposit by the difference between 7 million drams and the compensated AMD bank deposit.",
+      "noteBold": "Note.",
+      "noteText": "All your AMD deposits in the same bank are considered one deposit, and all foreign currency deposits are considered one deposit. If you have deposits in several banks operating in the RA territory, they are guaranteed in each bank up to the maximum limit."
+    },
+    "termsAndTariffs": {
+      "title": "Terms and Tariffs",
+      "colLimits": "Attracted amount limits by currency",
+      "colRatesByTerm": "Annual interest rate by terms",
+      "t1": "91 - 180 days",
+      "t2": "181 - 365 days",
+      "t3": "366 - 545 days",
+      "t4": "546 - 730 days",
+      "t5": "731 - 1095 days",
+      "curAmd": "200,000 - 25,000,000 AMD",
+      "curUsd": "500 - 50,000 USD",
+      "curEur": "500 - 40,000 EUR",
+      "curRub": "30,000 - 3,000,000 RUB",
+      "amdShort": "AMD",
+      "usdShort": "USD",
+      "eurShort": "EUR",
+      "rubShort": "RUB",
+      "n1": "The deposit is accepted from individuals and legal entities both at the Bank's place of operation and through the «EvocaTouch» or «EvocaOnline» remote systems.",
+      "n2": "In case of periodic (monthly, quarterly, semi-annual, annual) payment of interest, an interest rate 0.5% lower than the above scale is set for AMD deposits, and an interest rate 0.25% lower than the above scale is set for USD, EUR, and RUB deposits.",
+      "n3Line1": "The depositor may replenish (increase) their Deposit amount starting from at least 200,000 AMD, 500 USD, 500 EUR, or 30,000 RUB.",
+      "n3Line2": "When placing a deposit with the possibility of addition, an interest rate 0.5% lower than the above scale is set for AMD deposits, and an interest rate 0.25% lower than the above scale is set for USD, EUR, and RUB deposits. The total of all replenishments made cannot exceed the initial Deposit amount. Replenishment of the Deposit amount is not allowed during the last 3 (three) months of the deposit agreement.",
+      "n4Intro": "In case of early termination of the deposit agreement at the depositor's request, the Bank recalculates Deposit interest at the following rates:",
+      "earlyColCur": "Deposit currency",
+      "earlyColUp365": "Up to 365 days",
+      "earlyCol366_1095": "366 - 1095 days",
+      "n5": "Partial reduction of the deposit amount is not allowed."
+    },
+    "extraTerms": {
+      "title": "Additional Terms",
+      "e1": "At the depositor's wish, the Bank may provide a payment card without charging an annual service fee.",
+      "e2Intro": "The types of payment cards provided according to the deposited amount are set below.",
+      "cardColCur": "Deposit currency",
+      "andMore": "{{amount}} and more"
+    }
+  },"businessSecuritiesPage": {
+    "title": "Investment Services",
+    "intro": "The Bank provides investment services to its clients in both local and international markets. The services offered by the Bank are available to legal entity and individual clients.",
+    "howToBecomeClientTitle": "How to become a client?",
+    "howToBecomeClientBefore": "To use investment services, it is necessary to have a current bank account with the Bank; you can review the documents required for opening it",
+    "hereLink": "here",
+    "howToBecomeClientAfter": ".",
+    "brokerAccountNote": "To open a brokerage account, you need to visit the Bank's head office.",
+    "addressLabel": "Address:",
+    "addressValue": "Yerevan, 44/2 Hanrapetutyan St.",
+    "contactLabel": "Contact:",
+    "phoneValue": "Tel.: 374 10 205555",
+    "emailLabel": "E-mail:",
+    "riskWarningLabel": "ATTENTION.",
+    "riskWarningBefore": "The",
+    "riskWarningBold1": "RISK",
+    "riskWarningMid": "related to carrying out transactions in financial markets",
+    "riskWarningBold2": "IS BORNE BY THE CLIENT. THE BANK WILL NOT COMPENSATE",
+    "riskWarningAfter": "the client's losses unless they were caused as a result of unfair conduct by the Bank.",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "breadcrumb": {
+      "business": "Business",
+      "securitiesMarket": "Securities Market"
+    },
+    "acc1": {
+      "title": "Rules for Provision of Investment Services",
+      "brokerageTitle": "Rules for Provision of Brokerage Services in the Securities Market",
+      "brokerageDesc": "These rules define the procedure and terms for accepting/transmitting orders to conclude securities transactions submitted to us by our clients, communicating with clients, and executing securities transactions on clients' accounts, as well as provide general information on possible risks related to carrying out transactions. The rules are developed in accordance with the Civil Code of Armenia, the RA Law on the Securities Market, and normative and other legal acts of the Central Bank of Armenia.",
+      "custodyTitle": "Rules for Securities Custody Activity",
+      "custodyDesc": "These rules define the list of transactions performed with securities accounts, the procedure and terms for providing/executing services, custody-related relations, as well as the rules of the custodian's operations. The rules are developed in accordance with the Civil Code of Armenia, the RA Law on the Securities Market, and other legal acts regulating custody activity (including requirements of the rules of the Central Depository of Armenia)."
+    },
+    "acc2": {
+      "title": "Service Tariffs",
+      "item1": "Tariffs for Provision of Services in Local and Russian Markets",
+      "item2": "Tariffs for Provision of Services in International Markets"
+    },
+    "acc3": {
+      "title": "Additional Information",
+      "item1": "Procedure for «Acceptance and Execution of Orders for Concluding Securities Transactions»",
+      "item2": "Procedure for «Limitation of Conflict of Interest»",
+      "item3": "Stock Exchanges",
+      "item4": "Notices on Possible Risks"
+    }
+  },"bondsPage": {
+    "title": "Bonds",
+    "intro": "For the first time in the Armenian financial system, Evocabank, as an innovative and modern Bank, has carried out online placement of bonds issued by it via the EvocaTOUCH application.",
+    "advantagesIntro": "Bonds are in-demand and high-yield financial instruments. They are safe and have a number of advantages:",
+    "adv1": "Funds attracted through nominal bonds are considered a guaranteed bank deposit and, in amounts established by RA legislation, are guaranteed by the Deposit Guarantee Fund.",
+    "adv2": "Income received from bonds listed on the Armenia Securities Exchange is exempt from income tax and non-resident profit tax, ensuring higher profitability.",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "breadcrumb": {
+      "business": "Business",
+      "securitiesMarket": "Securities Market"
+    },
+    "termsHeader": "TERMS OF BONDS TO BE ISSUED",
+    "rowClass": "Class",
+    "rowFaceValue": "Face value",
+    "rowTotalVolume": "Total volume",
+    "rowQty": "Number of bonds issued",
+    "rowTerm": "Circulation term",
+    "rowCouponRate": "Annual coupon interest rate",
+    "rowFrequency": "Coupon payment frequency",
+    "rowUnderwriter": "Underwriter",
+    "valNominalCoupon": "Nominal coupon",
+    "val10kAmd": "10,000 AMD",
+    "val100Usd": "100 USD",
+    "val100Eur": "100 EUR",
+    "val3bAmd": "3,000,000,000 AMD",
+    "val15mUsd": "15,000,000 USD",
+    "val2bAmd": "2,000,000,000 AMD",
+    "val10mUsd": "10,000,000 USD",
+    "val7mEur": "7,000,000 EUR",
+    "val300k": "300,000 pcs",
+    "val150k": "150,000 pcs",
+    "val200k": "200,000 pcs",
+    "val100k": "100,000 pcs",
+    "val70k": "70,000 pcs",
+    "val36Months": "36 months",
+    "val30Months": "30 months",
+    "val39Months": "39 months",
+    "valQuarterly": "Quarterly",
+    "valBankName": "Evocabank CJSC",
+    "tranche14_15": {
+      "title": "FOURTEENTH AND FIFTEENTH ISSUE",
+      "prospectus": "The program prospectus of bonds was registered by Decision No. 1/254A of the CBA Governor dated 03.07.2024."
+    },
+    "tranche12_13": {
+      "title": "TWELFTH AND THIRTEENTH ISSUE",
+      "prospectus": "The program prospectus of bonds was registered by Decision No. 1/254A of the CBA Governor dated 03.07.2024."
+    },
+    "tranche10_11": {
+      "title": "TENTH AND ELEVENTH ISSUE",
+      "prospectus": "The program prospectus of bonds was registered by Decision No. 1/87A of the CBA Governor dated 07.03.2023."
+    },
+    "tranche7_8_9": {
+      "title": "SEVENTH, EIGHTH AND NINTH ISSUE",
+      "prospectus": "The program prospectus of bonds was registered by Decision No. 1/87A of the CBA Governor dated 07.03.2023."
+    },
+    "tranche5_6": {
+      "title": "FIFTH AND SIXTH ISSUE",
+      "prospectus": "The program prospectus of bonds was registered by Decision No. 1/106A of the CBA Governor dated 11.03.2022."
+    },
+    "tranche3_4": {
+      "title": "THIRD AND FOURTH ISSUE",
+      "p1": "Taking into account the significant interest shown by investors in the bonds, Evocabank issued the next tranche of bonds during March.",
+      "p2": "On March 23, 2021, Evocabank issued the 2nd tranche of nominal, coupon, non-documentary, non-callable, non-convertible bonds.",
+      "p3": "The bonds will be listed on the Armenia Securities Exchange and quoted by a market maker.",
+      "p4": "As during the first tranche, the Bank placed 50,000 AMD and 50,000 USD bonds. Coupons will be paid quarterly. The face value of one AMD bond is 10,000 AMD, and of a USD bond is 100 USD.",
+      "p5": "The placement of both the first and second tranches of bonds was completed in just a few hours."
+    },
+    "tranche1_2": {
+      "title": "FIRST AND SECOND ISSUE",
+      "p1": "On March 2, 2021, Evocabank issued in its first tranche AMD and USD nominal, coupon, non-documentary, non-callable, non-convertible bonds with 10% and 5.5% yield and a total volume of 500 mln AMD and 5 mln USD.",
+      "p2": "The Bank placed 50,000 AMD and 50,000 USD bonds.",
+      "p3": "Evocabank completed the placement of its first tranche of bonds on the very first day within a few hours."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions About Bonds",
+      "q1": "What is a bond?",
+      "a1": "A bond (from Latin obligation) is a debt security certifying the holder's right to receive from the bond issuer, within the period specified therein, the face value of the bond as well as interest.",
+      "q2": "What happens if I need the amount invested in bonds before the maturity date?",
+      "a2": "Bonds issued by Evocabank will be listed on the Armenia Securities Exchange, and you can buy or sell them at any time.",
+      "q3": "Why should I buy bonds instead of placing a deposit?",
+      "a3Intro": "Buying bonds is even more profitable and convenient. Bonds have a number of advantages:",
+      "a3b1": "Income received from bonds is exempt from income tax and non-resident profit tax.",
+      "a3b2": "When selling bonds, you retain the interest accrued up to that moment.",
+      "q4": "My deposits are guaranteed by the Deposit Guarantee Fund; what about bonds?",
+      "a4": "Bonds are also guaranteed. According to the RA Law on Guaranteeing Compensation of Bank Deposits of Individuals, funds attracted through nominal bonds issued by the Bank are considered a guaranteed bank deposit and are guaranteed by the Deposit Guarantee Fund.",
+      "q5": "How can I buy Evocabank bonds?",
+      "a5": "To buy bonds, you need to visit any branch of the Bank, fill out the bond acquisition application-order, transfer the amount to a special account, or do it online from anywhere in the world at any time of day.",
+      "q6": "Can I take a loan pledged against bonds if needed?",
+      "a6": "Yes, you can. As with a deposit, in the case of bonds you can also take a short-term loan pledged against bonds. The loan is provided for a maximum of the bond's maturity term at the bond's coupon interest rate +2%."
+    }
+  },"cdaServicesPage": {
+    "title": "Services of the Central Depository of Armenia (CDA)",
+    "breadcrumb": {
+      "business": "Business",
+      "securitiesMarket": "Securities Market",
+      "current": "CDA Services"
+    },
+    "p1": "The Central Depository of Armenia carries out client servicing exclusively through Account Operators.",
+    "p2": "Based on an agreement concluded with the Central Depository of Armenia, the Account Operator intermediates the services provided by the Central Depository of Armenia.",
+    "p3": "Evocabank, as an Account Operator of the Central Depository of Armenia and a member of the regulated market settlement system (RMSSM), provides registry maintenance and custody services, ensuring their provision both at the Bank's Head Office and at branches.",
+    "tariffsLink": "Tariffs for Intermediation Activity of Services Provided by the Central Depository of Armenia (Effective date of tariffs – 01.04.2026)",
+    "rulesLink": "Rules for Intermediation Activity of Services Provided by the Central Depository of Armenia"
+  },"repoTransactionsPage": {
+    "title": "Repo / Reverse Repo Transactions",
+    "breadcrumb": {
+      "business": "Business",
+      "securitiesMarket": "Securities Market"
+    },
+    "p1": "The Bank concludes Repo / Reverse Repo transactions exclusively with specialized companies registered and licensed by the Central Bank of the Republic of Armenia (Banks, Investment Companies, Investment Funds, Credit Organizations, Insurance Companies).",
+    "p2": "Transactions are concluded with RA government treasury bonds and bonds issued by the Central Bank, as well as other corporate bonds issued by RA commercial banks and credit organizations and listed on the Armenia Securities Exchange.",
+    "p3": "The main terms of the transaction are determined as a result of bilateral negotiations."
+  },"evocaInvestPage": {
+    "title": "Invest and earn income with the EvocaINVEST app",
+    "bannerDesc": "Through the EvocaINVEST app, you can invest in a number of international financial markets.",
+    "breadcrumb": {
+      "business": "Business",
+      "securitiesMarket": "Securities Market",
+      "current": "EvocaINVEST"
+    },
+    "brandsHeading": "Apple, Tesla, Google, Amazon, or Nike?",
+    "brandsDesc1": "With EvocaINVEST, you can invest in international and local capital markets. And you can open a brokerage account in just a few minutes directly from the EvocaTOUCH app.",
+    "brandsDesc2": "Buy stocks, bonds, ETFs, and manage your portfolio from one platform.",
+    "instrumentsTitle": "Your investment instruments",
+    "instrumentsDesc": "EvocaINVEST gives you the opportunity to invest in US, European, and Asian stock exchanges by choosing the strategy that suits you.",
+    "instStocksBold": "Stocks:",
+    "instStocksText": "investments in leading global companies",
+    "instBondsBold": "Bonds and Eurobonds:",
+    "instBondsText": "more predictable investments and steady income potential",
+    "instEtfBold": "ETFs:",
+    "instEtfText": "diversified investments through a single instrument",
+    "strategyQuote": "Whether you are just starting to invest or already have experience, making long-term or short-term investments, EvocaINVEST provides all the tools needed for your investment strategy.",
+    "stepsTitle": "Open a brokerage account in 3 simple steps",
+    "step1Title": "1. Download the EvocaTOUCH app",
+    "step1Desc": "Banking and investment features in one app. Available on iOS and Android. Go to the App Store and Google Play to download.",
+    "step2Title": "2. Open a Brokerage Account",
+    "step2Desc": "Go to the «Accounts» section of the app, select «Brokerage Account», and complete registration in a few minutes without visiting the Bank.",
+    "step3Title": "3. Start investing",
+    "step3Desc": "Search for a company by name or ticker in the EvocaINVEST app, place a limit or market order, and track your portfolio.",
+    "stepsImgAlt": "EvocaINVEST Steps",
+    "whyTitle": "Why choose the EvocaINVEST investment platform",
+    "why1Title": "24/7 orders",
+    "why1Desc": "Place your order at any time; it will be queued and executed automatically as soon as the exchange opens.",
+    "why2Title": "Competitive tariffs",
+    "why2Desc": "Competitive and transparent commissions. You review the full tariffs before confirming the transaction.",
+    "why3Title": "Limit and market orders",
+    "why3Desc": "Orders are automatically applied as limit orders for price precision.",
+    "telegramTitle": "Grow not only your portfolio, but also your knowledge",
+    "telegramIntro": "By joining the EvocaINVEST Telegram channel, you will find:",
+    "telegramB1": "Simple and clear materials about investing,",
+    "telegramB2": "Market research and analytics,",
+    "telegramB3": "Expert opinions from international investment professionals,",
+    "telegramB4": "Important updates on global investment markets.",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "usefulMaterialsTitle": "EvocaINVEST useful materials",
+    "faqTitle": "Frequently Asked Questions",
+    "faq": {
+      "q1": "What is a stock?",
+      "a1": "A stock is a security representing an ownership share in a company. When buying a stock, an investor becomes a partial owner of that company and can earn profit from stock price appreciation or dividends paid by the company.",
+      "q2": "What is a bond?",
+      "a2": "A bond is a debt security. When buying it, you effectively lend money to a company or a state for a certain period and receive predictable interest income in return.",
+      "q3": "What is an ETF?",
+      "a3": "An ETF (Exchange Traded Fund) is an investment fund that is bought and sold on an exchange like a regular stock. It usually combines many assets into a single instrument.",
+      "q4": "What is the difference between stocks, bonds, and ETFs?",
+      "a4": "A stock is tied to a single company and has high return and risk potential. A bond is more stable, while an ETF allows you to invest in multiple assets at once.",
+      "q5": "Can I open a brokerage account without visiting a branch?",
+      "a5": "Yes, of course. You need to log in to the EvocaTOUCH app, select «Brokerage Account» in the «Accounts» section, and register completely online."
+    },
+    "importantTitle": "Important",
+    "importantText": "EvocaINVEST allows you to discover investment opportunities; materials presented on this platform and other social platforms are for informational purposes only. Investments involve risks.",
+    "feedbackTitle": "EvocaINVEST Feedback",
+    "form": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "submit": "Submit"
+    }
+  },"tradeFinanceGuaranteePage": {
+    "title": "Guarantee",
+    "breadcrumb": {
+      "business": "Business",
+      "tradeFinance": "Trade Finance"
+    },
+    "p1": "A bank guarantee is an independent, unconditional, and written undertaking assumed by a bank on the instruction of its client (Applicant) in favor of a third party (Beneficiary) to pay the amount specified in the guarantee against a presented demand, if the demand complies with the terms of the guarantee.",
+    "p2": "Bank guarantees, as a rule, are governed by the URDG 758 rules adopted by the International Chamber of Commerce (ICC), unless otherwise provided in the guarantee.",
+    "typesTitle": "Main types of bank guarantees",
+    "typeAdvanceBold": "Advance Payment Guarantee",
+    "typeAdvanceText": "Issued in cases where the Buyer provides an advance payment to the Seller before delivery of goods or provision of services. The guarantee ensures the return of the advance payment to the beneficiary if the applicant fails to fulfill its obligations under the main contract.",
+    "typePerformanceBold": "Performance Guarantee / Performance Bond",
+    "typePerformanceText": "Issued to ensure the proper fulfillment of obligations provided for by a contract. The bank undertakes to pay the beneficiary the amount specified in the guarantee in case of non-fulfillment or improper fulfillment of contractual obligations.",
+    "typeTenderBold": "Tender / Bid Guarantee",
+    "typeTenderText": "Issued for participating in competitions or tenders, as well as for securing a contract, qualification, or advance payment.",
+    "typePaymentBold": "Payment Guarantee",
+    "typePaymentText": "Applied in open account commercial transactions. The guarantee ensures payment to the beneficiary in case the applicant fails to fulfill payment obligations defined by the contract.",
+    "typeCustomsBold": "Customs Guarantee",
+    "typeCustomsText": "Issued in favor of customs authorities and ensures the fulfillment of customs duties, taxes, and other payments in cases provided for by customs legislation. Customs guarantees may be governed by national legislation as well as relevant international rules.",
+    "typeStandbyBold": "Standby Letter of Credit – SBLC",
+    "typeStandbyText": "A standby letter of credit is an independent payment instrument that in its economic essence is equivalent to a bank guarantee. It is usually governed by ICC ISP98 or UCP 600 rules and is applied where issuing a bank guarantee is legally or operationally restricted. Payment under an SBLC is made only if the beneficiary presents a demand complying with the terms.",
+    "advantagesTitle": "Advantages of bank guarantees",
+    "adv1": "reduce commercial and financial risks,",
+    "adv2": "ensure reliable execution of transactions,",
+    "adv3": "allow applying deferred payment terms,",
+    "adv4": "promote long-term and reliable cooperation between partners,",
+    "adv5": "serve as a more flexible and cost-effective instrument compared to loan funds.",
+    "necessaryInfo": "NECESSARY INFORMATION",
+    "contractual": "Contractual",
+    "amdOrForeign": "AMD or foreign currency",
+    "upTo60Months": "Maturity term up to 60 months",
+    "minFeeNote": "For guarantees provided to legal entities and individual entrepreneurs, if the interest amount subject to collection for the actual or entire period of validity of the provided guarantee does not exceed 20,000 AMD, a one-time fee of 20,000 AMD is charged to the Principal.",
+    "fee15k": "15,000 AMD",
+    "fee25k": "25,000 AMD",
+    "payOnDemandVal": "0.5%, min. 50,000 AMD",
+    "loanRateCap": "No more than double the bank interest base rate set by the Central Bank of Armenia",
+    "intlTitle": "International Bank Guarantees",
+    "intl": {
+      "r1Label": "1. Currency",
+      "r1Val": "USD, EUR, RUB, or other foreign currency acceptable to the Bank",
+      "r2Label": "2. Amount limit",
+      "r3Label": "3. Terms",
+      "r4Label": "4. Issuance and/or confirmation of guarantee (annual)",
+      "r5Label": "5. Amendment of guarantee terms (incl. extension)",
+      "r5Val": "0.15%, min. 50,000 AMD",
+      "r6Label": "6. Advising of guarantee",
+      "r6Val": "0.15%, min. 50,000 AMD",
+      "r7Label": "7. Payment under guarantee issued and/or confirmed by the Bank",
+      "r7Val": "0.5%, min. 50,000 AMD",
+      "r8Label": "8. Recall of guarantee",
+      "r8Val": "50,000 AMD"
+    },
+    "localTitle": "Local Bank Guarantees",
+    "local": {
+      "r1Label": "1. Currency",
+      "r2Label": "2. Amount limit",
+      "r3Label": "3. Terms",
+      "r4Label": "4. Fees charged",
+      "r5Label": "5. Amendment",
+      "r6Label": "6. Annual interest rate with cash collateral",
+      "r7Label": "7. Annual interest rate with other collateral",
+      "r8Label": "8. Cancellation",
+      "r9Label": "9. Payment against demand",
+      "r10Label": "10. Upon becoming a loan"
+    },
+    "primeTitle": "Bank Guarantees with Prime Collateral Without Creditworthiness Assessment",
+    "prime": {
+      "r1Label": "1. Currency",
+      "r2Label": "2. Amount limit",
+      "r3Label": "3. Terms",
+      "r4Label": "4. Collateral",
+      "r4Val": "Balance of monetary funds (deposit account or current account balance), as well as bonds issued by the Bank, government bonds",
+      "r5Label": "5. Fees charged",
+      "r6Label": "6. Amendment",
+      "r7Label": "7. Annual interest rate",
+      "r8Label": "8. Cancellation",
+      "r9Label": "9. Payment against demand",
+      "r10Label": "10. Upon becoming a loan"
+    }
+  },"factoringPage": {
+    "title": "Factoring Financing",
+    "breadcrumb": {
+      "business": "Business",
+      "tradeFinance": "Trade Finance"
+    },
+    "p1": "If you want to be more competitive in the market, Evocabank will help you by offering factoring financing.",
+    "p2": "Evocabank also provides factoring financing within the framework of a cooperation agreement with «Export Insurance Agency of Armenia» CJSC.",
+    "p3": "You can arrange factoring at our Head Office and at any branch (except «Hanrapetutyan», «Yerevan Mall», and «Erebuni» branches).",
+    "termsTitle": "Terms and tariffs:",
+    "documentsTitle": "Documents",
+    "infoSummaryLink": "Information Summary (Credit Products) 01.10.2026",
+    "rows": {
+      "r1Label": "1. Factoring limit",
+      "r1Val": "5,000,000 – 1,000,000,000 AMD or equivalent foreign currency",
+      "r2Label": "2. Clients",
+      "r2Val": "RA resident legal entities and individual entrepreneurs carrying out registered activity for at least 12 months.",
+      "r3Label": "3. Validity term of factoring limit",
+      "r3Val": "Up to 24 months",
+      "r4Label": "4. Financing term",
+      "r4Val1": "Up to 120 days,",
+      "r4Val2": "Within the framework of the cooperation agreement with «Export Insurance Agency of Armenia» CJSC - up to 250 days",
+      "r5Label": "5. Financing amount",
+      "r5Val": "Up to 90% of the presented invoice",
+      "r6Label": "6. Annual interest rate on financing amount and currency",
+      "curAmd": "AMD",
+      "curUsd": "USD",
+      "curEur": "EUR",
+      "curRub": "RUB",
+      "from12": "starting from 12%",
+      "from8": "starting from 8%",
+      "from6": "starting from 6%",
+      "r7Label": "7. Penalties paid in case of delay in repayment of financing amount and interest",
+      "r7ValLine1": "For overdue principal: 0.015% per day,",
+      "r7ValLine2": "For overdue interest: 0.1% per day.",
+      "r8Label": "8. Early repayment",
+      "r8Val": "No early repayment penalties apply",
+      "r9Label": "9. Limit approval fee",
+      "r9Val": "0.20% of the limit, min. 10,000 AMD, max. 200,000 AMD",
+      "r10Label": "10. Increase of active limit",
+      "r10Val": "0.20% of the increased part, min. 10,000 AMD",
+      "r11Label": "11. Fee charged per invoice",
+      "r11Val": "0.5-3%, min 10,000 AMD",
+      "r12Label": "12. Limit re-approval",
+      "r12Val": "10,000 AMD",
+      "r13Label": "13. Application review fee",
+      "r13Val": "10,000 AMD",
+      "r14Label": "14. Collateral",
+      "r14ValLine1": "Personal guarantees of the client/debtors upon request,",
+      "r14ValLine2": "In individual cases, for high-risk transactions, additional collateral may also be required"
+    }
+  },"collectionPage": {
+    "title": "Collection",
+    "breadcrumb": {
+      "business": "Business",
+      "tradeFinance": "Trade Finance"
+    },
+    "p1": "Collection is a fast, simple, and effective instrument for receiving payments and settling debts.",
+    "p2": "It is an instruction from the seller to us to transfer documents for supplied goods to the buyer against payment. At the same time, we do not assume any payment obligation, but act as a transmitter of documents (intermediary).",
+    "formsTitle": "The main forms of collection payment are:",
+    "dpBold": "Documents Against Payment (D/P).",
+    "dpText": "we release the documents to the buyer only after they pay for the goods.",
+    "daBold": "Documents Against Acceptance (D/A).",
+    "daText": "we release the documents to the buyer on condition of future payment for the goods (upon acceptance of a deferred payment obligation / bill of exchange). This form of collection is applied when the buyer and seller have an agreement regarding deferred payment.",
+    "tariffsTitle": "Tariffs",
+    "tariffsDesc": "To receive additional information and consultation regarding collection operations, you can contact our Head Office, «International and Foreign Exchange Operations» department."
+  },"vposPage": {
+    "title": "V-POS Terminal",
+    "breadcrumb": {
+      "business": "Business",
+      "digital": "Digital"
+    },
+    "vposBold": "V-POS",
+    "bannerDesc": "(virtual point of sale) is a virtual payment system that provides a convenient, safe, and easy solution for businesses engaged in online commerce. Fast and on-site online payments are an important prerequisite for your customers today.",
+    "p1": "Evocabank will ensure the installation of a V-POS terminal on your website. It will allow you to avoid additional software costs, certification, and subsequent software maintenance.",
+    "p2": "Your customers will be able to make purchases on your website and pay for them using their international VISA, Mastercard, and local ArCa payment cards.",
+    "p3": "V-POS will be available both on your website and in the mobile application.",
+    "whyTitle": "Why install Evocabank's V-POS terminal:",
+    "whyB1": "Your income will grow thanks to online sales,",
+    "whyB2": "Evocabank will charge minimal commissions on sales made via V-POS specifically for your business,",
+    "tariffsIntro": "The standard tariffs for installing V-POS terminals required for registering a service point are:",
+    "table": {
+      "colType": "Transaction type",
+      "colArca": "For transactions made with ArCa payment system cards",
+      "colLocalCards": "For MasterCard, Visa cards issued by banks operating in RA",
+      "colForeignCards": "For MasterCard, Visa cards issued by foreign banks",
+      "colQr": "For payment via QR code",
+      "rowAmount": "Amount of payment",
+      "rowTurnover": "In case of turnover not exceeding 200,000 (two hundred thousand) AMD",
+      "rowCustomDesign": "In case of ordering a non-standard payment page design"
+    },
+    "footnotes": {
+      "f1": "Depending on industry specifics and turnover, tariffs may change.",
+      "f2": "Including all applicable taxes.",
+      "f3": "Including all applicable taxes."
+    },
+    "feat1": "Payments are secure, 3D Secure Code security systems operate,",
+    "feat2": "Simple payment process, your customers will pay in 1 step,",
+    "feat3": "Free technical consultation and technical support by the Bank's specialists,",
+    "feat4": "Individual approach to your business and website.",
+    "applyPrefix": "To install a V-POS terminal, fill out the",
+    "applyLink": "Terminal Installation Application",
+    "applySuffix": "now.",
+    "step1": "Our specialist will contact you within 3 business days, present the terms, answer all your questions, and prepare all documents necessary for the process.",
+    "step2": "After signing the agreement, V-POS will be installed on your business website.",
+    "digitalFuture": "Build the digital future of your business.",
+    "posLoanIntro": "From now on, Evocabank offers business loans and business overdrafts based on POS terminal turnover.",
+    "posLoanImgAlt": "POS Terminal Loan",
+    "loanHeading": "Business loan based on POS terminal turnover",
+    "loanDesc": "If you have a small or medium business and carry out non-cash transactions, this business loan is for you. With us, small and medium businesses have the opportunity to arrange fast business loans to solve their short-term financial problems.",
+    "eligibleTitle": "Who can apply for the loan:",
+    "loanElig1": "RA resident individual entrepreneurs and legal entities carrying out registered activity for at least 12 months",
+    "loanElig2": "Clients who have a signed POS terminal cooperation agreement with Evocabank",
+    "collateralTitle": "What can serve as loan collateral:",
+    "col1": "POS terminal turnover",
+    "col2": "Guarantee of an individual and/or legal entity if necessary",
+    "successLine": "Take advantage of the opportunity we provide and record your new business successes.",
+    "termsLinkPrefix": "You can review the loan terms",
+    "hereLink": "here",
+    "overdraftHeading": "Business overdraft based on POS terminal turnover",
+    "overdraftDesc": "At Evocabank, you can get a business overdraft without unnecessary paperwork and loss of time. If there are short-term financial problems or you simply want to develop your business further, you can arrange a business overdraft with us very quickly and simply.",
+    "overdraftElig1": "RA resident legal entities and individual entrepreneurs carrying out registered activity for at least 12 months",
+    "overdraftElig2": "Clients who have a signed POS terminal cooperation agreement with Evocabank for at least 6 months"
+  },"posTerminalPage": {
+    "title": "POS Terminal",
+    "breadcrumb": {
+      "business": "Business",
+      "digital": "Digital"
+    },
+    "posBold": "POS",
+    "bannerDesc": "(point of sale) is a payment system used to accept non-cash payments. Fast and on-site payments are an important prerequisite for your customers today.",
+    "p1": "Your customers will be able to make purchases using their international VISA, Mastercard, and local ArCa payment cards.",
+    "p2": "POS will be available both on your website and in the mobile application.",
+    "whyTitle": "Why install Evocabank's POS terminal:",
+    "whyBulletPrefix": "Evocabank will charge",
+    "whyBulletBold": "minimal commissions",
+    "whyBulletSuffix": "on sales made via POS specifically for your business,",
+    "standardTariffsPrefix": "For installing POS, Cash-POS, mPOS, VENDISTA terminals required for registering a service point,",
+    "standardTariffsLink": "standard tariffs and terms",
+    "standardTariffsSuffix": ".",
+    "cbaCodeLink": "activity type code provided by the CBA",
+    "rowAmount": "Amount of payment",
+    "mposVendistaNote": "No minimum monthly commission is set for mPOS and VENDISTA terminals.",
+    "table1": {
+      "introPrefix": "1. If the sales point's activity type does not match the",
+      "introSuffix": "or exceeds the annual sales turnover threshold of 150,000,000 AMD:",
+      "colType": "Transaction type",
+      "colArca": "For transactions made with ArCa payment system cards",
+      "colArcaMcVisaUpay": "For MasterCard, Visa, UPay cards issued under the ArCa system",
+      "colNonArcaMcVisaUpay": "For MasterCard, Visa, UPay cards not issued under the ArCa system",
+      "colQr": "For payment via QR code",
+      "minMonthlyLabel": "Minimum monthly commission charged per terminal (AMD)",
+      "bankPos": "POS terminal provided by the Bank:",
+      "bankCashPos": "Cash-POS provided by the Bank:",
+      "merchantCashPos": "Merchant's Cash-POS terminal:"
+    },
+    "table2": {
+      "introPrefix": "2. If the sales point's activity type matches the",
+      "introSuffix": "and does not exceed the annual sales turnover threshold of 150,000,000 AMD:",
+      "colType": "Transaction type",
+      "colArca": "For transactions made with ArCa payment system cards",
+      "colLocalMcVisaMax": "Maximum for MasterCard, Visa cards issued by banks operating in RA",
+      "colLocalUpay": "For UPay cards issued by banks operating in RA",
+      "colForeignCards": "For MasterCard, Visa, UPay cards issued by foreign banks",
+      "colQr": "For payment via QR code",
+      "maxMonthlyLabel": "Maximum cap on total monthly commissions charged per terminal when not exceeding the 50,000 AMD card turnover threshold (AMD)",
+      "yerevan": "Yerevan:",
+      "regionalCities": "Regional cities:",
+      "villages": "Villages:"
+    },
+    "feat1": "Simple payment process, your customers will pay in 1 step,",
+    "feat2": "Free technical consultation and technical support by the Bank's specialists,",
+    "feat3": "Individual approach to your business and website.",
+    "applyStepTitle": "1. To install a POS terminal, fill out the application right now.",
+    "applyStepDesc": "Our specialist will contact you within 1 business day, present the terms, answer all your questions, and prepare all documents necessary for the process.",
+    "futureLine": "Build your future with Evocabank."
+  },"terminalTariffsPage": {
+    "title": "Tariffs",
+    "breadcrumb": {
+      "business": "Business",
+      "digital": "Digital"
+    },
+    "intro1": "A terminal is a device intended for payments on the street as well as at points of sale. Through terminals, you can also carry out banking services easily and conveniently without visiting a bank.",
+    "intro2": "If there is no Evocabank branch in your area, you can make your payments through the following terminals.",
+    "hereLink": "here",
+    "listPrefix": "You can review the list and addresses of terminals",
+    "zeroPercent": "0% commission",
+    "accountTopup": "Account top-up",
+    "cardTopup": "Card account top-up",
+    "loanRepayment": "Loan repayment",
+    "upTo100kIncl": "up to 100,000 AMD inclusive",
+    "upTo50k": "up to 50,000 AMD",
+    "range50to100k": "50,001 - 100,000 AMD",
+    "upTo15k": "up to 15,000 AMD",
+    "range15to50k": "15,001 - 50,000 AMD",
+    "range1to100k": "for 1,000 - 100,000 AMD",
+    "fee100Amd": "100 AMD",
+    "fee200Amd": "200 AMD",
+    "fee300Amd": "300 AMD",
+    "telcell": {
+      "title": "Telcell",
+      "p1": "Through Telcell payment terminals, you can carry out current and card account top-ups and loan repayments 24/7.",
+      "p2Prefix": "The Telcell system is available in the Republic of Armenia. You can review the list and addresses of terminals",
+      "p3Prefix": "When using Telcell terminals installed in Evocabank branches, a",
+      "p3Suffix": "applies. When making an Evocabank payment via a Telcell terminal installed elsewhere, the following commissions apply:"
+    },
+    "upay": {
+      "title": "uPay",
+      "p1": "You can make payments via uPay both through the uPay app and by visiting Ucom service centers.",
+      "p2": "When making a payment in uPay, the following commissions apply:",
+      "rowLabel": "Loan repayment and transfer to bank accounts",
+      "upTo35k": "for up to 35,000 AMD",
+      "over35k": "for over 35,001 AMD",
+      "over35kFee": "0.6%, but no more than 1,200 AMD"
+    },
+    "mobidram": {
+      "title": "MobiDram",
+      "p2": "When making an Evocabank payment via MobiDram terminals, the following commissions apply:",
+      "accountsCardsTopup": "Top-up of bank accounts/cards"
+    },
+    "idram": {
+      "title": "iDram",
+      "p1": "With the Idram app, you can carry out transactions with the following commissions:"
+    },
+    "easypay": {
+      "title": "EasyPay",
+      "p1Prefix": "More than 2,000 payment terminals; you can review their list and addresses",
+      "p2Prefix": "When using EasyPay terminals installed in Evocabank branches, a",
+      "p2Suffix": "applies. When making an Evocabank payment via EasyPay terminals installed elsewhere, the following commissions apply:",
+      "feeMax1200": "300 AMD (maximum 1,200 AMD)"
+    }
+  },"terminalApplicationPage": {
+    "title": "Terminal Installation Application",
+    "breadcrumb": {
+      "business": "Business",
+      "digital": "Digital"
+    },
+    "formHeading": "V-POS, POS or mPOS Terminal Installation Application",
+    "submittedAlert": "The application has been submitted:",
+    "submitButton": "Submit",
+    "errors": {
+      "requiredField": "This field is required",
+      "agreementRequired": "Please check the agreement"
+    },
+    "labels": {
+      "fullName": "First Name Last Name",
+      "phone": "Phone Number",
+      "companyName": "Company Name",
+      "hvhh": "Tax ID (HVHH)",
+      "creationDate": "Company Creation Date (dd/mm/yyyy)",
+      "legalAddress": "Legal Address",
+      "directorFullName": "Director First Name Last Name",
+      "directorPassport": "Director's Passport Number",
+      "passportDate": "Passport Issue Date",
+      "passportIssuer": "Issued By",
+      "contactPhone": "Please indicate the phone numbers of the authorized contact person",
+      "contactEmail": "Please indicate the email address of the authorized contact person",
+      "legalForm": "Legal Form of the Organization",
+      "terminalType": "Required Terminal Type",
+      "pointName": "Name of Commercial and Service Point (in Armenian and English)",
+      "pointAddress": "Address of Commercial and Service Point",
+      "website": "Website Name (for V-POS)",
+      "avgTurnover": "Average monthly turnover over the last year in AMD",
+      "goodsDescription": "Brief description of goods or services sold by the organization",
+      "previousPayments": "Have you previously accepted payments via payment cards? If yes, please also indicate the name of the servicing organization and the reasons for terminating the contract with it:",
+      "expectedTurnover": "What monthly sales turnover do you forecast via payment cards",
+      "notes": "For Notes",
+      "agreement": "By filling out this application, I confirm that the data presented in it are accurate, complete, and reliable. I give my consent for the Bank to verify their authenticity"
+    },
+    "placeholders": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "phone": "XX XX XX XX",
+      "street": "Street name, building number, apartment number",
+      "region": "Region",
+      "city": "City",
+      "zip": "Postal Code"
+    },
+    "options": {
+      "legalForms": {
+        "ԱՁ": "IE",
+        "ՍՊԸ": "LLC",
+        "ՓԲԸ": "CJSC",
+        "ԲԲԸ": "OJSC",
+        "Այլ": "Other"
+      },
+      "terminalTypes": {
+        "POS": "POS",
+        "ՀԴՄ POS": "Cash-POS",
+        "V-POS": "V-POS",
+        "M-POS": "M-POS"
+      }
+    }
+  },"mobilePosPage": {
+    "title": "Evoca Mobile POS' mPOS",
+    "breadcrumb": {
+      "business": "Business",
+      "digital": "Digital"
+    },
+    "bankBold": "With Evocabank's",
+    "bannerDesc": "new mobile POS — mPOS tool, your business can accept non-cash payments more easily and quickly.",
+    "imgAlt": "Evoca Mobile POS mPOS",
+    "mposBold": "mPOS",
+    "p1": "is a mobile version of a standard POS terminal that turns any Android smartphone into a payment terminal.",
+    "p2": "mPOS is especially convenient for mobile businesses: outdoor shops, cafes, food sales points during events, online stores, delivery services, or any other business that accepts payment from a customer outside the business premises.",
+    "p3Prefix": "To activate mPOS, a business simply needs an NFC-enabled Android smartphone connected to the internet and the",
+    "appLink": "Evoca mPOS app",
+    "p3Suffix": ". You can download it from Google Play if running Android 8.1 or a newer operating system.",
+    "p4": "After downloading the app, you need to log in using the username and password provided by the Bank. And that's it! You can already accept contactless payments from your customers. To make a payment, the customer simply holds their card or an Apple Pay-enabled phone with a linked Evoca payment card near your smartphone."
+  },"safeDepositBoxesPage": {
+    "title": "Safe Deposit Boxes",
+    "breadcrumb": {
+      "business": "Business",
+      "other": "Other"
+    },
+    "bannerDesc": "We offer Armenian residents and non-residents a reliable and secure way to store valuables: fireproof individual safe deposit boxes.",
+    "imgAlt": "Safe Deposit Boxes",
+    "p1": "The contents of the safe deposit boxes are strictly your secret. You can store any valuable item in them (cash, securities, precious metals and stones, jewelry, works of art, photo and video tapes, magnetic media, etc.).",
+    "p2": "The boxes are located in a separate area under 24/7 surveillance. They are equipped with security systems meeting international standards and are protected against mechanical and chemical impacts. During each transaction, you can stay in the safe deposit box area for up to 15 minutes.",
+    "p3": "We offer 3 box sizes: small, medium, and large.",
+    "p4": "The boxes are locked with 2 keys, one of which is given to you and the other is kept by us (the box can only be opened by using both keys simultaneously). You are obliged to return your key at the end of the safe deposit box rental agreement.",
+    "p5": "Safe deposit boxes are rented on the basis of an individual agreement for your preferred term. The rental price depends on the size of the box and the term according to our tariffs.",
+    "p6": "In case of renting for a term longer than 12 months, the tariffs are determined on a contractual basis.",
+    "p7": "Individual safe deposit boxes can only be accessed during our business days and hours.",
+    "table1Title": "Rental tariffs for fireproof individual safe deposit boxes",
+    "table2Title": "Rental of fireproof individual safe deposit boxes for foreign citizens",
+    "amd": "AMD",
+    "table": {
+      "term": "Term",
+      "sizes": "Box sizes",
+      "small": "small",
+      "medium": "medium",
+      "large": "large",
+      "d14": "14 days",
+      "m1": "1 month",
+      "m3": "3 months",
+      "m6": "6 months",
+      "m12": "12 months",
+      "longTerm": "Long-term",
+      "contractual": "contractual",
+      "keyLoss": "Loss or damage of box key",
+      "boxDamage": "Damage to the box",
+      "tripleDamage": "Triple the amount of damage caused",
+      "lateKey": "Failure to return the key at the end of the contract",
+      "lateKeyVal": "1,000 AMD for each overdue day",
+      "otherStorage": "Fee for storing items in another area of the Bank",
+      "otherStorageVal": "1,000 AMD for each day of safekeeping"
+    },
+    "noteBold": "Note:",
+    "noteText": "Commissions are presented including VAT."
+  },"businessTransfersPage": {
+    "title": "Money Transfers",
+    "breadcrumb": {
+      "business": "Business",
+      "other": "Other",
+      "transfers": "Transfers"
+    },
+    "bannerDesc": "We carry out money transfers for Armenian resident and non-resident legal entities and individual entrepreneurs within Armenia and abroad, in AMD and foreign currency. Transfers are executed through systems complying with international banking standards.",
+    "imgAlt": "Money Transfers",
+    "generalProvisionsTitle": "General Provisions",
+    "p1": "We execute your bank transfers guided by the RA Law «On Banks and Banking», legal acts of the Central Bank of Armenia, other RA legal acts, agreements signed with correspondent banks, and established service terms.",
+    "p2": "We carry out your transfers based on payment orders (depending on the amount, nature, and purpose of the transfer, other documents may also be required).",
+    "p3": "During each business day, payment orders submitted before 15:30 are executed on the same banking day, while payment orders submitted after 15:30 are executed on the next banking day. AMD transfers submitted before 16:30 (state and local budget payments, utility or other social payments) are accepted for execution on the same banking day.",
+    "p4": "When executing bank transfers in AMD and foreign currency, we charge commissions according to our rates and tariffs. No commission is charged for utility payments. Commissions are charged in AMD. Commissions set as a percentage of foreign currency are charged in AMD based on the non-cash selling exchange rate set by us for that currency on the day of collection.",
+    "p5": "We are obliged to provide a document confirming the execution of each transfer, indicating the transfer amount, currency, commission amount, and other details."
+  },"aboutUsPage": {
+    "subnav": {
+      "general": "General",
+      "structure": "Structure",
+      "shareholders": "Shareholders",
+      "management": "Management",
+      "partners": "Partners",
+      "awards": "Awards",
+      "csr": "CSR",
+      "group": "Evoca Financial Group"
+    },
+    "breadcrumb": {
+      "aboutUs": "About Us",
+      "aboutEvoca": "About Evoca",
+      "general": "General"
+    },
+    "generalTitle": "General Information",
+    "bankName": "Evocabank",
+    "generalP1": "is a bank providing fast, simple, and innovative services, distinguished by the active use of cutting-edge information technologies.",
+    "generalP2": "We pay special attention to the development of mobile services.",
+    "generalP3": "We work in a mobile-first format: when designing every new service, we first consider how convenient it is to use via the app.",
+    "generalP4": "The world is becoming digital, and we are ready for it.",
+    "generalImgAlt": "Evocabank general",
+    "visionTitle": "Our Vision",
+    "visionText": "To become a global fintech partner uniting best practices and technological innovations to provide convenient and flexible services.",
+    "missionTitle": "Our Mission",
+    "missionImgAlt": "Mission",
+    "missionText": "As a human-first and smart fintech company, we empower people to dream bolder, businesses to discover new horizons, and society to build a better future.",
+    "historyTitle": "History of the Bank",
+    "history": {
+      "2026": "The Bank opened a new «Ajapnyak» branch, signed new international cooperation agreements, participated in international conferences, received prestigious awards, and brought street art coloring Yerevan to life.",
+      "2025": "The Bank changed its legal form from CJSC to OJSC. Evoca and EBRD signed a cooperation agreement. Evoca Travel Card was introduced. Evoca Partners Club and the Evoca Benefits project launched.",
+      "2024": "Evocabank acquired new international partners, including EIB Global, sponsored a number of projects, introduced its new EvocaHOME overdraft, and received international awards.",
+      "2023": "Evocabank launched the new, ultra-modern EvocaTOUCH 2 and EvocaINVEST apps. It introduced the Evoca Digital card, the Action online loan, and the e-Sign electronic signature system to partners.",
+      "2022": "Evoca increased its charter capital by 3 billion AMD. It issued bonds. It introduced the Visa Vision card. It started cooperation with HayPost on convenient and accessible fintech services. It launched Evoca mobile POS.",
+      "2021": "Evoca's new website with creative solutions won 2 awards from the Awwwards team. The Bank introduced its Evoca Gift Card. The Bank issued bonds in 2 phases, including online.",
+      "2020": "Evocabank uniquely celebrated its 3rd anniversary and the 30th anniversary of the Bank's foundation by organizing a drone light show for the first time in Armenia. 300 drones illuminated Yerevan's sky simultaneously, congratulating Evocabank's anniversary.",
+      "2019": "Deputy Chairman of Evocabank's Management Board Karen Yeghiazaryan was appointed Chairman of the Bank's Management Board. The Visa Infinite card was introduced. The Bank became the general sponsor of the Eurovision 2019 broadcast.",
+      "2018": "For the second consecutive year, Evocabank was named Best Consumer Digital Bank in Armenia by the prestigious Global Finance magazine. ArCa-MIR and Shopping Card cards were introduced.",
+      "2017": "The Bank was renamed Evocabank, changing its strategy and business model by transitioning to a mobile-first format. It joined the VISA payment system. It introduced the SingleTOUCH online loan.",
+      "2016": "The Bank's normative total capital exceeded the 30 billion AMD minimum requirement set by the CBA. The Bank changed its legal form, reorganizing from LLC to CJSC.",
+      "2015": "The Prometey Mobile mobile app was introduced and an ad campaign featuring Iveta Mukuchyan was carried out, releasing a specially branded card. The Prometey Token mobile security app launched on the App Store and Play Store.",
+      "2012": "Joined the UNIStream money transfer system. For the second consecutive year, Global Finance magazine named the Bank one of the world's best sub-custodian banks and «Best Sub-Custodian Bank» in Armenia in 2012.",
+      "2008": "For the first time in Armenia, the Bank issued and sold its own non-documentary unsecured bonds to one of the leading Swiss banks.",
+      "2006": "Received affiliate member status in the MasterCard Europe payment system. Started issuing Maestro, MasterCard Standard, MasterCard Gold, and MasterCard Business plastic cards.",
+      "2005": "Became a shareholder of Armenian Card CJSC and a full member of the ArCa payment system.",
+      "2000": "Joined the S.W.I.F.T. international transfer system.",
+      "1993": "Licensed by the Central Bank of Armenia under general license No. 27.",
+      "1990": "The Bank was founded in 1990 and operated until 2017 under the names Prometevs and Prometey Bank."
+    },
+    "valuesTitle": "Values and Priorities",
+    "val1Title": "Human-first",
+    "val1Desc": "People always come first: our clients, our team of experts, and society. After all, everything in the world is done by people for people.",
+    "val2Title": "Innovation",
+    "val2Desc": "Innovation is part of our DNA, and change is the only constant today. We are open and willing to grow.",
+    "val3Title": "Positive Impact",
+    "val3Desc": "We strive to have a positive impact and help make the world a better place.",
+    "csrTitle": "Corporate Social Responsibility",
+    "csrIntro": "The Bank continuously supports various groups of the public and social initiatives in the following areas:",
+    "csr1": "Development of cutting-edge technologies, innovative initiatives, startups,",
+    "csr2": "Educational, scientific, and cultural initiatives for youth,",
+    "csr3": "Initiatives of important public significance,",
+    "csr4": "Most vulnerable groups of society, particularly orphaned children or children under special care.",
+    "logoTitle": "The Bank's Logo",
+    "logoDesc": "The Bank's logo is composed of the root of the word evolution and resembles evoke. The second letter of the word, V, is depicted as an equilateral triangle with rounded corners and resembles an arrow pointing up and to the right, symbolizing the Bank's aspiration toward progress.",
+    "logoImgAlt": "Evocabank logo",
+    "brandbookTitle": "The Bank's Brandbook",
+    "brandbookLine1": "In the brandbook you will find the rules for using the Bank's logo, brand colors, fonts, and other important brand elements.",
+    "brandbookLine2": "This is not just a guide, but a source of inspiration for building a strong and recognizable brand.",
+    "brandbookImgAlt": "Brandbook",
+    "colorsTitle": "The Bank's Corporate Colors",
+    "colorsIntro": "The Bank's corporate colors are white, gray, and purple.",
+    "colorWhiteTitle": "White",
+    "colorWhiteDesc": "symbolizes the new.",
+    "colorGrayTitle": "Gray",
+    "colorGrayDesc": "symbolizes the application of cutting-edge technologies.",
+    "colorPurpleTitle": "Purple",
+    "colorPurpleDesc": "is the color of youth, creativity, and innovation.",
+    "videoTitle": "Evocabank video",
+    "isoTitle": "ISO27001:2026 International Certificate",
+    "isoSubtitle": "Evocabank has received the ISO27001:2026 international certificate",
+    "isoDesc": "The certificate confirms the existence at the Bank of a secure management system for financial information regarding financial products and services, databases, information processing and storage facilities, clients, and core banking transactions."
+  },"structurePage": {
+    "title": "Structure of the Bank",
+    "imgAlt": "Structure of the Bank"
+  },"shareholdersPage": {
+    "title": "Shareholders",
+    "profileName": "Mareta Gevorkyan",
+    "p1": "Mareta Gevorkyan solely owns 100% of Evocabank's shares.",
+    "p2": "She was born in Dilijan, graduated from Dilijan Secondary School, and then from the Yerevan State Pedagogical Academy.",
+    "p3": "Living in Switzerland since 2008, she is actively involved in banking, regional development, and social initiatives, contributing to the sustainable development of Armenia.",
+    "noteBold": "Note:",
+    "noteText": "The Bank has no indirect significant participants.",
+    "requiredInfoTitle": "REQUIRED INFORMATION",
+    "acc1": {
+      "title": "Attention",
+      "p1": "- Each shareholder of EVOCABANK OJSC, in accordance with Article 43, Part 4 of the RA Law «On Banks and Banking», has the right to receive copies of our latest annual report and external audit conclusion.",
+      "p2": "- Each shareholder owning 2% or more of the placed voting shares of EVOCABANK OJSC has the right to receive the information defined by Article 43, Parts 4 and 5 of the RA Law «On Banks and Banking».",
+      "p3": "- We provide the above information FREE OF CHARGE within 3 (three) business days after receiving the shareholder's written application. The written application can be submitted in person at our Head Office, any branch or representative office, by email at hello@evoca.am, or by mail to 44/2 Hanrapetutyan St., Yerevan, 0010, RA.",
+      "p4": "- Dividend distribution is carried out in accordance with RA legislative acts and the procedure established by the Bank's Charter."
+    },
+    "acc2": {
+      "title": "Information on changes in our charter capital",
+      "p1": "In 2011, the Bank's charter capital was replenished by 7.2 billion AMD, totaling 14 billion 400 million AMD.",
+      "p2": "By the decision of the extraordinary general meeting of our participants on 08.07.2016, the Bank was reorganized from a limited liability company into a closed joint-stock company, and our actually replenished charter capital (14 billion 400 million AMD) was divided into 144,000 ordinary shares, each with a nominal value of 100,000 AMD.",
+      "p3": "In 2016, the Bank's charter capital was replenished by 3 billion 550 million AMD, totaling 17 billion 950 million AMD. We placed 35,500 preferred shares with a nominal value of 100,000 AMD.",
+      "p4": "In 2020, the Bank's charter capital was replenished by 2 billion 50 million AMD, totaling 20 billion AMD. Including, we placed 14,500 preferred shares with a nominal value of 100,000 AMD issued on 29.05.2020.",
+      "p5": "In 2020, RA citizen Mareta Gevorkyan became the direct significant shareholder of the Bank.",
+      "p6": "In 2022, the Bank's charter capital was replenished by 3 billion AMD by RA citizen Mareta Gevorkyan, totaling 23 billion AMD. Including, we placed 7,500 preferred shares with a nominal value of 100,000 AMD issued on 12.03.2022."
+    },
+    "acc3": {
+      "title": "Information on dividend distribution",
+      "p1": "In 2003-2006, no dividends were distributed among our participants. By decision of the General Meeting, the actual net profit received was directed to replenishing our charter fund or left at our disposal as retained earnings.",
+      "p2": "Based on the results of 9 months of 2006, an interim dividend of 80 million AMD was paid to our participants.",
+      "p3": "Based on the results of 9 months of 2007, an interim dividend of 55 million AMD was paid to our participants.",
+      "p4": "In 2008, the actual net profit received was left at our disposal as retained earnings by decision of the General Meeting.",
+      "p5": "In 2009, by decision of the General Meeting, 70 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings.",
+      "p6": "In 2010-2012, the actual net profit received was left at our disposal as retained earnings by decision of the General Meeting.",
+      "p7": "In 2013, 895 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings.",
+      "p8": "In 2014-2016, the actual net profit received was left at our disposal as retained earnings by decision of the General Meeting.",
+      "p9": "In 2017, 78 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings.",
+      "p10": "In 2018-2020, 426 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings.",
+      "p11": "In 2021, 482 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings.",
+      "p12": "In 2022, 571 million AMD of the actual net profit received was paid to our participants, and the remaining part was left at our disposal as retained earnings."
+    }
+  },"managementPage": {
+    "title": "Management",
+    "sections": {
+      "council": "Board of the Bank",
+      "board": "Management Board of the Bank",
+      "audit": "Internal Audit of the Bank"
+    },
+    "modal": {
+      "education": "Education",
+      "career": "Career",
+      "extra": "Other",
+      "close": "Close"
+    },
+    "members": {
+      "council": {
+        "varuzhanAvetiqyan": {
+          "name": "VARUZHAN AVETIQYAN, LL.M., MPA",
+          "title": "Chairman of the Board",
+          "education": [
+            "1998 - graduated from the University of Nicosia, Cyprus (Double degree in Business Administration and Law)",
+            "2004 - graduated from the University of Leicester, UK (Master of Laws in European Union Commercial Law – LL.M.)",
+            "2005 - graduated from Boston University School of Law (Master of Laws in Banking and Financial Law - LL.M.)",
+            "2009 - graduated from Harvard Kennedy School (Master in Public Administration - MPA)"
+          ],
+          "career": [
+            "2008-2009 - worked at Harvard Kennedy School as a teaching assistant",
+            "2015-2018 - worked at Christ's College (Cambridge, UK) as a visiting lecturer in Financial Regulation and Central Bank Governance",
+            "2000 - 2022 - worked at the French University in Armenia as a visiting professor of financial law and business law",
+            "2019 - works at the American University of Armenia as a visiting professor of Business Law (LL.M.) and Adaptive Leadership (MBA)",
+            "2018-2020 - worked at the Armenian Institute of Directors as Executive Director, leading the team developing corporate governance culture in Armenia",
+            "2020 - Trustee of the French University Foundation in Armenia",
+            "2017-2021 - served as Director of the Servicemen's Insurance Fund",
+            "2020 - 2025 - recognized as a leading lawyer in international financial law by International Financial Law Review magazine",
+            "2006-2018 - worked at the Central Bank of Armenia as Chief Legal Counsel, Head of Legal Department",
+            "2018 - works at the Legal Department of the International Monetary Fund, Washington, D.C., USA, as a short-term expert",
+            "2018 - Managing Partner of Andersen in Armenia",
+            "2023 - received European Board Diploma from the European Confederation of Directors' Associations (ecoDa)",
+            "2022-2024 - Member of the Board of Evocabank",
+            "2023-2024 - Member of the Audit Committee of Evocabank",
+            "2024 - Chairman of the Board of Evocabank"
+          ]
+        },
+        "martaEcharri": {
+          "name": "MARTA ECHARRI",
+          "title": "Board Member, Audit Committee Member, Strategy Committee Member",
+          "education": [
+            "2003 - graduated from ESSEC Business School Paris.",
+            "2001 - 2005 - studied at Northeastern University and ICADE (E4) under the Dual Degree International Business Management program, specializing in International Business, Finance, and Marketing.",
+            "2019 - participated in IE University's 1-week course on Exponential Growth Hacking.",
+            "2020 - participated in ISDI Dibex: Digital Business for Executives program.",
+            "2023 - completed Singularity University's executive program. Currently serves as a guest speaker for international summits at the same university.",
+            "2026 - participated as a Rafael del Pino Foundation fellow in MIT's «Frontiers of Innovation» program (Boston).",
+            "Holds financial certifications: Series 7 and Series 63 licenses, Harvard University Negotiation Skills course, Bloomberg course at NYC headquarters, Portfolio Management at IEB, University of Madrid, Tax and Legal updates in Spain at Deloitte and Garrigues, various banking courses in London, New York, and Geneva at J.P. Morgan offices."
+          ],
+          "career": [
+            "2005 - 2008 - worked at UBS Bank S.A. as a Wealth Management Analyst.",
+            "2008 - 2012 - worked at J.P. MORGAN International Bank Ltd. Sucursal en Espana as an Associate Private Banker.",
+            "2012 - 2015 - held the position of Vice President - Private Banker at J.P. MORGAN International Bank Ltd. Sucursal en Espana.",
+            "2015 - 2019 - held the position of Executive Director - Private Banker at J.P. MORGAN International Bank Ltd. Sucursal en Espana.",
+            "2019 - 2020 - worked at LOMBARD ODIER GROUP as Senior Vice President - Private Banker.",
+            "2020 - 2023 - worked at N26 BANK Gmbh, Sucursal en Espana as General Manager for Spain and Portugal.",
+            "2023 - 2024 - held the positions of Head of Digital Banking in Europe at WESTERN UNION International Bank and Deputy CEO of Western Union International Bank.",
+            "2024 - Founder of MUSE MOVEMENT SL.",
+            "2024 - acts as a technology strategist and keynote speaker at international forums dedicated to innovation.",
+            "2025 - founded KIRI SL and serves as Chief Executive Officer (CEO).",
+            "2025 - External Advisor and Co-Lead of the KPMG Startup Connect initiative.",
+            "2025 - Board Member, Audit Committee Member, and Strategy Committee Member of Evocabank."
+          ],
+          "extra": "Has extensive board membership and teaching experience on international platforms (ISDI, IE, ESADE, ICADE, Advantere)."
+        },
+        "vazgenGevorkyan": {
+          "name": "VAZGEN GEVORKYAN, MBA, PhD",
+          "title": "Board Member, Chairman of the Strategy Committee",
+          "education": [
+            "1993 - graduated from the Faculty of Geology of Yerevan State University.",
+            "1994 - 1998 - entered the Russian Academy of National Economy, graduating in 1998 with a degree in «Modern Methods of Corporate Management».",
+            "2003 - completed postgraduate studies at the Russian Academy of National Economy, defended his PhD thesis, receiving the academic degree of Candidate of Economic Sciences.",
+            "2008 - obtained an MBA qualification."
+          ],
+          "career": [
+            "Started his career at age 20 at «Prometey» OJSC.",
+            "1994 - worked at the representative office of «ZNGS-Prometey» OJSC as a specialist working with foreign companies.",
+            "2001 - appointed Deputy Chairman of the Board of «ZNGS-Prometey» OJSC.",
+            "2003 - assumed the position of General Director of «Zakneftegazstroy Prometey» LLC.",
+            "2004 - 2009 - Chairman of the Board of Directors of «Zakneftegazstroy Prometey» LLC.",
+            "2009 - 2018 - First Advisor to the General Director of «Zakneftegazstroy Prometey» LLC.",
+            "2018 - 2024 - First Advisor to the General Director of «Prometey City» LLC.",
+            "July 2019 - September 2019 - Board Member of «Evocabank» CJSC.",
+            "2019 - 2022 - Chairman of the Board of «Evocabank» CJSC.",
+            "2025 - Board Member and Strategy Committee Member of Evocabank.",
+            "2026 - Board Member and Chairman of the Strategy Committee of Evocabank."
+          ]
+        },
+        "marinaBouki": {
+          "name": "MARINA BOUKI, MBA",
+          "title": "Board Member, Chairman of the Audit Committee, Strategy Committee Member, Risk and Compliance Committee Member",
+          "education": [
+            "1993 - graduated from the University of Patras, Greece, with a Bachelor's degree in Mathematical Sciences.",
+            "1998 - graduated from Heriot-Watt University in Edinburgh, UK, with a Master's degree in Actuarial Science.",
+            "2001 - Fellow of the Faculty and Institute of Actuaries in the UK.",
+            "2005 - graduated from Columbia Business School in New York, USA, with a Master of Business Administration (MBA).",
+            "2022 - participated in the St. Gallen Board Practice Seminar.",
+            "2025 - participated in the Oxford Artificial Intelligence Programme."
+          ],
+          "career": [
+            "1998-2000 - worked at Standard Life in Edinburgh as an actuarial analyst.",
+            "2000-2004 - worked at Towers Perrin in London as an actuarial analyst.",
+            "2005-2021 - worked at Morgan Stanley, London, as an investment banker in the Financial Institutions Group (FIG) (Managing Director 2015-2021).",
+            "2022-2025 - Senior Advisor at Delphos.",
+            "2023 - Advisor at Bain & Company.",
+            "2023 - Non-executive independent member of the Investment Committee of Halcyon Equity Partners.",
+            "2024-2025 - Served as a non-executive board member at Aegean Baltic Bank (ABB).",
+            "2025 - Independent Board Member at NBG AM MFMC.",
+            "2025 - Board Member, Chairman of the Audit Committee, and Strategy Committee Member of «Evocabank» OJSC.",
+            "2026 - Risk and Compliance Committee Member of «Evocabank» OJSC."
+          ]
+        },
+        "joseMariaMoreno": {
+          "name": "JOSE MARIA MORENO DE BARREDA, LL.M., MBA, PhD",
+          "title": "Board Member, Chairman of the Risk and Compliance Committee, Strategy Committee Member",
+          "education": [
+            "1987-1992 - studied at UNIVERSIDAD SAN PABLO CEU in Spain.",
+            "1987-1993 - studied at UNIVERSIDAD COMPLUTENSE in Spain (Bachelor of Law).",
+            "1995-1996 - KING'S COLLEGE London (Master of Laws - International Business Law).",
+            "2001 - IE BUSINESS SCHOOL (Master of Business Administration - MBA).",
+            "2016-2022 - UNIVERSIDAD DE SALAMANCA (Financial Inclusion through Digital Technologies - PhD)."
+          ],
+          "career": [
+            "1992-1993 - CITI - legal advisor.",
+            "1994-1997 - BARCLAYS BANK - private banking specialist.",
+            "1997-2000 - PRICEWATERHOUSECOOPERS - senior consultant.",
+            "2006-2012 - EY ADVISORY SERVICES - Founding Partner and Managing Director.",
+            "2014 - works at IFC (World Bank Group) as Senior Global Digital Finance Advisor.",
+            "2022-2024 - Chairman of the Board of Evocabank.",
+            "2025 - Chairman of the Risk and Compliance Committee and Strategy Committee Member of Evocabank."
+          ]
+        },
+        "pierreKaziyak": {
+          "name": "PIERRE KAZIYAK, MBA",
+          "title": "Board Member, Risk and Compliance Committee Member, Strategy Committee Member",
+          "education": [
+            "1979 - 1982 - Mines de Saint-Etienne (Civil Engineer - MEng).",
+            "1982 - 1984 - ESSEC Business School (MBA qualification)."
+          ],
+          "career": [
+            "1984 - 1985 - Banque Indosuez - credit analyst.",
+            "1997 - 2004 - Natexis Banques Populaires/Natexis Bleichroeder - division head.",
+            "2016 - 2019 - CEO of Auctus Finance private debt fund.",
+            "2019-2025 - June Partners/BDO Consulting - senior advisor.",
+            "2025 - Oderis Consulting - senior advisor.",
+            "2025 - Board Member, Risk and Compliance Committee Member, and Strategy Committee Member of Evocabank."
+          ]
+        },
+        "arkadySandler": {
+          "name": "ARKADY SANDLER",
+          "title": "Board Member, Audit Committee Member, Strategy Committee Member",
+          "education": [
+            "2000 - Moscow Technical University of Communications and Informatics (Master of Computer Science).",
+            "2021 - Institute of Directors (IoD) London - Diploma in Company Direction."
+          ],
+          "career": [
+            "1998-2000 - founded Simpo.",
+            "2004-2005 - founded KeyStaff Solutions (HeadHunter Group).",
+            "2006-2008 - Head of Corporate Development and Transformation at HeadHunter Group.",
+            "2017-2021 - Chief AI Officer at MTS Group.",
+            "2024 - Chairman of the Board of Directors at MARSHALL.",
+            "2026 - Board Member, Audit Committee Member, and Strategy Committee Member of «Evocabank» OJSC."
+          ]
+        }
+      },
+      "board": {
+        "karenYeghiazaryan": {
+          "name": "KAREN YEGHIAZARYAN, MBA, PhD",
+          "title": "Chairman of the Management Board",
+          "education": [
+            "2000 - graduated from the State Engineering University of Armenia.",
+            "2012 - graduated from the American University of Armenia (MBA).",
+            "2022 - received the academic degree of Candidate of Economic Sciences (PhD).",
+            "2023 - Harvard Business School Executive Education."
+          ],
+          "career": [
+            "2000-2002 - held various positions at «Hayagropank» OJSC.",
+            "2003-2017 - Deputy Chairman of the Management Board / Board Member at «Prometey Bank» CJSC.",
+            "2017-2019 - at Evocabank as Deputy Chairman of the Management Board, Board Member.",
+            "2019 - present - Chairman of the Management Board of Evocabank."
+          ]
+        },
+        "armenHakobyan": {
+          "name": "ARMEN HAKOBYAN, PhD",
+          "title": "First Deputy Chairman of the Management Board",
+          "education": [
+            "1993 - graduated from the Yerevan Zootechnical-Veterinary Institute.",
+            "1998 - received the academic degree of Candidate of Economic Sciences (PhD)."
+          ],
+          "career": [
+            "1993-1996 - specialist in the credit-planning department of «Prometey Bank» CJSC.",
+            "2006-2017 - First Deputy Chairman of the Management Board, Board Member of «Prometey Bank» CJSC.",
+            "2017 - present - First Deputy Chairman of the Management Board, Board Member of Evocabank."
+          ]
+        },
+        "tatevikKhachatryan": {
+          "name": "TATEVIK KHACHATRYAN, MBA, PMP",
+          "title": "Deputy Chairman of the Management Board",
+          "education": [
+            "2009 - graduated from the Armenian State University of Economics.",
+            "2011 - American University of Armenia (MBA).",
+            "2020 - Project Management Professional (PMP)®.",
+            "Completed courses at Harvard Business School, Yale School of Management, MIT Sloan School of Management."
+          ],
+          "career": [
+            "2011 - marketing specialist, then head of department at «Prometey Bank».",
+            "2017 - head of marketing and public relations department at Evocabank.",
+            "2019 - present - Deputy Chairman of the Management Board, Board Member of Evocabank (oversees Marketing, PR, HR, CX, and sustainability)."
+          ]
+        },
+        "haykPetrosyan": {
+          "name": "HAYK PETROSYAN",
+          "title": "Deputy Chairman of the Management Board",
+          "education": [
+            "1991 - graduated from the Yerevan Institute of National Economy.",
+            "1997 - Institute of Foreign Economic Relations and Management."
+          ],
+          "career": [
+            "1991-2001 - head of internal audit department at «Hayagropank».",
+            "2008-2017 - Deputy Chairman of the Management Board, member at «Prometey Bank».",
+            "2017 - present - Deputy Chairman of the Management Board, Board Member of Evocabank."
+          ]
+        },
+        "lilitGaboyan": {
+          "name": "LILIT GABOYAN, MBA",
+          "title": "Deputy Chairman of the Management Board for Finance",
+          "education": [
+            "2008 / 2010 - YSU (Master's degree).",
+            "2012 - American University of Armenia (MBA).",
+            "CFA level III candidate."
+          ],
+          "career": [
+            "2010-2012 - analyst at ProCredit Bank.",
+            "2012-2019 - head of management reporting and financial planning department at Ameriabank.",
+            "2019 - present - Deputy Chairman of the Management Board for Finance, Board Member of Evocabank."
+          ]
+        },
+        "mherSahakyan": {
+          "name": "MHER SAHAKYAN",
+          "title": "Board Member, Head of Software and Operational Systems Department",
+          "education": [
+            "Information Technologies and Programming."
+          ],
+          "career": [
+            "For many years has led Evocabank's software and operational systems."
+          ]
+        }
+      },
+      "audit": {
+        "nazeliYeghoyan": {
+          "name": "NAZELI YEGHOYAN, CIA",
+          "title": "Head of Internal Audit Unit",
+          "education": [
+            "2014 - Master's degree in Economics from YSU.",
+            "2014-2016 - Financial Stability Institute (FSI).",
+            "2026 - MIT Open Learning (Generative AI).",
+            "2026 - Certified Internal Auditor (CIA®)."
+          ],
+          "career": [
+            "2014-2021 - held various supervisory and methodological positions at the Central Bank of Armenia.",
+            "2021 - present - at Evocabank as Head of Internal Audit Department."
+          ]
+        }
+      }
+    }
+  },"partnersPage": {
+    "title": "Partners",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "items": {
+      "chipStore": "Chip Store",
+      "fabLabArmenia": "Fab Lab Armenia",
+      "imr": "IMR",
+      "dignisi": "Dignisi",
+      "evocaHand1": "Evoca Hand",
+      "wizzy": "Wizzy",
+      "kaMo": "Ka-mo",
+      "dalmaGardenMall": "Dalma Garden Mall",
+      "norTun": "Nor Tun",
+      "factory": "Factory",
+      "indigo": "Indigo",
+      "futurisHome": "Futuris Home",
+      "evocaHand2": "Evoca Hand",
+      "adelieAndTheStone": "Adelie & the Stone",
+      "earlyone": "Earlyone",
+      "easypay": "Easypay",
+      "telcell": "Telcell"
+    }
+  },"awardsPage": {
+    "title": "Awards",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "years": {
+      "y2026": "2026",
+      "y2025": "2025",
+      "y2024": "2024"
+    },
+    "items": {
+      "a1": "Best Partner in Applying Automated Depository Systems",
+      "a2": "Best SME Bank in Armenia",
+      "a3": "Excellence in Travel Segment Innovation",
+      "a4": "Best AI-Powered Mobile App",
+      "a5": "Highest Cashless Achievement",
+      "a6": "Best Digital Bank in Armenia 2025",
+      "a7": "Most Innovative SME Lending Partner in RA",
+      "a8": "Best Bank in Armenia 2025",
+      "a9": "Best Mobile Banking in Armenia",
+      "a10": "Best SME Bank in Armenia",
+      "a11": "Most Innovative Digital Bank in Armenia",
+      "a12": "Award for the Development of International Banking Cooperation",
+      "a13": "Excellence in New Products Development",
+      "a14": "Highest Cashless Ratio Achievement",
+      "a15": "Best Innovative Mobile Banking App: EvocaTOUCH",
+      "a16": "Best Web Design: evoca.am",
+      "a17": "Best SME Bank in Armenia",
+      "a18": "Most Innovative Digital Bank in Armenia",
+      "a19": "Best Digital Bank in Armenia",
+      "a20": "Support for Project Management Development"
+    }
+  },"csrPage": {
+    "titleLine1": "Corporate",
+    "titleLine2": "Social",
+    "titleLine3": "Responsibility",
+    "bannerDesc": "We attach great importance to CSR, ensuring the positive impact of our activities on both society and the environment.",
+    "imgAlt": "CSR Illustration",
+    "bankName": "Evocabank",
+    "intro": ", Corporate Social Responsibility is a core value reflected in almost all of the Bank's initiatives. The Bank continuously supports various groups of the public and social initiatives in the following areas:",
+    "area1": "Development of cutting-edge technologies,",
+    "area2": "Educational, scientific, and cultural initiatives for youth,",
+    "area3": "Initiatives of important public significance,",
+    "area4": "Most vulnerable groups of society, particularly orphaned children or children under special care.",
+    "closing": "Every small step taken by all of us toward Corporate Social Responsibility testifies to the importance of making the world brighter and more beautiful."
+  },"financialGroupPage": {
+    "title": "Evoca Financial Group",
+    "p1": "By Decision No. 05 BG A of the Board of the Central Bank of Armenia dated 30.06.2025, Evocabank («EVOCABANK» OJSC) and Wilco («Wilco» LLC) unite to form a single financial group named Evoca.",
+    "p2": "Evocabank has been designated as the responsible entity of the Evoca Financial Group.",
+    "p3Prefix": "Full information about Wilco capital management company is available",
+    "hereLink": "here",
+    "p3Suffix": ".",
+    "imgAlt": "Evoca Financial Group Structure"
+  },"auditReportsPage": {
+    "reportTitle": "{{year}} Audit Opinion"
+  },"financialStatementsPage": {
+    "quarterTitle": "Q{{q}} {{year}}",
+    "annualTitle": "Annual {{year}}"
+  },"investorsPage": {
+    "quarterLabel": "Q{{q}} {{year}}"
+  },"semiAnnualPage": {
+    "documentsHeading": "Documents",
+    "reportTitle": "Semi-Annual Report (H1 {{year}})"
+  },"annualReportsPage": {
+    "reportTitle": "{{year}} Annual Report"
   }
 }

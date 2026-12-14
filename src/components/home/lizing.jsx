@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function Lizing() {
+  const { t } = useTranslation();
   const [openSection, setOpenSection] = useState(null);
 
   const toggleSection = (index) => {
@@ -17,11 +19,17 @@ export default function Lizing() {
         <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Լիզինգ</span> &gt; <span className="text-gray-700 font-medium">Evoca Leasing</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('leasingPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('leasingPage.breadcrumb.leasing')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('leasingPage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-8">
-            Evoca Leasing
+            {t('leasingPage.title')}
           </h1>
 
           <div className="flex gap-8 items-start">
@@ -35,7 +43,7 @@ export default function Lizing() {
             {/* Բովանդակություն */}
             <div className="flex-1 space-y-6">
               <h2 className="text-base sm:text-lg font-bold text-neutral-900 tracking-wide mb-4">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('leasingPage.necessaryInfo')}
               </h2>
 
               {/* Accordion 1: Evoca Leasing */}
@@ -45,46 +53,69 @@ export default function Lizing() {
                   className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-sm sm:text-base gap-3"
                 >
                   <span className="flex items-center gap-3">
-                    <span className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${openSection === 1 ? 'rotate-180' : ''}`}>
+                    <span
+                      className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${
+                        openSection === 1 ? 'rotate-180' : ''
+                      }`}
+                    >
                       ▼
                     </span>
-                    Evoca Leasing
+                    {t('leasingPage.acc1.title')}
                   </span>
                 </button>
 
                 {openSection === 1 && (
                   <div className="p-4 sm:p-6 border-t border-gray-100 text-xs sm:text-sm text-gray-700 space-y-4 bg-gray-50/50">
-                    <p>
-                      Լիզինգի առարկան կարող է ձեռք բերվել ինչպես ՀՀ-ից, այնպես էլ արտերկրից` առաջնային և երկրորդային շուկաներից: Լիզինգի առարկա կարող են հանդիսանալ`
-                    </p>
+                    <p>{t('leasingPage.acc1.intro')}</p>
                     <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                      <li>Արտադրական/արդյունաբերական հաստոցներ/հոսքագծեր,</li>
-                      <li>Բեռնատար/մարդատար ավտոմեքենաներ,</li>
-                      <li>Շինարարական տեխնիկա,</li>
-                      <li>Արևային կայաններ,</li>
-                      <li>Բժշկական սարքավորումներ,</li>
-                      <li>Կոմերցիոն անշարժ գույք,</li>
-                      <li>և այլն:</li>
+                      <li>{t('leasingPage.acc1.obj1')}</li>
+                      <li>{t('leasingPage.acc1.obj2')}</li>
+                      <li>{t('leasingPage.acc1.obj3')}</li>
+                      <li>{t('leasingPage.acc1.obj4')}</li>
+                      <li>{t('leasingPage.acc1.obj5')}</li>
+                      <li>{t('leasingPage.acc1.obj6')}</li>
+                      <li>{t('leasingPage.acc1.obj7')}</li>
                     </ul>
 
-                    <h4 className="font-bold text-[#6400dc] pt-2">Լիզինգի առավելությունները</h4>
+                    <h4 className="font-bold text-[#6400dc] pt-2">{t('leasingPage.acc1.advTitle')}</h4>
                     <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                      <li>Առանց գրավի առկայության պրոդուկտ է,</li>
-                      <li>Առանց նոտարական/կադաստրային ծախսերի,</li>
-                      <li>Հնարավորություն է տալիս իրականացնել ԱԱՀ-ի հաշվանցումներ և ծախսագրումներ,</li>
-                      <li>Լիզինգի առարկայի ձեռքբերում արտերկրից` առանց հաճախորդի մասնակցության գնման գործընթացին,</li>
-                      <li>Ստանալ էքսպերտային գնահատում և խորհրդատվություն լիզինգային նախագծի վերաբերյալ:</li>
+                      <li>{t('leasingPage.acc1.adv1')}</li>
+                      <li>{t('leasingPage.acc1.adv2')}</li>
+                      <li>{t('leasingPage.acc1.adv3')}</li>
+                      <li>{t('leasingPage.acc1.adv4')}</li>
+                      <li>{t('leasingPage.acc1.adv5')}</li>
                     </ul>
 
-                    <h4 className="font-bold text-[#6400dc] pt-2">Պայմաններ և սակագներ՝</h4>
+                    <h4 className="font-bold text-[#6400dc] pt-2">{t('leasingPage.acc1.termsTitle')}</h4>
                     <div className="space-y-2 border-t border-gray-200 pt-3">
-                      <div><strong className="text-neutral-800">Արժույթը՝</strong> ՀՀ դրամ, ԱՄՆ դոլար, Եվրո</div>
-                      <div><strong className="text-neutral-800">Լիզինգառուները՝</strong> ՀՀ ռեզիդենտ և ոչ ռեզիդենտ իրավաբանական անձինք և անհատ ձեռնարկատերեր</div>
-                      <div><strong className="text-neutral-800">Լիզինգի սահմանաչափերը՝</strong> 5,000,001-1,000,000,000 ՀՀ դրամ կամ համարժեք արտարժույթ</div>
-                      <div><strong className="text-neutral-800">Կանխավճար՝</strong> Նվազագույնը` 10%</div>
-                      <div><strong className="text-neutral-800">Մարման ժամկետը՝</strong> 6-72 ամիս` կախված ձեռքբերվող Լիզինգի առարկայից</div>
-                      <div><strong className="text-neutral-800">Մարման եղանակը՝</strong> Անուիտետային, Զսպանակաձև, Պայմանագրային</div>
-                      <div><strong className="text-neutral-800">Տարեկան տոկոսադրույքը՝</strong> ՀՀ դրամ՝ սկսած 10.5%-ից | ԱՄՆ դոլար՝ սկսած 8%-ից | Եվրո՝ սկսած 6%-ից</div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tCurrencyLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tCurrencyVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tLesseesLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tLesseesVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tLimitsLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tLimitsVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tAdvanceLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tAdvanceVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tTermLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tTermVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tMethodLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tMethodVal')}
+                      </div>
+                      <div>
+                        <strong className="text-neutral-800">{t('leasingPage.acc1.tRateLabel')}</strong>{' '}
+                        {t('leasingPage.acc1.tRateVal')}
+                      </div>
                     </div>
                   </div>
                 )}
@@ -97,22 +128,40 @@ export default function Lizing() {
                   className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-sm sm:text-base gap-3"
                 >
                   <span className="flex items-center gap-3">
-                    <span className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${openSection === 2 ? 'rotate-180' : ''}`}>
+                    <span
+                      className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${
+                        openSection === 2 ? 'rotate-180' : ''
+                      }`}
+                    >
                       ▼
                     </span>
-                    ՀՀ Կառավարության Տնտեսության Արդիականացման նպատակային ծրագրի ներքո արտադրողականության խթանման ուղված լիզինգ (գործելու է մինչև 31.12.2026թ.)
+                    {t('leasingPage.acc2.title')}
                   </span>
                 </button>
 
                 {openSection === 2 && (
                   <div className="p-4 sm:p-6 border-t border-gray-100 text-xs sm:text-sm text-gray-700 space-y-3 bg-gray-50/50">
-                    <div><strong>Ֆինանսավորում՝</strong> Լիզինգ</div>
-                    <div><strong>Արժույթ՝</strong> ՀՀ դրամ, ԱՄՆ դոլար կամ Եվրո</div>
-                    <div><strong>Լիզինգառու՝</strong> ՀՀ ռեզիդենտ իրավաբանական անձ և անհատ ձեռնարկատեր</div>
-                    <div><strong>Նպատակ՝</strong> Նոր մեքենասարքավորումների գնում կամ ներմուծում, կապիտալ շինարարություն, թվայնացման ծրագրեր և խորհրդատվություն:</div>
-                    <div><strong>Սուբսիդավորվող ոլորտներ՝</strong> Մշակող և հանքագործական արդյունաբերություն, շինարարություն, տեղեկատվություն և կապ, առողջապահություն, կրթություն և այլն:</div>
-                    <div><strong>Առավելագույն չափ՝</strong> Մինչև 1 մլրդ ՀՀ դրամ կամ համարժեք արտարժույթ:</div>
-                    <div><strong>Մարման ժամկետ՝</strong> Մինչև 120 ամիս:</div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.financingLabel')}</strong> {t('leasingPage.acc2.financingVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.currencyLabel')}</strong> {t('leasingPage.acc2.currencyVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.lesseeLabel')}</strong> {t('leasingPage.acc2.lesseeVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.purposeLabel')}</strong> {t('leasingPage.acc2.purposeVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.sectorsLabel')}</strong> {t('leasingPage.acc2.sectorsVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.maxAmountLabel')}</strong> {t('leasingPage.acc2.maxAmountVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc2.termLabel')}</strong> {t('leasingPage.acc2.termVal')}
+                    </div>
                   </div>
                 )}
               </div>
@@ -124,20 +173,34 @@ export default function Lizing() {
                   className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-sm sm:text-base gap-3"
                 >
                   <span className="flex items-center gap-3">
-                    <span className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${openSection === 3 ? 'rotate-180' : ''}`}>
+                    <span
+                      className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${
+                        openSection === 3 ? 'rotate-180' : ''
+                      }`}
+                    >
                       ▼
                     </span>
-                    Լիզինգ՝ գյուղատնտեսական տեխնիկայի ձեռքբերման նպատակով (գործելու է մինչև 30.12.2026թ.)
+                    {t('leasingPage.acc3.title')}
                   </span>
                 </button>
 
                 {openSection === 3 && (
                   <div className="p-4 sm:p-6 border-t border-gray-100 text-xs sm:text-sm text-gray-700 space-y-3 bg-gray-50/50">
-                    <div><strong>Արժույթ՝</strong> ՀՀ դրամ</div>
-                    <div><strong>Գործունեության ոլորտ՝</strong> Գյուղատնտեսություն</div>
-                    <div><strong>Լիզինգի սահմանաչափ՝</strong> 5,100,000 - 500,000,000 ՀՀ դրամ</div>
-                    <div><strong>Կանխավճար՝</strong> 20%</div>
-                    <div><strong>Մարման ժամկետ՝</strong> 36 - 120 ամիս</div>
+                    <div>
+                      <strong>{t('leasingPage.acc3.currencyLabel')}</strong> {t('leasingPage.acc3.currencyVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc3.sectorLabel')}</strong> {t('leasingPage.acc3.sectorVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc3.limitLabel')}</strong> {t('leasingPage.acc3.limitVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc3.advanceLabel')}</strong> {t('leasingPage.acc3.advanceVal')}
+                    </div>
+                    <div>
+                      <strong>{t('leasingPage.acc3.termLabel')}</strong> {t('leasingPage.acc3.termVal')}
+                    </div>
                   </div>
                 )}
               </div>
@@ -149,22 +212,23 @@ export default function Lizing() {
                   className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer text-sm sm:text-base gap-3"
                 >
                   <span className="flex items-center gap-3">
-                    <span className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${openSection === 4 ? 'rotate-180' : ''}`}>
+                    <span
+                      className={`text-[#6400dc] text-xs transition-transform duration-200 shrink-0 ${
+                        openSection === 4 ? 'rotate-180' : ''
+                      }`}
+                    >
                       ▼
                     </span>
-                    Տրանսպորտային միջոցի լիզինգ
+                    {t('leasingPage.acc4.title')}
                   </span>
                 </button>
 
                 {openSection === 4 && (
                   <div className="p-4 sm:p-6 border-t border-gray-100 text-xs sm:text-sm text-gray-700 space-y-3 bg-gray-50/50">
-                    <p>
-                      Evoca-ի տրանսպորտային միջոցի լիզինգով կարող եք ձեռք բերել մարդատար, ուղևորատար կամ բեռնատար տրանսպորտային միջոց՝ թե՛ Հայաստանից, թե՛ արտերկրից՝ առաջնային կամ երկրորդային շուկայից։
-                    </p>
+                    <p>{t('leasingPage.acc4.desc')}</p>
                   </div>
                 )}
               </div>
-
             </div>
           </div>
         </main>

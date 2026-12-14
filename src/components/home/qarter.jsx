@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function Qarter() {
+  const { t } = useTranslation();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('cards'); // 'cards', 'provision', 'social'
   const [selectedCard, setSelectedCard] = useState(null);
@@ -12,233 +14,233 @@ export default function Qarter() {
   const [openAccordions, setOpenAccordions] = useState({});
 
   const toggleAccordion = (index) => {
-    setOpenAccordions(prev => ({
+    setOpenAccordions((prev) => ({
       ...prev,
-      [index]: !prev[index]
+      [index]: !prev[index],
     }));
   };
 
   const cardsList = [
     {
       id: 1,
-      title: "Evoca Travel Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17479817930565/415x261.jpg",
-      desc: "Սիրո՞ւմ ես ճամփորդել․ ուրեմն ժամանակն է ձեռք բերելու Evoca Mastercard Travel Card, որը կդառնա քո ճամփորդական անբաժան ընկերը։",
+      title: 'Evoca Travel Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17479817930565/415x261.jpg',
+      descKey: 'cardsPage.items.c1.desc',
       categories: ['Mastercard'],
       features: [
-        { label: "Cashback արտասահմանում իրականացրած վճարումների համար", value: "1.5%", prefix: "Մինչև" },
-        { label: "Lounge Key սրահներ քեզ և հյուրերիդ համար", value: "6 մուտք", prefix: "Անվճար" },
-        { label: "Fast track-ից օգտվելու հնարավորություն քեզ և հյուրերիդ համար", value: "6 անգամ", prefix: "Անվճար" },
-        { label: "Քարտի տարեկան սպասարկում", value: "16․000֏" }
-      ]
+        { labelKey: 'cardsPage.items.c1.f1Label', valueKey: 'cardsPage.items.c1.f1Val' },
+        { labelKey: 'cardsPage.items.c1.f2Label', valueKey: 'cardsPage.items.c1.f2Val' },
+        { labelKey: 'cardsPage.items.c1.f3Label', valueKey: 'cardsPage.items.c1.f3Val' },
+        { labelKey: 'cardsPage.items.c1.f4Label', valueKey: 'cardsPage.items.c1.f4Val' },
+      ],
     },
     {
       id: 2,
-      title: "Evoca Visa Platinum",
-      image: "https://www.evoca.am/images-cache/cards/1/17798007931247/415x261.png",
-      desc: "Պրեմիում առավելություններ պրեմիում քարտով։",
+      title: 'Evoca Visa Platinum',
+      image: 'https://www.evoca.am/images-cache/cards/1/17798007931247/415x261.png',
+      descKey: 'cardsPage.items.c2.desc',
       categories: ['Պրեմիում', 'VISA'],
       features: [
-        { label: "Սպասարկման վճար", value: "30.000 ֏" },
-        { label: "Օդանավակայանների բիզնես սրահներ", value: "6 մուտք", prefix: "Անվճար" }
-      ]
+        { labelKey: 'cardsPage.items.c2.f1Label', valueKey: 'cardsPage.items.c2.f1Val' },
+        { labelKey: 'cardsPage.items.c2.f2Label', valueKey: 'cardsPage.items.c2.f2Val' },
+      ],
     },
     {
       id: 3,
-      title: "Wilco Visa Infinite",
-      image: "https://www.evoca.am/images-cache/cards/1/17815131185095/415x261.png",
-      desc: "Բացահայտեք պրեմիում բանկինգի և անհատականացված ֆինանսական փորձառությունը Wilco Visa Infinite քարտի հետ։",
+      title: 'Wilco Visa Infinite',
+      image: 'https://www.evoca.am/images-cache/cards/1/17815131185095/415x261.png',
+      descKey: 'cardsPage.items.c3.desc',
       categories: ['Պրեմիում', 'VISA'],
-      features: []
+      features: [],
     },
     {
       id: 4,
-      title: "Evoca Gift Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17767720288483/415x261.png",
-      desc: "Գնիր Evoca Gift Card, և լավագույն նվերը կլինի քոնը:)",
+      title: 'Evoca Gift Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17767720288483/415x261.png',
+      descKey: 'cardsPage.items.c4.desc',
       categories: ['Նվեր քարտեր'],
-      features: []
+      features: [],
     },
     {
       id: 5,
-      title: "Digital Gift Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17282986912132/415x261.png",
-      desc: "Սիրելի մարդկանց համար նվեր ընտրելը պատասխանատու ու հաճելի գործ է, բայց նաև ժամանակատար ու նյարդայնացնող:",
+      title: 'Digital Gift Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17282986912132/415x261.png',
+      descKey: 'cardsPage.items.c5.desc',
       categories: ['Նվեր քարտեր', 'Թվային քարտեր', 'Mastercard'],
-      features: []
+      features: [],
     },
     {
       id: 6,
-      title: "Visa Infinite",
-      image: "https://www.evoca.am/images-cache/cards/1/1772717001933/415x261.png",
-      desc: "Visa Infinite-ը Visa վճարային համակարգի ամենաբարձր դասի քարտն է։",
+      title: 'Visa Infinite',
+      image: 'https://www.evoca.am/images-cache/cards/1/1772717001933/415x261.png',
+      descKey: 'cardsPage.items.c6.desc',
       categories: ['Պրեմիում', 'VISA'],
       features: [
-        { label: "Կանխիկացում բանկի կանխիկացման կետերում", value: "1%" },
-        { label: "Կանխիկացում ԱրՔա անդամ բանկերի կանխիկացման կետերում", value: "1.2%" },
-        { label: "Կանխիկացում ԱրՔա անդամ չհանդիսացող բանկերի կանխիկացման կետերում", value: "1.5%", prefix: "min 2,500 ֏" },
-        { label: "Տարեկան սպասարկում", value: "100,000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c6.f1Label', valueKey: 'cardsPage.items.c6.f1Val' },
+        { labelKey: 'cardsPage.items.c6.f2Label', valueKey: 'cardsPage.items.c6.f2Val' },
+        { labelKey: 'cardsPage.items.c6.f3Label', valueKey: 'cardsPage.items.c6.f3Val' },
+        { labelKey: 'cardsPage.items.c6.f4Label', valueKey: 'cardsPage.items.c6.f4Val' },
+      ],
     },
     {
       id: 7,
-      title: "Visa Vision",
-      image: "https://www.evoca.am/images-cache/cards/1/1714986482757/415x261.png",
-      desc: "Կյանքին նայիր մանուշակագույն ակնոցով ու տես Visa Vision քարտի բազմաթիվ առավելությունները:)",
+      title: 'Visa Vision',
+      image: 'https://www.evoca.am/images-cache/cards/1/1714986482757/415x261.png',
+      descKey: 'cardsPage.items.c7.desc',
       categories: ['VISA'],
-      features: []
+      features: [],
     },
     {
       id: 8,
-      title: "Mastercard World Digital",
-      image: "https://www.evoca.am/images-cache/cards/1/17639683196125/415x261.png",
-      desc: "Mastercard World Digital քարտն արդեն հասանելի է EvocaTOUCH հավելվածում։",
+      title: 'Mastercard World Digital',
+      image: 'https://www.evoca.am/images-cache/cards/1/17639683196125/415x261.png',
+      descKey: 'cardsPage.items.c8.desc',
       categories: ['Թվային քարտեր', 'Mastercard'],
       features: [
-        { label: "Կանխիկացում բանկի բանկոմատներից", value: "2%" },
-        { label: "Կանխիկացում ԱրՔա համակարգի անդամ հանդիսացող ՀՀ բանկերի բանկոմատներից", value: "2.5%" }
-      ]
+        { labelKey: 'cardsPage.items.c8.f1Label', valueKey: 'cardsPage.items.c8.f1Val' },
+        { labelKey: 'cardsPage.items.c8.f2Label', valueKey: 'cardsPage.items.c8.f2Val' },
+      ],
     },
     {
       id: 9,
-      title: "UnionPay Business Platinum",
-      image: "https://www.evoca.am/images-cache/cards/1/17249401821904/415x261.png",
-      desc: "Այս պրեմիում դասի քարտը կդառնա Ձեր գործընկերը հաջողության ճանապարհին:",
+      title: 'UnionPay Business Platinum',
+      image: 'https://www.evoca.am/images-cache/cards/1/17249401821904/415x261.png',
+      descKey: 'cardsPage.items.c9.desc',
       categories: ['Պրեմիում', 'UnionPay'],
       features: [
-        { label: "Կանխիկացում", value: "0.5%" },
-        { label: "Քարտի ժամկետ", value: "5 տարի" },
-        { label: "Տարեկան սպասարկման վճար", value: "15,000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c9.f1Label', valueKey: 'cardsPage.items.c9.f1Val' },
+        { labelKey: 'cardsPage.items.c9.f2Label', valueKey: 'cardsPage.items.c9.f2Val' },
+        { labelKey: 'cardsPage.items.c9.f3Label', valueKey: 'cardsPage.items.c9.f3Val' },
+      ],
     },
     {
       id: 10,
-      title: "MyLer Gift Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17655348192361/415x261.png",
-      desc: "Մեկ քարտ, անսահմանափակ արկածներ:)",
+      title: 'MyLer Gift Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17655348192361/415x261.png',
+      descKey: 'cardsPage.items.c10.desc',
       categories: ['Նվեր քարտեր', 'arca'],
-      features: []
+      features: [],
     },
     {
       id: 11,
-      title: "UnionPay Gold",
-      image: "https://www.evoca.am/images-cache/cards/1/17262129422977/415x261.png",
-      desc: "Ամբողջ աշխարհում քո արագ և հարմար վճարումների ուղեկիցը:",
+      title: 'UnionPay Gold',
+      image: 'https://www.evoca.am/images-cache/cards/1/17262129422977/415x261.png',
+      descKey: 'cardsPage.items.c11.desc',
       categories: ['UnionPay'],
       features: [
-        { label: "Կանխիկացում", value: "0.5%" },
-        { label: "Քարտի ժամկետ", value: "5 տարի" },
-        { label: "Տարեկան սպասարկման վճար", value: "15,000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c11.f1Label', valueKey: 'cardsPage.items.c11.f1Val' },
+        { labelKey: 'cardsPage.items.c11.f2Label', valueKey: 'cardsPage.items.c11.f2Val' },
+        { labelKey: 'cardsPage.items.c11.f3Label', valueKey: 'cardsPage.items.c11.f3Val' },
+      ],
     },
     {
       id: 12,
-      title: "4U.am Gift card",
-      image: "https://www.evoca.am/images-cache/cards/1/17485032554482/415x261.png",
-      desc: "Երբ ժամանակակիցն ու կրեատիվը հանդիպում են, ստեղծվում է իդեալական նվեր։",
+      title: '4U.am Gift card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17485032554482/415x261.png',
+      descKey: 'cardsPage.items.c12.desc',
       categories: ['Նվեր քարտեր', 'arca'],
-      features: []
+      features: [],
     },
     {
       id: 13,
-      title: "Mastercard Gold",
-      image: "https://www.evoca.am/images-cache/cards/1/17149865321136/415x261.png",
-      desc: "Ընդգծիր կարգավիճակդ քո Mastercard Gold քարտով։",
+      title: 'Mastercard Gold',
+      image: 'https://www.evoca.am/images-cache/cards/1/17149865321136/415x261.png',
+      descKey: 'cardsPage.items.c13.desc',
       categories: ['Mastercard'],
       features: [
-        { label: "Կանխիկացում բանկի կանխիկացման կետերում մինչև 2 մլն ֏", value: "0%" },
-        { label: "Տարեկան սպասարկում", value: "15․000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c13.f1Label', valueKey: 'cardsPage.items.c13.f1Val' },
+        { labelKey: 'cardsPage.items.c13.f2Label', valueKey: 'cardsPage.items.c13.f2Val' },
+      ],
     },
     {
       id: 14,
-      title: "Mastercard Standard",
-      image: "https://www.evoca.am/images-cache/cards/1/17149866652788/415x261.png",
-      desc: "Աշխարհի ցանկացած կետում, որտեղ էլ լինես, քո ֆինանսական միջոցները 24/7 սկզբունքով հասանելի կլինեն։",
+      title: 'Mastercard Standard',
+      image: 'https://www.evoca.am/images-cache/cards/1/17149866652788/415x261.png',
+      descKey: 'cardsPage.items.c14.desc',
       categories: ['Mastercard'],
       features: [
-        { label: "Քարտի տարեկան սպասարկում", value: "5000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c14.f1Label', valueKey: 'cardsPage.items.c14.f1Val' },
+      ],
     },
     {
       id: 15,
-      title: "Visa Digital",
-      image: "https://www.evoca.am/images-cache/cards/1/17485025148319/415x261.png",
-      desc: "Պատվիրիր Evoca Digital քարտը հիմա EvocaTOUCH հավելվածով:",
+      title: 'Visa Digital',
+      image: 'https://www.evoca.am/images-cache/cards/1/17485025148319/415x261.png',
+      descKey: 'cardsPage.items.c15.desc',
       categories: ['Թվային քարտեր', 'VISA'],
       features: [
-        { label: "Տարեկան սպասարկում", value: "1000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c15.f1Label', valueKey: 'cardsPage.items.c15.f1Val' },
+      ],
     },
     {
       id: 16,
-      title: "Visa Classic",
-      image: "https://www.evoca.am/images-cache/cards/1/1714986642953/415x261.png",
-      desc: "Կատարիր մինչև 20,000 ՀՀ դրամի անհպում գործարքներ Visa Classic քարտով:",
+      title: 'Visa Classic',
+      image: 'https://www.evoca.am/images-cache/cards/1/1714986642953/415x261.png',
+      descKey: 'cardsPage.items.c16.desc',
       categories: ['VISA'],
       features: [
-        { label: "Տարեկան սպասարկում", value: "5,000 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c16.f1Label', valueKey: 'cardsPage.items.c16.f1Val' },
+      ],
     },
     {
       id: 17,
-      title: "Arca Classic",
-      image: "https://www.evoca.am/images-cache/cards/1/17404717644263/415x261.png",
-      desc: "Evocabank-ի հետ ցանկացած գնում և վճարում ապահով է և հուսալի։",
+      title: 'Arca Classic',
+      image: 'https://www.evoca.am/images-cache/cards/1/17404717644263/415x261.png',
+      descKey: 'cardsPage.items.c17.desc',
       categories: ['arca'],
       features: [
-        { label: "Տարեկան սպասարկում", value: "1500 ֏" }
-      ]
+        { labelKey: 'cardsPage.items.c17.f1Label', valueKey: 'cardsPage.items.c17.f1Val' },
+      ],
     },
     {
       id: 18,
-      title: "Arca-UnionPay",
-      image: "https://www.evoca.am/images-cache/cards/1/17881574661708/415x261.png",
-      desc: "Մեկ քարտ, բազմաթիվ հնարավորություններ:",
+      title: 'Arca-UnionPay',
+      image: 'https://www.evoca.am/images-cache/cards/1/17881574661708/415x261.png',
+      descKey: 'cardsPage.items.c18.desc',
       categories: ['arca', 'UnionPay'],
       features: [
-        { label: "տարեկան (ամսական՝ 250֏)", value: "2,500֏" }
-      ]
+        { labelKey: 'cardsPage.items.c18.f1Label', valueKey: 'cardsPage.items.c18.f1Val' },
+      ],
     },
     {
       id: 19,
-      title: "Visa Business",
-      image: "https://www.evoca.am/images-cache/cards/1/17149865475676/415x261.png",
-      desc: "Գործուղման մեկնելիս Ձեր ներկայացուցչական ծախսերը կարող եք հոգալ Visa Business քարտով։",
+      title: 'Visa Business',
+      image: 'https://www.evoca.am/images-cache/cards/1/17149865475676/415x261.png',
+      descKey: 'cardsPage.items.c19.desc',
       categories: ['VISA'],
-      features: []
+      features: [],
     },
     {
       id: 20,
-      title: "Dalma Gift Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17404717113297/415x261.png",
-      desc: "Նվեր ընտրելն այլևս դժվար չէ:)",
+      title: 'Dalma Gift Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17404717113297/415x261.png',
+      descKey: 'cardsPage.items.c20.desc',
       categories: ['Նվեր քարտեր'],
-      features: []
+      features: [],
     },
     {
       id: 21,
-      title: "Rio Gift Card",
-      image: "https://www.evoca.am/images-cache/cards/1/17404717289057/415x261.png",
-      desc: "Ամեն ինչ մեկ նվեր քարտում",
+      title: 'Rio Gift Card',
+      image: 'https://www.evoca.am/images-cache/cards/1/17404717289057/415x261.png',
+      descKey: 'cardsPage.items.c21.desc',
       categories: ['Նվեր քարտեր'],
-      features: []
+      features: [],
     },
     {
       id: 22,
-      title: "Visa Gold",
-      image: "https://www.evoca.am/images-cache/cards/1/17149865646885/415x261.png",
-      desc: "Նոր քարտերի թողարկումը դադարեցված է 25.11.2024 թվականից",
+      title: 'Visa Gold',
+      image: 'https://www.evoca.am/images-cache/cards/1/17149865646885/415x261.png',
+      descKey: 'cardsPage.items.c22.desc',
       categories: ['VISA'],
       features: [
-        { label: "Տարեկան սպասարկում", value: "15,000 ֏" }
-      ]
-    }
+        { labelKey: 'cardsPage.items.c22.f1Label', valueKey: 'cardsPage.items.c22.f1Val' },
+      ],
+    },
   ];
 
   useEffect(() => {
     if (location.state && location.state.cardTitle) {
-      const foundCard = cardsList.find(c => c.title === location.state.cardTitle);
+      const foundCard = cardsList.find((c) => c.title === location.state.cardTitle);
       if (foundCard) {
         setSelectedCard(foundCard);
         setActiveTab('cards');
@@ -248,107 +250,50 @@ export default function Qarter() {
 
   const provisionSections = [
     {
-      title: "Քարտի տրամադրում և ակտիվացում",
-      content: [
-        "Բանկը հաճախորդներին տրամադրում է Հաշվարկային կամ Վարկային` «ArCa» լոկալ, «Visa», «Mastercard» և «UnionPay» միջազգային վճարային համակարգերի քարտեր:",
-        "Քարտային հաշիվները բացվում և վարվում են ՀՀ դրամով, ԱՄՆ դոլարով, ԵՎՐՈ-ով և ՌԴ ռուբլով:",
-        "Արագ փոխանցման համակարգերով ստացված գումարներ հաճախորդի կարգադրությամբ կարող են հաշվեգրվել նաև հաճախորդի Բանկում ունեցած այլ Քարտային հաշվին:",
-        "Բանկը դիմումի համաձայն Քարտապանի կողմից լիազորված անձանց կարող է տրամադրել Լրացուցիչ քարտեր: Քարտային հաշիվը տնօրինում է հիմնական Քարտի Քարտապանը: Հիմնական Քարտի Քարտապանը պատասխանատվություն է կրում տրամադրված բոլոր Լրացուցիչ Քարտերով իրականացված գործարքների համար: Լրացուցիչ քարտը կարող է տրամադրվել անմիջականորեն այն օգտագործողին միայն հիմնական Քարտապանի նախապես ներկայացրած գրավոր համաձայնության դեպքում:",
-        "Բանկը Քարտապանի Քարտային հաշվի դրական մնացորդի նկատմամբ հաշվեգրում է տոկոսագումարներ, տոկոսադրույքի չափը սահմանվում է Բանկի սակագներով:",
-        "Վճարային Քարտը Քարտապանին է տրամադրվում Բանկի գլխամասային գրասենյակում, մասնաճյուղերում, ինչպես նաև առաքման միջոցով` Վճարային քարտի ստացման դիմումը ներկայացնելուն հաջորդող 7 (յոթ) աշխատանքային օրվա ընթացքում:",
-        "Քարտապանը Վճարային քարտը ստանալիս պետք է ներկայացնի անձը հաստատող այն փաստաթուղթը, որով դիմել է քարտի համար (անձնագիր կամ նույնականացման քարտ):",
-        "Բանկը Քարտապանին Վճարային Քարտը կարող է տրամադրել PIN ծածկագրով կամ առանց PIN ծածկագրի: Վճարային Քարտը և PIN ծածկագիրը Քարտապանին տրամադրվում են առանձին փակ ծրարներով: Վճարային Քարտը առանց PIN ծածկագրի տրամադրման դեպքում քարտի ակտիվացումը և Հաճախորդի կողմից PIN ծածկագրի սահմանումը կատարվում է Հաճախորդի համար Բանկում գրանցված հեռախոսահամարին ստացված OTP գաղտնաբառի միջոցով:",
-        "Քարտը և PIN ծածկագիրը ստանալուն պես Քարտապանը պետք է ստուգի ծրարի փակ և անվնաս լինելը, քարտի և PIN-ծածկագրի առկայությունը ծրարում, համապատասխանությունը քարտի պատվիրման հայտին, ինչպես նաև քարտի վրա նշված տվյալների ճշտությունը: Անհամապատասխանությունների դեպքում Քարտապանը պետք է անմիջապես տեղեկացնի Բանկին:",
-        "Վճարային Քարտը ստանալուն պես Քարտապանը պարտավոր է անմիջապես ստորագրել Վճարային Քարտի հակառակ կողմի վրա ստորագրության համար նախատեսված մասում: Վճարային Քարտի հակառակ կողմում ստորագրության բացակայությունը կամ դրա անհամապատասխանությունը օրինական հիմք է քարտի սպասարկումը մերժելու և այն առգրավելու համար:",
-        "Բանկի կողմից Վճարային Քարտերը տրամադրվում են մինչև 5 (հինգ) տարի ժամկետով:",
-        "Հաճախորդի ներկայացրած դիմումի հիման վրա Բանկը կարող է վարկավորել Հաճախորդի Քարտային հաշիվը` վերջինիս հետ կնքելով համապատասխան վարկային սահմանաչափի տրամադրման պայմանագիր:",
-        "Եթե Հաճախորդը Վճարային քարտը պատվիրելուց հետո 30 օրացուցային օրվա ընթացքում չի դիմում Բանկ Վճարային քարտը ստանալու համար, ապա Բանկը կարող է ոչնչացնել Վճարային քարտը` փակելով քարտային հաշիվը, և չվերադարձնել գանձված միջնորդավճարները:"
-      ]
+      titleKey: 'cardsPage.provision.s1.title',
+      itemsCount: 13,
+      prefix: 'cardsPage.provision.s1.i',
     },
     {
-      title: "Վճարային քարտի վճարներ և գանձումներ",
-      content: [
-        "Քարտապանը վճարում է Բանկին Վճարային Քարտի սպասարկման հետ կապված Բանկի սակագներով սահմանված միջնորդավճարներ, եթե Բանկի և Քարտապանի միջև այլ համաձայնություն չի կայացվել:",
-        "Վճարային Քարտի սպասարկման միջնորդավճարի առաջին վճարումը Քարտապանը կատարում է քարտը պատվիրելիս, իսկ հաջորդ վճարումները՝ Բանկի սակագներով սահմանված պարբերականությամբ՝ կանխավճարային կարգով: Վճարային Քարտի գործողությունը վաղաժամկետ դադարելու դեպքում գանձված սպասարկման վճարը չի վերադարձվում:",
-        "Վճարային Քարտի սպասարկման միջնորդավճարի գծով չմարված պարտավորության դեպքում մինչև Հաճախորդի կողմից պարտավորության լրիվ մարումը Բանկի կողմից Վճարային քարտը բլոկավորվում է:",
-        "Վճարային Քարտով գործարքների իրականացման, ինչպես նաև Բանկի կողմից Վճարային Քարտի սպասարկման հետ կապված վճարների գանձման արդյունքում քարտի վճարային սահմանաչափը գերազանցելու դեպքում Քարտային հաշվին ձևավորվում է Գերածախս: Բանկի սակագներով կարող է սահմանվել Գերածախսի գծով տուժանք: Բանկին վճարման ենթակա Գերածախսի գումարները Քարտապանը պարտավոր է մարել անմիջապես:",
-        "Բանկի սակագներով Վճարային Քարտի համար սահմանված միջնորդավճարները և Վճարային Քարտի սպասարկման հետ կապված այլ վճարները՝ ներառյալ Քարտային հաշվին ձևավորված Գերածախսը, պարտավորությունները կազմող գումարները Բանկի կողմից գանձվում են անակցեպտ եղանակով՝ առանց Քարտապանի հանձնարարականի: Գանձումն առաջնահերթ կատարվում է Քարտային հաշվից, իսկ Քարտային հաշվին միջոցների բացակայության դեպքում, Քարտապանի՝ Բանկում ունեցած այլ հաշիվներից: Ընդ որում, Քարտապանը պարտավոր է ապահովել համապատասխան դրամական միջոցների առկայությունը իր բանկային հաշիվ(ներ)ին:",
-        "Չեղարկված գործարքի գումարը առևտրի/սպասարկման կետի կողմից վերադարձվելուց հետո Բանկը մուտքագրում է Քարտային հաշվին՝ նվազեցնելով չեղարկման համար պահումները (առկայության դեպքում): Անկախ չեղարկված գործարքի գումարի վերադարձման հանգամանքից և ժամկետից՝ Քարտապանը պետք է Բանկին վճարի կատարված գործարքի արդյունքում Բանկի նկատմամբ ձևավորված պարտավորությունները:",
-        "Բանկը պատասխանատվություն չի կրում առևտրի/սպասարկման կետի կողմից մատուցված որևէ ծառայության դիմաց գանձված և Քարտապանի Քարտային հաշվից ելքագրված վճարի համար:"
-      ]
+      titleKey: 'cardsPage.provision.s2.title',
+      itemsCount: 7,
+      prefix: 'cardsPage.provision.s2.i',
     },
     {
-      title: "Վճարային Քարտի օգտագործման, պահպանման և անվտանգության կանոնները",
-      content: [
-        "Նախքան Վճարային Քարտն օգտագործելը Քարտապանը պարտավոր է ստուգել տվյալ քարտը սպասարկող սարքի կամ սարքավորման միջոցով Վճարային Քարտով իրականացվող գործարքների տեսակները (կանխիկի տրամադրում, կանխիկի մուտքագրում, վճարումներ և այլն), ինչպես նաև Վճարային Քարտը սպասարկող վճարահաշվարկային համակարգերով (ArCa, MasteCard, VISA և այլն) սպասարկելու հնարավորությունը:",
-        "Վճարային Քարտի, PIN ծածկագրի, CVV/CVC կոդի և Բանկի կողմից տրամադրված գաղտնաբառի օգտագործման հետ կապված ամբողջ ռիսկը կրում է Քարտապանը:",
-        "PIN ծածկագիրը Քարտապանը պետք է պահպանի գաղտնի և այն հասանելի չդարձնի այլ անձանց: Բանկը պատասխանատվություն չի կրում Քարտապանի կողմից իր PIN ծածկագիրը երրորդ անձանց հասանելի դառնալու հետևանքով Վճարային Քարտի ոչ օրինական և Քարտապանի կողմից չարտոնված օգտագործման համար:",
-        "Քարտապանը կարող է իր հայեցողությամբ փոխել PIN ծածկագիրը` համապատասխան հնարավորությամբ բանկոմատի միջոցով: PIN ծածկագրի փոփոխման համար անհրաժեշտ է մուտքագրել գործող PIN ծածկագիրը և նոր PIN ծածկագիրը:",
-        "Քարտապանն իրավունք չունի փոխանցել Վճարային Քարտը, հայտնել PIN ծածկագիրը, CVV/CVC կոդը, գաղտնաբառը այլ անձանց: Քարտապանը պարտավոր է ձեռնարկել միջոցներ, որպեսզի Վճարային Քարտը, PIN-կոդը, CVV/CVC կոդը, գաղտնաբառը, քարտի վրա նշված տեղեկատվությունը տեսանելի կամ այլ կերպ հասանելի չլինեն այլ անձանց:",
-        "Արգելվում է գրել PIN ծածկագիրը Վճարային Քարտի վրա, ինչպես նաև Վճարային Քարտը և PIN ծածկագիրը պահել միասին:",
-        "Վճարային Քարտը օգտագործելիս PIN ծածկագիրը անհրաժեշտ է հավաքել այնպես, որ տեսանելի չլինի այլ անձանց համար և չտեսագրվի որևէ տեսաձայնագրող սարքի միջոցով:",
-        "Վճարային Քարտով գործարքների իրականացման ժամանակ Քարտապանը պետք է մուտքագրի PIN ծածկագիրը, եթե գործարքի կատարման համար օգտագործվող սարքավորման միջոցով տվյալ տեսակի քարտով գործարքի իրականացման համար պահանջվում է PIN ծածկագրի մուտքագրում: PIN ծածկագրի մուտքագրումն անհրաժեշտ է նաև NFC վճարումների ժամանակ` առանց PIN ծածկագրի մուտքագրման շեմի գերազանցման դեպքում:",
-        "Ինտերնետ միջավայրում (վիրտուալ առևտրի կետերում) քարտով գործարքների իրականացման ժամանակ PIN ծածկագրի փոխարեն կարող է պահանջվել CVV/CVC կոդի մուտքագրում:",
-        "Արգելվում է ինտերնետ միջավայրում (վիրտուալ առևտրի կետերում) մուտքագրել (հայտնել) PIN ծածկագիրը: PIN ծածկագիրը հայտնելու դեպքում անհրաժեշտ է անմիջապես դադարեցնել գործարքը, տեղեկացնել Բանկին և բլոկավորել քարտը:",
-        "Ինտերնետ միջավայրում քարտով գործարք կատարելիս Քարտապանը պետք է նախապատվություն տա ապահով վճարում նախատեսող կայքերին (secure-payment website): Առցանց խաղատները, բուքմեյքերական գրասենյակները համարվում են առավել ռիսկային:",
-        "Քարտապանը պետք է առավել ուշադիր լինի այն գործարքների մասով, որոնք իրականացվում են ժամանցի և նմանատիպ այլ վայրերում: Խորհուրդ է տրվում Վճարային Քարտը չվստահել այլ անձանց և թույլ չտալ Վճարային Քարտի օգտագործումը Քարտապանի տեսադաշտից դուրս:",
-        "Չի կարելի օգտվել այն բանկոմատներից, կանխիկացման և առևտրի/սպասարկման կետերից և սարքավորումներից, որոնք Քարտապանի կարծիքով վստահելի չեն կամ կասկած են առաջացնում, ինչպես նաև, եթե դրանց քարտ ընթերցող սարքին, ստեղնաշարին կամ կանխիկի տրամադրման պատուհանին միացված են լրացուցիչ սարքավորումներ, հաղորդալարեր, կպչուն ժապավեններ և այլ կասկածելի իրեր։",
-        "Սույն պայմաններով սահմանված կանոնների և պահանջների խախտումով Վճարային Քարտով կատարված գործարքների, ինչպես նաև քարտի, PIN-ծածկագրի, գաղտնաբառի, Վճարային քարտի վրա նշված տեղեկատվության (Վճարային քարտի համար, CVV/CVC կոդ, վավերության ժամկետ), OTP գաղտնաբառի օգտագործման, երրորդ անձանց տրամադրման կամ հայտնի դառնալու հետևանքով Քարտապանի կրած վնասների համար Բանկը որևէ պատասխանատվություն չի կրում:"
-      ]
+      titleKey: 'cardsPage.provision.s3.title',
+      itemsCount: 14,
+      prefix: 'cardsPage.provision.s3.i',
     },
     {
-      title: "Վճարային Քարտի օգտագործումը",
-      content: [
-        "Վճարային Քարտով իրականացվում են հետևյալ տեսակի գործարքները` Քարտային հաշվի համալրում, Քարտային հաշվից կանխիկացում, Անկանխիկ վճարումների իրականացում, Քարտից քարտ փոխանցումներ:",
-        "Քարտապանը Քարտային հաշվի համալրում կարող է իրականացնել կանխիկ և անկանխիկ եղանակներով:",
-        "Քարտային հաշվին կանխիկ եղանակով համալրում իրականացնելու համար Քարտապանը մոտենում է Բանկի Գլխամասային գրասենյակ կամ Մասնաճյուղ և կատարում է համալրումը: Քարտային հաշվին կանխիկ եղանակով համալրումներ կարող են իրականացվել նաև Բանկի կանխիկի մուտքի հնարավորությամբ բանկոմատների, վճարային տերմինալների, ինչպես նաև այլ բանկերի և վճարահաշվարկային կազմակերպությունների վճարային տերմինալների միջոցով:",
-        "Քարտային հաշվին անկանխիկ եղանակով համալրում իրականացվում է Բանկի կամ այլ Բանկերի, Քարտապանի կամ այլ անձանց բանկային հաշիվներից՝ Քարտապանի Քարտային հաշվին փոխանցում կատարելու միջոցով:",
-        "Բանկի Գլխամասային գրասենյակում կամ մասնաճյուղերում Բանկի վճարային տերմինալներով կանխիկ մուտքագրված գումարները քարտի վրա հասանելի են լինում անմիջապես, իսկ հաշվին` հաջորդ աշխատանքային օրը: Բանկի այլ հաշիվներից Քարտային հաշվին փոխանցումը քարտի վրա հասանելի է դառնում, որպես կանոն, մինչև 30 (երեսուն) րոպեի ընթացքում (ArCa պրոցեսինգային կենտրոնում տեխնիկական կամ ծրագրային խնդիրների բացակայության դեպքում):",
-        "Այլ բանկերի և կազմակերպությունների կանխիկի մուտքագրման սարքավորման հնարավորություններն ու սահմանափակումները՝ կապված մուտքագրվող գումարի արժույթի, թղթադրամի արժողության/տեսակի հետ և այլն, սահմանվում են տվյալ սարքավորումը սպասարկող կազմակերպության և (կամ) վճարահաշվարկային համակարգի կողմից:",
-        "Քարտապանը կանխիկացման գործառնությունները կարող է իրականացնել բանկոմատների (ATM) կամ POS-տերմինալների միջոցով, տվյալ կետի կողմից տվյալ վճարահաշվարկային համակարգի քարտերի ընդունման պարագայում:",
-        "Կանխիկացման գործառնություններ իրականացնելիս կանխիկացման միջնորդավճարը կարող է հաշվարկվել և գումարվել պահանջվող գումարին հավաստագրման հարցում իրականացնելիս:",
-        "Այլ բանկերի բանկոմատներում կամ կանխիկացման կետերում կանխիկացման գործարքներ իրականացնելիս այն սպասարկող բանկը կարող է սահմանել կանխիկացման լրացուցիչ միջնորդավճարներ:",
-        "Գործարքի գումարը Վճարային քարտից ելքագրվում կամ մուտքագրվում է (C2C) անմիջապես, իսկ Քարտային հաշվում հաշվառվում է ArCa համակարգում կատարված գործարքների դեպքում հաջորդ աշխատանքային օրը, իսկ ԱրՔա համակարգից դուրս՝ 2-5 աշխատանքային օր հետո:"
-      ]
+      titleKey: 'cardsPage.provision.s4.title',
+      itemsCount: 10,
+      prefix: 'cardsPage.provision.s4.i',
     },
     {
-      title: "Արտարժույթով արտահայտված գործառնությունների կատարում",
-      content: [
-        "Վճարային Քարտով գործարքները հնարավոր է իրականացնել ինչպես Քարտային հաշվի արժույթով, այնպես էլ Քարտային հաշվի արժույթից տարբերվող արժույթով:",
-        "Հաշվի արժույթով կատարված գործարքի դեպքում գործարքի գումարը Քարտային հաշվից գանձվում առանց փոխարկման՝ նույն արժույթով:",
-        "Եթե Քարտով կատարված գործարքի արժույթը տարբեր է Քարտային հաշվի արժույթից, ապա գործարքի ձևակերպման ժամանակ գործարքի գումարը փոխարկվում է Քարտային հաշվի արժույթի:",
-        "ԱրՔա պրոցեսինգային կենտրոնի շրջանակներում փոխարկումն իրականացվում է ՀՀ Կենտրոնական բանկի փոխարժեքով՝ հաշվի առնելով սահմանված տոկոսային շեղումները:",
-        "ԱրՔա պրոցեսինգային կենտրոնի շրջանակներից դուրս՝ Visa, Mastercard և UnionPay համակարգերում կատարվում են հավաստագրման, հաշվանցման և ելքագրման փոխարկումներ, որոնց ընթացքում ԱՄՆ դոլարից տարբերվող արժույթների դեպքում գանձվում է լրացուցիչ միջնորդավճար (2%):"
-      ]
+      titleKey: 'cardsPage.provision.s5.title',
+      itemsCount: 5,
+      prefix: 'cardsPage.provision.s5.i',
     },
     {
-      title: "Վճարային Քարտի առգրավում/բռնագանձում",
-      content: [
-        "Քարտապանի կողմից Վճարային Քարտը սխալ օգտագործելու դեպքում (օրինակ` 3 անգամ սխալ PIN ծածկագիրը հավաքելու կամ Քարտը Բանկոմատում մոռանալու և այլ դեպքերում) այն կարող է առգրավվել բանկոմատի կողմից:",
-        "Եթե Բանկոմատի միջոցով քարտով գործարք կատարելիս Վճարային Քարտը Բանկոմատում առգրավվել է, և առգրավման պատճառի մասին հաղորդագրություն չկա, Քարտապանը պետք է անմիջապես զանգահարի Բանկ և ստուգի քարտի կարգավիճակը:",
-        "Առգրավված Վճարային Քարտը բլոկավորված չլինելու դեպքում Քարտապանը մոտենում է Բանկ և անձը հաստատող փաստաթղթով ստանում քարտը:",
-        "Բանկը բռնագանձում է Վճարային Քարտը, եթե հայտնաբերվի քարտի գողացված լինելու, անօրինական օգտագործման կամ պայմանագրի խախտման փաստ:"
-      ]
+      titleKey: 'cardsPage.provision.s6.title',
+      itemsCount: 4,
+      prefix: 'cardsPage.provision.s6.i',
     },
     {
-      title: "Վճարային Քարտի վերաթողարկում",
-      content: [
-        "Վճարային քարտի օգտագործման ժամկետը լրանալուց առաջ քարտապանը դիմումի համաձայն կարող է վերաթողարկել այն:",
-        "Վճարային քարտի ժամկետի ավարտից հետո այն չի վերաթողարկվում, եթե ժամկետի լրացմանը նախորդող 10 (տաս) օրվա ընթացքում քարտապանը չի տեղեկացրել վերաթողարկելու ցանկության մասին:",
-        "Վերաթողարկված քարտը քարտապանին է տրամադրվում ոչ ուշ, քան հին քարտի ժամկետի ավարտից 5 (հինգ) աշխատանքային օրվա ընթացքում:",
-        "Վերաթողարկում իրականացվում է նաև քարտի կամ PIN ծածկագրի կորստի, վնասվելու և այլ դեպքերում՝ համաձայն դիմումի:"
-      ]
-    }
+      titleKey: 'cardsPage.provision.s7.title',
+      itemsCount: 4,
+      prefix: 'cardsPage.provision.s7.i',
+    },
   ];
 
   const documentsList = [
-    { title: "Կենսաթոշակային քարտեր", link: "https://www.evoca.am/files/global_files/1/pention-cards.pdf" },
-    { title: "Evoca Gift քարտեր (Տեղեկատվական ամփոփագիր)", link: "https://www.evoca.am/files/global_files/1/evoca-gift-tariffs.pdf" },
-    { title: "Տեղեկատվական ամփոփագիր (Բանկային հաշիվներ) 08.06.26", link: "https://www.evoca.am/files/global_files/1/bank-account-08-06-26.pdf" },
-    { title: "Visa Digital քարտեր (Տեղեկատվական ամփոփագիր)", link: "https://www.evoca.am/files/global_files/1/visa-digital-03-25.pdf" },
-    { title: "«ԷՎՈԿԱԲԱՆԿ» ԲԲԸ վճարային քարտերի կիրառմամբ EvocaTouch բջջային հավելվածով թվայնացված քարտերով գործարքների կատարման հիմնական պայմաններ և դրույթներ", link: "https://www.evoca.am/files/global_files/1/digital-cards-terms-and-conditions.pdf" },
-    { title: "Visa Infinite քարտեր (Տեղեկատվական ամփոփագիր)", link: "https://www.evoca.am/files/global_files/1/visa-infinite-2026.pdf" },
-    { title: "UnionPay Business Platinum քարտեր (Տեղեկատվական ամփոփոգիր)", link: "https://www.evoca.am/files/global_files/1/union-pay-17-03-26.pdf" }
+    { titleKey: 'cardsPage.docs.d1', link: 'https://www.evoca.am/files/global_files/1/pention-cards.pdf' },
+    { titleKey: 'cardsPage.docs.d2', link: 'https://www.evoca.am/files/global_files/1/evoca-gift-tariffs.pdf' },
+    { titleKey: 'cardsPage.docs.d3', link: 'https://www.evoca.am/files/global_files/1/bank-account-08-06-26.pdf' },
+    { titleKey: 'cardsPage.docs.d4', link: 'https://www.evoca.am/files/global_files/1/visa-digital-03-25.pdf' },
+    { titleKey: 'cardsPage.docs.d5', link: 'https://www.evoca.am/files/global_files/1/digital-cards-terms-and-conditions.pdf' },
+    { titleKey: 'cardsPage.docs.d6', link: 'https://www.evoca.am/files/global_files/1/visa-infinite-2026.pdf' },
+    { titleKey: 'cardsPage.docs.d7', link: 'https://www.evoca.am/files/global_files/1/union-pay-17-03-26.pdf' },
   ];
 
   return (
@@ -359,23 +304,44 @@ export default function Qarter() {
         {/* Purple Sub-bar #6400dc */}
         <div className="bg-[#6400dc] text-white py-3 px-4 sm:px-8 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-6 sm:space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
-            <span 
-              onClick={() => { setSelectedCard(null); setActiveTab('cards'); }} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'cards' && !selectedCard ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => {
+                setSelectedCard(null);
+                setActiveTab('cards');
+              }}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'cards' && !selectedCard
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Քարտեր
+              {t('cardsPage.subNav.cards')}
             </span>
-            <span 
-              onClick={() => { setSelectedCard(null); setActiveTab('provision'); }} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'provision' && !selectedCard ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => {
+                setSelectedCard(null);
+                setActiveTab('provision');
+              }}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'provision' && !selectedCard
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Քարտերի տրամադրում և սպասարկում
+              {t('cardsPage.subNav.provision')}
             </span>
-            <span 
-              onClick={() => { setSelectedCard(null); setActiveTab('social'); }} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'social' && !selectedCard ? 'border-b-2 border-white text-white font-black' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => {
+                setSelectedCard(null);
+                setActiveTab('social');
+              }}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'social' && !selectedCard
+                  ? 'border-b-2 border-white text-white font-black'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
-              Սոցիալական ապահովության վճարային քարտեր
+              {t('cardsPage.subNav.social')}
             </span>
           </div>
         </div>
@@ -385,54 +351,68 @@ export default function Qarter() {
           <div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-left">
               <div className="flex items-center gap-4 mb-8 flex-wrap">
-                <button 
-                  onClick={() => setSelectedCard(null)} 
+                <button
+                  onClick={() => setSelectedCard(null)}
                   className="text-xs font-bold text-gray-500 hover:text-[#6400dc] flex items-center gap-1 cursor-pointer"
                 >
-                  ← Վերադառնալ
+                  ← {t('cardsPage.detail.back')}
                 </button>
                 <div className="text-xs text-gray-400 flex items-center gap-2 flex-wrap">
-                  <span>🏠</span> &gt; <span>Անհատ</span> &gt; 
-                  <span onClick={() => setSelectedCard(null)} className="cursor-pointer hover:text-[#6400dc]">Քարտեր</span> &gt; 
-                  <span className="text-gray-700 font-medium">{selectedCard.title}</span>
+                  <span>🏠</span> {'>'} <span>{t('cardsPage.breadcrumb.individual')}</span> {'>'}
+                  <span onClick={() => setSelectedCard(null)} className="cursor-pointer hover:text-[#6400dc]">
+                    {t('cardsPage.breadcrumb.cards')}
+                  </span>{' '}
+                  {'>'} <span className="text-gray-700 font-medium">{selectedCard.title}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className="lg:col-span-8 space-y-6 text-left">
                   <div className="flex border-b border-gray-200 gap-6 sm:gap-8 text-xs sm:text-sm font-bold overflow-x-auto whitespace-nowrap">
-                    <button 
+                    <button
                       onClick={() => setActiveCardTab('about')}
-                      className={`pb-3 cursor-pointer transition-all border-b-2 ${activeCardTab === 'about' ? 'border-[#6400dc] text-[#6400dc]' : 'border-transparent text-gray-500 hover:text-neutral-800'}`}
+                      className={`pb-3 cursor-pointer transition-all border-b-2 ${
+                        activeCardTab === 'about'
+                          ? 'border-[#6400dc] text-[#6400dc]'
+                          : 'border-transparent text-gray-500 hover:text-neutral-800'
+                      }`}
                     >
-                      Քարտի մասին
+                      {t('cardsPage.detail.aboutTab')}
                     </button>
-                    <button 
+                    <button
                       onClick={() => setActiveCardTab('conditions')}
-                      className={`pb-3 cursor-pointer transition-all border-b-2 ${activeCardTab === 'conditions' ? 'border-[#6400dc] text-[#6400dc]' : 'border-transparent text-gray-500 hover:text-neutral-800'}`}
+                      className={`pb-3 cursor-pointer transition-all border-b-2 ${
+                        activeCardTab === 'conditions'
+                          ? 'border-[#6400dc] text-[#6400dc]'
+                          : 'border-transparent text-gray-500 hover:text-neutral-800'
+                      }`}
                     >
-                      Պայմաններ
+                      {t('cardsPage.detail.conditionsTab')}
                     </button>
-                    <button 
+                    <button
                       onClick={() => setActiveCardTab('documents')}
-                      className={`pb-3 cursor-pointer transition-all border-b-2 ${activeCardTab === 'documents' ? 'border-[#6400dc] text-[#6400dc]' : 'border-transparent text-gray-500 hover:text-neutral-800'}`}
+                      className={`pb-3 cursor-pointer transition-all border-b-2 ${
+                        activeCardTab === 'documents'
+                          ? 'border-[#6400dc] text-[#6400dc]'
+                          : 'border-transparent text-gray-500 hover:text-neutral-800'
+                      }`}
                     >
-                      Պահանջվող փաստաթղթեր
+                      {t('cardsPage.detail.docsTab')}
                     </button>
                   </div>
 
                   {activeCardTab === 'about' && (
                     <div className="space-y-4 text-xs sm:text-sm text-gray-700 leading-relaxed">
-                      <p>{selectedCard.desc}</p>
+                      <p>{t(selectedCard.descKey)}</p>
                     </div>
                   )}
 
                   {activeCardTab === 'conditions' && (
                     <div className="space-y-3 text-xs sm:text-sm text-gray-700">
-                      <p className="font-semibold text-neutral-900">Ընդհանուր պայմաններ․</p>
+                      <p className="font-semibold text-neutral-900">{t('cardsPage.detail.generalConditionsTitle')}</p>
                       <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                        <li>Արժույթը՝ ՀՀ դրամ, ԱՄՆ դոլար, Եվրո</li>
-                        <li>Ժամկետը՝ 3-5 տարի</li>
+                        <li>{t('cardsPage.detail.currencyCond')}</li>
+                        <li>{t('cardsPage.detail.termCond')}</li>
                       </ul>
                     </div>
                   )}
@@ -440,8 +420,8 @@ export default function Qarter() {
                   {activeCardTab === 'documents' && (
                     <div className="space-y-3 text-xs sm:text-sm text-gray-700">
                       <ol className="list-decimal pl-5 space-y-1 text-gray-600">
-                        <li>Անձնագիր կամ նույնականացման քարտ</li>
-                        <li>ՀԾՀ (Սոց. քարտ)</li>
+                        <li>{t('cardsPage.detail.doc1')}</li>
+                        <li>{t('cardsPage.detail.doc2')}</li>
                       </ol>
                     </div>
                   )}
@@ -457,39 +437,48 @@ export default function Qarter() {
                     <div className="space-y-3 border-t border-b border-gray-100 py-4 text-left text-xs">
                       {selectedCard.features.map((feat, idx) => (
                         <div key={idx} className="pt-1">
-                          <div className="text-lg md:text-xl font-black text-[#6400dc]">{feat.value}</div>
-                          <div className="text-[11px] text-gray-400 font-medium">{feat.label}</div>
+                          <div className="text-lg md:text-xl font-black text-[#6400dc]">{t(feat.valueKey)}</div>
+                          <div className="text-[11px] text-gray-400 font-medium">{t(feat.labelKey)}</div>
                         </div>
                       ))}
                     </div>
                   )}
                   <button className="w-full bg-[#6400dc] hover:bg-opacity-90 text-white font-bold text-xs py-3.5 rounded-full transition shadow-md cursor-pointer">
-                    Պատվիրել քարտը
+                    {t('cardsPage.detail.orderBtn')}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Swiper / Slider for other cards */}
+            {/* Other cards */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-gray-100">
-              <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mb-6 text-left">Այլ քարտեր</h2>
+              <h2 className="text-xl sm:text-2xl font-black text-neutral-900 mb-6 text-left">
+                {t('cardsPage.detail.otherCards')}
+              </h2>
               <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-thin snap-x">
-                {cardsList.filter(c => c.id !== selectedCard.id).map(card => (
-                  <div
-                    key={card.id}
-                    onClick={() => { setSelectedCard(card); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="min-w-[260px] max-w-[260px] bg-white border border-gray-100 rounded-3xl p-5 shadow-sm hover:shadow-md transition cursor-pointer snap-start flex-shrink-0 text-left flex flex-col justify-between"
-                  >
-                    <div className="h-40 flex items-center justify-center mb-4 bg-gray-50 rounded-2xl p-3">
-                      <img src={card.image} alt={card.title} className="max-h-full max-w-full object-contain" />
+                {cardsList
+                  .filter((c) => c.id !== selectedCard.id)
+                  .map((card) => (
+                    <div
+                      key={card.id}
+                      onClick={() => {
+                        setSelectedCard(card);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="min-w-[260px] max-w-[260px] bg-white border border-gray-100 rounded-3xl p-5 shadow-sm hover:shadow-md transition cursor-pointer snap-start flex-shrink-0 text-left flex flex-col justify-between"
+                    >
+                      <div className="h-40 flex items-center justify-center mb-4 bg-gray-50 rounded-2xl p-3">
+                        <img src={card.image} alt={card.title} className="max-h-full max-w-full object-contain" />
+                      </div>
+                      <div className="space-y-2">
+                        <h4 className="font-extrabold text-neutral-900 text-sm line-clamp-1">{card.title}</h4>
+                        <p className="text-xs text-gray-500 line-clamp-2">{t(card.descKey)}</p>
+                        <span className="text-[#6400dc] font-bold text-xs inline-block pt-2">
+                          {t('cardsPage.detailsBtn')} {'>'}
+                        </span>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <h4 className="font-extrabold text-neutral-900 text-sm line-clamp-1">{card.title}</h4>
-                      <p className="text-xs text-gray-500 line-clamp-2">{card.desc}</p>
-                      <span className="text-[#6400dc] font-bold text-xs inline-block pt-2">Մանրամասն &gt;</span>
-                    </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </div>
 
@@ -499,128 +488,85 @@ export default function Qarter() {
           /* ================= ՍՈՑԻԱԼԱԿԱՆ ԱՊԱՀՈՎՈՒԹՅԱՆ ՎՃԱՐԱՅԻՆ ՔԱՐՏԵՐ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-left">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('cards')}>Քարտեր</span> &gt; <span className="text-gray-700 font-medium">Սոցիալական ապահովության վճարային քարտեր</span>
+              <span>🏠</span> {'>'} <span>{t('cardsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('cards')}>
+                {t('cardsPage.breadcrumb.cards')}
+              </span>{' '}
+              {'>'} <span className="text-gray-700 font-medium">{t('cardsPage.social.title')}</span>
             </div>
 
-            {/* Banner Section */}
             <div className="relative bg-[#f5efff] rounded-[28px] sm:rounded-[32px] overflow-hidden p-6 sm:p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
               <div className="space-y-4 md:w-1/2">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 leading-tight">
-                  Սոցիալական ապահովության վճարային քարտեր
+                  {t('cardsPage.social.title')}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                  Կենսաթոշակառուներին առաջարկում ենք ARCA կենսաթոշակային վճարային քարտեր՝ միայն կենսաթոշակների գումարների սպասարկման նպատակով: Քարտերը տրամադրում ենք Սոցիալական ապահովության պետական ծառայության հետ 2011թ. հունվարի 21-ին կնքած պայմանագրի համաձայն:
+                  {t('cardsPage.social.bannerDesc')}
                 </p>
               </div>
               <div className="md:w-1/2 flex justify-center w-full">
-                <img 
-                  src="https://www.evoca.am/images-cache/menu/1/17218011250749/780x585.jpg" 
-                  alt="Սոցիալական ապահովության վճարային քարտեր" 
+                <img
+                  src="https://www.evoca.am/images-cache/menu/1/17218011250749/780x585.jpg"
+                  alt={t('cardsPage.social.title')}
                   className="rounded-2xl max-h-80 w-full object-cover shadow-md"
                 />
               </div>
             </div>
 
-            {/* Content Section */}
             <div className="space-y-8 text-xs sm:text-sm text-gray-700 leading-relaxed mb-16">
               <div className="space-y-4">
-                <p>Քարտերը տրամադրում և սպասարկում ենք մեր կողմից հաստատված Կենսաթոշակային քարտերի տրամադրման և սպասարկման սակագների համաձայն:</p>
-                <p>Քարտերի ստացման դիմում կարող եք ներկայացնել մեր Գլխամասային գրասենյակ կամ ցանկացած մասնաճյուղ:</p>
-                <p>Վճարային քարտերի տրամադրմանը, սպասարկմանը և օգտագործմանը վերաբերող մանրամասն տեղեկատվությանը կարող եք ծանոթանալ այստեղ:</p>
+                <p>{t('cardsPage.social.p1')}</p>
+                <p>{t('cardsPage.social.p2')}</p>
+                <p>{t('cardsPage.social.p3')}</p>
                 <p className="italic text-gray-500 bg-gray-50 p-4 rounded-xl border-l-2 border-[#6400dc]">
-                  <strong>Ծանոթագրություն․</strong> Կենսաթոշակառու` անձ, ում կենսաթոշակը վճարվում է անկանխիկ եղանակով, Բանկում բացված բանկային հաշվին փոխանցելու միջոցով: Կենսաթոշակ` կենսաթոշակի, պատվովճարի, դրամական օգնության և սոցիալական ապահովության այլ ծրագրերով նախատեսված դրամական վճարների գումարը:
+                  <strong>{t('cardsPage.social.noteLabel')}</strong> {t('cardsPage.social.noteText')}
                 </p>
               </div>
 
-              {/* Operations Section */}
               <div className="space-y-4 pt-4">
                 <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900">
-                  Վճարային քարտերով կատարվող գործառնություններ
+                  {t('cardsPage.social.opsTitle')}
                 </h2>
-                <p className="font-bold text-[#6400dc]">Վճարային քարտերով կարող եք՝</p>
+                <p className="font-bold text-[#6400dc]">{t('cardsPage.social.opsSubtitle')}</p>
                 <ul className="space-y-2 pl-4">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Կանխիկացնել Ձեր քարտային հաշվին առկա միջոցները բանկոմատներից (ATM) և կանխիկացման կետերից (POS տերմինալներից):</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Կատարել անկանխիկ վճարումներ առևտրի և սպասարկման կետերում (ապրանքների կամ ծառայությունների դիմաց՝ խանութներում, ռեստորաններում, հյուրանոցներում և սպասարկման այլ կետերում):</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Կատարել կոմունալ վճարումներ՝ բանկոմատների միջոցով կամ օնլայն (www.arca.am-ում գրանցելով վիրտուալ քարտ):</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Օնլայն գործարքներ կատարել (վճարումներ, գնումներ):</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտից քարտ գումար փոխանցել՝ բանկոմատների միջոցով կամ օնլայն:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Մեր online բանկինգ ծառայությունից օգտվելու պարագայում դուք հնարավորություն կունենաք առանց մեզ այցելելու կատարել դրամական միջոցների համալրում (ընթացիկ հաշվից՝ քարտային հաշիվ) և անմիջապես տնօրինել այդ գումարները՝ ձեր քարտի միջոցով:</span>
-                  </li>
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <li key={n} className="flex items-start gap-2">
+                      <span className="text-[#6400dc] font-bold">•</span>
+                      <span>{t(`cardsPage.social.ops.o${n}`)}</span>
+                    </li>
+                  ))}
                 </ul>
                 <p className="text-xs text-gray-600 bg-purple-50 p-3 rounded-lg">
-                  <strong>Նշում.</strong> Քարտային հաշվով կատարվող դրամական շարժը վերահսկելու նպատակով ակտիվացնում ենք SMS-տեղեկացում ծառայությունը (դուք կարող եք դիմում գրել և հրաժարվել SMS տեղեկացումների ծառայությունից): Օնլայն վճարումներ իրականացնելիս կարող եք օգտվել 3D Secure ծառայությունից:
+                  <strong>{t('cardsPage.social.smsNoteLabel')}</strong> {t('cardsPage.social.smsNoteText')}
                 </p>
               </div>
 
-              {/* Useful Info Section */}
               <div className="space-y-4 pt-4">
                 <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900">
-                  Օգտակար տեղեկատվություն
+                  {t('cardsPage.social.usefulTitle')}
                 </h2>
-                <p className="font-bold text-[#6400dc]">Քարտային վճարումներ կատարելիս անհրաժեշտ է հիշել`</p>
+                <p className="font-bold text-[#6400dc]">{t('cardsPage.social.usefulSubtitle')}</p>
                 <ul className="space-y-2 pl-4">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտերով կարող եք վճարումներ կատարել այն առևտրի ու սպասարկման կետերում, որտեղ փակցված է տվյալ քարտային համակարգի լոգոտիպը:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտով վճարում կատարելիս՝ մինչև անդորրագիրը ստորագրելը, հավաստիացե՛ք, որ անդորրագրում նշված գումարը համապատասխանում է ձեր գործարքի գումարին:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտով վճարելիս մի՛շտ պահեք քարտը ձեր տեսադաշտում:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Եթե հրաժարվում եք գնումից, ապա պահանջե՛ք չեղյալ համարել (VOID) ձեր վճարումը և պահե՛ք համապատասխան անդորրագիրը մինչև հերթական քաղվածքի ստացումը՝ համոզվելու, որ հաշվից գանձում չի կատարվել:</span>
-                  </li>
+                  {[1, 2, 3, 4].map((n) => (
+                    <li key={n} className="flex items-start gap-2">
+                      <span className="text-[#6400dc] font-bold">•</span>
+                      <span>{t(`cardsPage.social.useful.u${n}`)}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
-              {/* Warning Section */}
               <div className="space-y-4 pt-4">
                 <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900">
-                  Զգուշացում
+                  {t('cardsPage.social.warnTitle')}
                 </h2>
                 <ul className="space-y-2 pl-4">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Ապահովե՛ք ձեր PIN ծածկագրի գաղտնիությունը (այն պետք է պահպանել գաղտնի և հասանելի չդարձնել այլ անձանց): PIN ծածկագրով կատարված բոլոր գործառնությունների պատասխանատվությունը կրում եք դուք: Մենք պատասխանատվություն չենք կրում ձեր PIN ծածկագիրը երրորդ անձանց հասանելի դառնալու հետևանքով վճարային քարտի ոչ օրինական և ձեր կողմից չարտոնված օգտագործման համար:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտի կորստի կամ գողության դեպքում անմիջապես զանգահարե՛ք մեզ (+374 10) 605555 հեռախոսահամարով կամ «Արմենիան Քարդ» վճարահաշվարկային համակարգի (+374 10) 592222 հեռախոսահամարով՝ հայտնելով քարտի ստացման դիմումի մեջ ձեր կողմից նշված գաղտնաբառը: Զանգից անմիջապես հետո քարտի գործողությունը կդադարեցվի:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Քարտի կորստի կամ գողության մասին ՄԵԶ տեղեկացնելու հետաձգումը կարող է հանգեցնել ձեր քարտով այլ անձանց կողմից գործարքների կատարմանը:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Մենք պատասխանատվություն չենք կրում ձեզ հասցրած այն վնասի համար, որը կատարվել է քարտը կորցնելու և մեզ հայտնելու միջև ընկած ժամանակահատվածում:</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[#6400dc] font-bold">•</span>
-                    <span>Դուք պատասխանատվություն եք կրում քարտով կատարված բոլոր գործառնությունների համար մինչև այն պահը, երբ տեղեկացնում եք մեզ կորստի կամ գողություն պատճառով քարտի գործողությունը դադարեցնելու անհրաժեշտության մասին:</span>
-                  </li>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <li key={n} className="flex items-start gap-2">
+                      <span className="text-[#6400dc] font-bold">•</span>
+                      <span>{t(`cardsPage.social.warn.w${n}`)}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -631,16 +577,20 @@ export default function Qarter() {
           /* ================= ՔԱՐՏԵՐԻ ՏՐԱՄԱԴՐՈՒՄ ԵՎ ՍՊԱՍԱՐԿՈՒՄ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-left">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('cards')}>Քարտեր</span> &gt; <span className="text-gray-700 font-medium">Քարտերի տրամադրում և սպասարկում</span>
+              <span>🏠</span> {'>'} <span>{t('cardsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('cards')}>
+                {t('cardsPage.breadcrumb.cards')}
+              </span>{' '}
+              {'>'} <span className="text-gray-700 font-medium">{t('cardsPage.subNav.provision')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-8">
-              Քարտերի տրամադրում և սպասարկում
+              {t('cardsPage.subNav.provision')}
             </h1>
 
             <div className="mb-10">
               <h2 className="text-lg sm:text-xl font-bold text-neutral-900 mb-6 text-left">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('cardsPage.provision.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
@@ -651,19 +601,21 @@ export default function Qarter() {
                       className="w-full flex justify-between items-center p-4 text-left font-bold text-neutral-800 hover:bg-purple-50 transition cursor-pointer text-xs sm:text-sm"
                     >
                       <span className="flex items-center gap-2">
-                        <span className="text-[#6400dc]">⌄</span> {sec.title}
+                        <span className="text-[#6400dc]">⌄</span> {t(sec.titleKey)}
                       </span>
-                      <span className="text-xs text-gray-400 font-normal">{openAccordions[secIdx] ? 'Փակել' : 'Բացել'}</span>
+                      <span className="text-xs text-gray-400 font-normal">
+                        {openAccordions[secIdx] ? t('cardsPage.provision.close') : t('cardsPage.provision.open')}
+                      </span>
                     </button>
 
                     {openAccordions[secIdx] && (
                       <div className="p-4 border-t border-gray-100 bg-gray-50 space-y-3 text-xs sm:text-sm text-gray-700">
-                        {sec.content.map((itemText, itemIdx) => (
-                          <div key={itemIdx} className="flex items-start gap-3">
+                        {Array.from({ length: sec.itemsCount }, (_, i) => i + 1).map((num) => (
+                          <div key={num} className="flex items-start gap-3">
                             <span className="bg-[#6400dc] text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">
-                              {itemIdx + 1}
+                              {num}
                             </span>
-                            <p className="leading-relaxed">{itemText}</p>
+                            <p className="leading-relaxed">{t(`${sec.prefix}${num}`)}</p>
                           </div>
                         ))}
                       </div>
@@ -673,10 +625,9 @@ export default function Qarter() {
               </div>
             </div>
 
-            {/* Փաստաթղթեր բաժին */}
             <div className="mb-16">
               <h2 className="text-lg sm:text-xl font-bold text-neutral-900 mb-6 text-left">
-                Փաստաթղթեր
+                {t('cardsPage.docsTitle')}
               </h2>
               <div className="space-y-3">
                 {documentsList.map((doc, docIdx) => (
@@ -690,11 +641,11 @@ export default function Qarter() {
                     <div className="flex items-center gap-3">
                       <span className="text-[#6400dc] font-bold text-lg">📄</span>
                       <span className="text-xs sm:text-sm font-medium text-neutral-800 group-hover:text-[#6400dc] transition">
-                        {doc.title}
+                        {t(doc.titleKey)}
                       </span>
                     </div>
                     <span className="text-xs font-bold text-[#6400dc] opacity-0 group-hover:opacity-100 transition shrink-0">
-                      Ներբեռնել &gt;
+                      {t('cardsPage.download')} {'>'}
                     </span>
                   </a>
                 ))}
@@ -707,56 +658,56 @@ export default function Qarter() {
           /* ================= ՔԱՐՏԵՐԻ ՑԱՆԿԻ ԷՋԸ ================= */
           <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 text-left flex-wrap">
-              <span>🏠</span> &gt; <span>Անհատ</span> &gt; <span className="text-gray-700 font-medium">Քարտեր</span>
+              <span>🏠</span> {'>'} <span>{t('cardsPage.breadcrumb.individual')}</span> {'>'}{' '}
+              <span className="text-gray-700 font-medium">{t('cardsPage.breadcrumb.cards')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-8 text-left">
-              Քարտեր
+              {t('cardsPage.title')}
             </h1>
 
             <div className="space-y-10 mb-16">
               {cardsList.map((card) => (
-                <div 
-                  key={card.id} 
+                <div
+                  key={card.id}
                   className="bg-white border border-gray-100 rounded-[28px] sm:rounded-[32px] p-6 md:p-8 shadow-sm hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
                 >
                   <div className="lg:col-span-4 rounded-3xl overflow-hidden flex items-center justify-center aspect-[16/10] bg-gray-50 p-4">
-                    <img 
-                      src={card.image} 
-                      alt={card.title} 
-                      className="w-full h-full object-contain hover:scale-105 transition-transform duration-500" 
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  
+
                   <div className="lg:col-span-8 space-y-5 text-left">
                     <h3 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900 tracking-tight">
                       {card.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {card.desc}
-                    </p>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{t(card.descKey)}</p>
 
                     {card.features && card.features.length > 0 && (
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2 border-t border-gray-100">
                         {card.features.map((feat, idx) => (
                           <div key={idx} className="space-y-1">
                             <div className="text-sm sm:text-base md:text-xl font-black text-[#6400dc]">
-                              {feat.value}
+                              {t(feat.valueKey)}
                             </div>
-                            <div className="text-[11px] text-gray-400 font-medium">
-                              {feat.label}
-                            </div>
+                            <div className="text-[11px] text-gray-400 font-medium">{t(feat.labelKey)}</div>
                           </div>
                         ))}
                       </div>
                     )}
 
                     <div className="pt-2">
-                      <button 
-                        onClick={() => { setSelectedCard(card); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      <button
+                        onClick={() => {
+                          setSelectedCard(card);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
                         className="bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs px-6 py-3 rounded-full transition-all cursor-pointer"
                       >
-                        Մանրամասն &gt;
+                        {t('cardsPage.detailsBtn')} {'>'}
                       </button>
                     </div>
                   </div>

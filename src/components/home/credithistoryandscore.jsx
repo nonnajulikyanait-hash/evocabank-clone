@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function CreditHistoryAndScore() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -13,13 +16,13 @@ export default function CreditHistoryAndScore() {
         <div className="bg-[#6400dc] text-white py-3 px-4 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
             <Link to="/loans" className="opacity-80 hover:opacity-100 cursor-pointer">
-              Վարկեր
+              {t('creditHistory.subNav.loans')}
             </Link>
             <Link to="/credit-history-and-score" className="border-b-2 border-white pb-1 cursor-pointer">
-              Վարկային պատմություն և uScore
+              {t('creditHistory.subNav.historyAndScore')}
             </Link>
             <Link to="/important-information" className="opacity-80 hover:opacity-100 cursor-pointer">
-              Կարևոր տեղեկատվություն
+              {t('creditHistory.subNav.importantInfo')}
             </Link>
           </div>
         </div>
@@ -27,14 +30,14 @@ export default function CreditHistoryAndScore() {
         {/* Breadcrumb & Main Content */}
         <div className="max-w-5xl mx-auto px-4 py-6 md:py-8 text-left">
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <Link to="/" className="hover:text-gray-600">🏠</Link> &gt; 
-            <span>Անհատ</span> &gt; 
-            <Link to="/loans" className="hover:text-gray-600">Վարկեր</Link> &gt; 
-            <span className="text-gray-700 font-medium">Վարկային պատմություն և սքոր</span>
+            <Link to="/" className="hover:text-gray-600">🏠</Link> {'>'}
+            <span>{t('creditHistory.breadcrumb.individual')}</span> {'>'}
+            <Link to="/loans" className="hover:text-gray-600">{t('creditHistory.breadcrumb.loans')}</Link> {'>'}
+            <span className="text-gray-700 font-medium">{t('creditHistory.breadcrumb.current')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Վարկային պատմություն և սքոր
+            {t('creditHistory.title')}
           </h1>
 
           <div className="flex gap-2 mb-6 md:mb-8">
@@ -44,36 +47,38 @@ export default function CreditHistoryAndScore() {
           </div>
 
           <h2 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900 mb-4">
-            Կարևոր տեղեկատվություն վարկային պատմության վերաբերյալ
+            {t('creditHistory.sectionTitle')}
           </h2>
           <p className="text-xs sm:text-sm font-bold text-gray-800 mb-6 leading-relaxed">
-            Վարկային պարտավորությունները չկատարելը կամ ոչ պատշաճ կատարելը կազդի Ձեր <span className="font-black text-neutral-900">ՎԱՐԿԱՅԻՆ ՊԱՏՄՈՒԹՅԱՆ</span> վրա:
+            {t('creditHistory.warningPrefix')}{' '}
+            <span className="font-black text-neutral-900">{t('creditHistory.warningHighlight')}</span>{' '}
+            {t('creditHistory.warningSuffix')}
           </p>
 
           <div className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed">
             <div>
               <div className="flex items-start gap-2.5 font-bold text-neutral-900 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#6400dc] mt-1.5 shrink-0"></span>
-                <h3 className="text-sm sm:text-base">Ինչ է վարկային պատմությունը</h3>
+                <h3 className="text-sm sm:text-base">{t('creditHistory.whatIsTitle')}</h3>
               </div>
               <p className="pl-4 text-gray-600 mb-3">
-                «Վարկային տեղեկատվության շրջանառության և վարկային բյուրոների գործունեության մասին» ՀՀ օրենքի համաձայն վարկային տեղեկատվությունը վարկային տեղեկատվության սուբյեկտի կողմից ստանձնած պարտավորությունների վերաբերյալ տեղեկատվությունն է, որը ցույց է տալիս վարկային տեղեկատվության սուբյեկտի պարտքերը, վճարումները, վճարումների սովորությունները կամ պարտավորությունների կամ դրանց կատարման վերաբերյալ տեղեկատվություններ:
+                {t('creditHistory.whatIsDesc')}
               </p>
             </div>
             <div>
               <div className="flex items-start gap-2.5 font-bold text-neutral-900 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#6400dc] mt-1.5 shrink-0"></span>
-                <h3 className="text-sm sm:text-base">Որոնք են վարկային պատմության ձևավորման աղբյուրները</h3>
+                <h3 className="text-sm sm:text-base">{t('creditHistory.sourcesTitle')}</h3>
               </div>
               <p className="pl-4 text-gray-600">
-                Վարկային պատմության ձևավորման աղբյուրներն են ԱՔՌԱ գործընկերները (բանկերը, վարկային կազմակերպությունները, ապահովագրական ընկերությունները...), որոնք տրամադրում են վարկային տեղեկատվության սուբյեկտի վերաբերյալ տեղեկություններ:
+                {t('creditHistory.sourcesDesc')}
               </p>
             </div>
           </div>
 
           {/* PDF Link Section */}
           <div className="mt-10 md:mt-12 pt-6 md:pt-8 border-t border-gray-100">
-            <h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-4">Փաստաթղթեր</h3>
+            <h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-4">{t('creditHistory.documentsTitle')}</h3>
             <a
               href="https://www.evoca.am/files/global_files/1/information-summary-loan-07-04-2026.pdf"
               target="_blank"
@@ -81,7 +86,7 @@ export default function CreditHistoryAndScore() {
               className="inline-flex items-center gap-3 bg-purple-50 hover:bg-purple-100 text-[#6400dc] font-bold text-xs sm:text-sm px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl transition"
             >
               <span>📄</span>
-              <span>Տեղեկատվական ամփոփագիր (PDF)</span>
+              <span>{t('creditHistory.summaryPdf')}</span>
             </a>
           </div>
         </div>

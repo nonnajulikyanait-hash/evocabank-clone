@@ -12,13 +12,13 @@ export default function AnhatAvandner() {
     {
       id: 1,
       title: t('depositsPage.d1Title'),
-      image: "https://www.evoca.am/images-cache/deposits/1/1613390220029/415x261.jpg",
+      image: 'https://www.evoca.am/images-cache/deposits/1/1613390220029/415x261.jpg',
       desc: t('depositsPage.d1Desc'),
       features: [
-        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
-        { label: t('depositsPage.term'), value: "31-1,825 օր" },
-        { label: t('depositsPage.rate'), value: "10.5% ֏", prefix: t('depositsPage.upTo') },
-        { label: t('depositsPage.replenishment'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') }
+        { label: t('depositsPage.money'), value: '100,000 ֏', prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: t('depositsPage.d1TermVal') },
+        { label: t('depositsPage.rate'), value: '10.5% ֏', prefix: t('depositsPage.upTo') },
+        { label: t('depositsPage.replenishment'), value: '100,000 ֏', prefix: t('depositsPage.startFrom') },
       ],
       detailsInfo: {
         about: t('depositsPage.d1About'),
@@ -26,20 +26,20 @@ export default function AnhatAvandner() {
           t('depositsPage.d1Cond1'),
           t('depositsPage.d1Cond2'),
           t('depositsPage.d1Cond3'),
-          t('depositsPage.d1Cond4')
-        ]
-      }
+          t('depositsPage.d1Cond4'),
+        ],
+      },
     },
     {
       id: 2,
       title: t('depositsPage.d2Title'),
-      image: "https://www.evoca.am/images-cache/deposits/1/16133900414285/415x261.jpg",
+      image: 'https://www.evoca.am/images-cache/deposits/1/16133900414285/415x261.jpg',
       desc: t('depositsPage.d2Desc'),
       features: [
-        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
-        { label: t('depositsPage.term'), value: "18 լրանալը", prefix: t('depositsPage.upTo') },
-        { label: t('depositsPage.rate'), value: "9.5% ֏" },
-        { label: t('depositsPage.replenishment'), value: "40,000 ֏", prefix: t('depositsPage.startFrom') }
+        { label: t('depositsPage.money'), value: '100,000 ֏', prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: t('depositsPage.d2TermVal'), prefix: t('depositsPage.upTo') },
+        { label: t('depositsPage.rate'), value: '9.5% ֏' },
+        { label: t('depositsPage.replenishment'), value: '40,000 ֏', prefix: t('depositsPage.startFrom') },
       ],
       detailsInfo: {
         about: t('depositsPage.d2About'),
@@ -47,19 +47,19 @@ export default function AnhatAvandner() {
           t('depositsPage.d2Cond1'),
           t('depositsPage.d2Cond2'),
           t('depositsPage.d2Cond3'),
-          t('depositsPage.d2Cond4')
-        ]
-      }
+          t('depositsPage.d2Cond4'),
+        ],
+      },
     },
     {
       id: 3,
       title: t('depositsPage.d3Title'),
-      image: "https://www.evoca.am/images-cache/deposits/1/16133900122121/415x261.jpg",
+      image: 'https://www.evoca.am/images-cache/deposits/1/16133900122121/415x261.jpg',
       desc: t('depositsPage.d3Desc'),
       features: [
-        { label: t('depositsPage.money'), value: "100,000 ֏", prefix: t('depositsPage.startFrom') },
-        { label: t('depositsPage.term'), value: "31-1,825 օր" },
-        { label: t('depositsPage.rate'), value: "10.75% ֏", prefix: t('depositsPage.upTo') }
+        { label: t('depositsPage.money'), value: '100,000 ֏', prefix: t('depositsPage.startFrom') },
+        { label: t('depositsPage.term'), value: t('depositsPage.d3TermVal') },
+        { label: t('depositsPage.rate'), value: '10.75% ֏', prefix: t('depositsPage.upTo') },
       ],
       detailsInfo: {
         about: t('depositsPage.d3About'),
@@ -67,10 +67,10 @@ export default function AnhatAvandner() {
           t('depositsPage.d3Cond1'),
           t('depositsPage.d3Cond2'),
           t('depositsPage.d3Cond3'),
-          t('depositsPage.d3Cond4')
-        ]
-      }
-    }
+          t('depositsPage.d3Cond4'),
+        ],
+      },
+    },
   ];
 
   return (
@@ -81,15 +81,29 @@ export default function AnhatAvandner() {
         {/* Sub-navbar #6400dc */}
         <div className="bg-[#6400dc] text-white py-3 px-4 shadow-inner">
           <div className="max-w-7xl mx-auto flex items-center space-x-6 md:space-x-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap scrollbar-none">
-            <span 
-              onClick={() => { setSelectedDeposit(null); setActiveTab('deposits'); }} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'deposits' && !selectedDeposit ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => {
+                setSelectedDeposit(null);
+                setActiveTab('deposits');
+              }}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'deposits' && !selectedDeposit
+                  ? 'border-b-2 border-white text-white'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
               {t('depositsPage.tabDeposits')}
             </span>
-            <span 
-              onClick={() => { setSelectedDeposit(null); setActiveTab('important'); }} 
-              className={`cursor-pointer pb-1 transition ${activeTab === 'important' && !selectedDeposit ? 'border-b-2 border-white text-white' : 'text-white opacity-80 hover:opacity-100'}`}
+            <span
+              onClick={() => {
+                setSelectedDeposit(null);
+                setActiveTab('important');
+              }}
+              className={`cursor-pointer pb-1 transition ${
+                activeTab === 'important' && !selectedDeposit
+                  ? 'border-b-2 border-white text-white'
+                  : 'text-white opacity-80 hover:opacity-100'
+              }`}
             >
               {t('depositsPage.tabImportant')}
             </span>
@@ -101,16 +115,18 @@ export default function AnhatAvandner() {
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             {/* Breadcrumbs */}
             <div className="flex flex-wrap items-center gap-2 md:gap-4 mb-6 md:mb-8 text-xs">
-              <button 
-                onClick={() => setSelectedDeposit(null)} 
+              <button
+                onClick={() => setSelectedDeposit(null)}
                 className="font-bold text-gray-500 hover:text-[#6400dc] flex items-center gap-1 cursor-pointer"
               >
                 {t('depositsPage.back')}
               </button>
               <div className="text-gray-400 flex items-center gap-2 flex-wrap">
-                <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; 
-                <span onClick={() => setSelectedDeposit(null)} className="cursor-pointer hover:text-[#6400dc]">{t('depositsPage.tabDeposits')}</span> &gt; 
-                <span className="text-gray-700 font-medium">{selectedDeposit.title}</span>
+                <span>🏠</span> {'>'} <span>{t('depositsPage.breadcrumbIndividual')}</span> {'>'}
+                <span onClick={() => setSelectedDeposit(null)} className="cursor-pointer hover:text-[#6400dc]">
+                  {t('depositsPage.tabDeposits')}
+                </span>{' '}
+                {'>'} <span className="text-gray-700 font-medium">{selectedDeposit.title}</span>
               </div>
             </div>
 
@@ -128,9 +144,9 @@ export default function AnhatAvandner() {
                 </button>
               </div>
               <div className="md:col-span-5 flex justify-center">
-                <img 
-                  src={selectedDeposit.image} 
-                  alt={selectedDeposit.title} 
+                <img
+                  src={selectedDeposit.image}
+                  alt={selectedDeposit.title}
                   className="max-h-48 sm:max-h-64 object-contain rounded-2xl hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -186,7 +202,11 @@ export default function AnhatAvandner() {
           /* ================= 2. ԿԱՐԵՎՈՐ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8 text-left">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 flex-wrap">
-              <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('deposits')}>{t('depositsPage.tabDeposits')}</span> &gt; <span className="text-gray-700 font-medium">{t('depositsPage.tabImportant')}</span>
+              <span>🏠</span> {'>'} <span>{t('depositsPage.breadcrumbIndividual')}</span> {'>'}{' '}
+              <span className="cursor-pointer hover:text-[#6400dc]" onClick={() => setActiveTab('deposits')}>
+                {t('depositsPage.tabDeposits')}
+              </span>{' '}
+              {'>'} <span className="text-gray-700 font-medium">{t('depositsPage.tabImportant')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8">
@@ -194,34 +214,36 @@ export default function AnhatAvandner() {
             </h1>
 
             <div className="space-y-6 text-xs md:text-sm text-gray-700 leading-relaxed mb-16 bg-gray-50 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-100">
-              <h3 className="font-extrabold text-neutral-900 text-sm md:text-base mb-4">{t('depositsPage.generalProvisions')}</h3>
+              <h3 className="font-extrabold text-neutral-900 text-sm md:text-base mb-4">
+                {t('depositsPage.generalProvisions')}
+              </h3>
               <ol className="space-y-3 list-decimal pl-4 sm:pl-5">
-                <li>«ԷՎՈԿԱԲԱՆԿ» ԲԲԸ-ն (այսուհետ՝ Բանկ) իրականացնում է իրավաբանական և ֆիզիկական անձանցից (ռեզիդենտ, ոչ ռեզիդենտ) ժամկետային ավանդների (այսուհետ՝ Ավանդ) ներգրավում:</li>
-                <li>Ավանդները ներգրավվում են՝ ՀՀ դրամով, ԱՄՆ դոլարով, Եվրոյով և ՌԴ ռուբլով:</li>
-                <li>Ավանդներն ընդունվում են ինչպես կանխիկ, այնպես էլ անկանխիկ եղանակով:</li>
-                <li>Ավանդների դիմաց հաշվեգրվող տոկոսագումարների վճարումն իրականացվում է ինչպես կանխիկ, այնպես էլ անկանխիկ եղանակով:</li>
-                <li>Ֆիզիկական անձ հաճախորդի կողմից Ավանդի ներդրումը ձևակերպվում է Բանկի կողմից սահմանված ձևի Հայտ-պայմանագիրը ստորագրելով և/կամ էլեկտրոնային հայտ ներկայացնելով:</li>
-                <li>Հայտ-պայմանագրում/էլ. հայտում նշվում է Ավանդի տեսակը, գումարը, արժույթը, ժամկետը, տոկոսադրույքը և ըստ անհրաժեշտության այլ պայմաններ:</li>
+                <li>{t('depositsPage.important.p1')}</li>
+                <li>{t('depositsPage.important.p2')}</li>
+                <li>{t('depositsPage.important.p3')}</li>
+                <li>{t('depositsPage.important.p4')}</li>
+                <li>{t('depositsPage.important.p5')}</li>
+                <li>{t('depositsPage.important.p6')}</li>
                 <li>
-                  Ավանդների ներդրման համար գործառնական օր է համարվում՝
+                  {t('depositsPage.important.p7Intro')}
                   <ul className="list-disc pl-4 sm:pl-5 mt-1 space-y-1">
-                    <li>Գլխամասում և մասնաճյուղերում ներդրվող ավանդների գծով` տվյալ ստորաբաժանման Հաճախորդների սպասարկման համար սահմանված ժամերը,</li>
-                    <li>Հեռակառավարման համակարգերի միջոցով ներդրվող ավանդների համար` տվյալ օրացուցային օրվա 24-ժամյա ժամանակահատվածը</li>
+                    <li>{t('depositsPage.important.p7B1')}</li>
+                    <li>{t('depositsPage.important.p7B2')}</li>
                   </ul>
                 </li>
-                <li>Ավանդների ներդրման և համալրման համար տվյալ գործառնական օրվա ընթացքում ներկայացված հայտերը կատարվում են միևնույն գործառնական օրվա ընթացքում։</li>
-                <li>Ֆիզիկական անձ հանդիսացող Ավանդատուների ավանդները երաշխավորվում են համաձայն «Ֆիզիկական անձանց բանկային ավանդների հատուցումը երաշխավորելու մասին» ՀՀ օրենքի: Երաշխավորված ավանդների չափերին Հաճախորդները կարող են ծանոթանալ Բանկի ինտերնետային կայքում, Ավանդների տեղեկատվական ամփոփագրում, ինչպես նաև Ավանդ ներդնելու դեպքում վերջինիս տրամադրվող ծանուցման միջոցով:</li>
-                <li>Ավանդի գումարի վերադարձը կատարվում է Ավանդի պայմանագրի վերջին օրը, իսկ եթե տվյալ օրը ոչ աշխատանքային է, ապա հաջորդ աշխատանքային օրը:</li>
-                <li>Հաշվեգրված տոկոսների վճարումը իրականացվում է համաձայն Հաճախորդի կողմից Հայտ-պայմանագրում/Պայմանագրում նշված տոկոսների վճարման պարբերականության:</li>
+                <li>{t('depositsPage.important.p8')}</li>
+                <li>{t('depositsPage.important.p9')}</li>
+                <li>{t('depositsPage.important.p10')}</li>
+                <li>{t('depositsPage.important.p11')}</li>
                 <li>
-                  Ավանդների հետ կապված կանխիկ գործառնությունների միջնորդավճարները սահմանվում են Բանկի «Սակագներով և դրույքներով» (TRM14-0002-02/1)-ով սահմանված դրամարկղային գործառնությունների սակագներով, բացառությամբ ՌԴ ռուբլով ավանդների:
+                  {t('depositsPage.important.p12Intro')}
                   <ul className="list-disc pl-4 sm:pl-5 mt-1 space-y-1">
-                    <li>Կանխիկ ՌԴ ռուբլով ներդրված Ավանդը վերադարձվում է կանխիկ ՌԴ ռուբլով, իսկ անկանխիկ ՌԴ ռուբլով ներդրված Ավանդը վերադարձվում է անկանխիկ ՌԴ ռուբլով՝ առանց միջնորդավճարների գանձման:</li>
-                    <li>Անկանխիկ ՌԴ ռուբլով ներդրված Ավանդը կանխիկ ՌԴ ռուբլով վերադարձնելու դեպքում գանձվում է վերադարձման օրը ՌԴ ռուբլու կանխիկացման համար սահմանված միջնորդավճարը:</li>
-                    <li>Կանխիկ ՌԴ ռուբլով ներդրված Ավանդը անկանխիկ ՌԴ ռուբլով վերադարձնելու դեպքում գանձվում է վերադարձման օրը կանխիկ ՌԴ ռուբլու մուտքագրման համար սահմանված միջնորդավճարը:</li>
+                    <li>{t('depositsPage.important.p12B1')}</li>
+                    <li>{t('depositsPage.important.p12B2')}</li>
+                    <li>{t('depositsPage.important.p12B3')}</li>
                   </ul>
                 </li>
-                <li>Արտարժույթով ներդրված ավանդների դիմաց հաշվեգրված տոկոսագումարները ավանդատուի ցանկությամբ կարող են վճարվել այն արտարժույթով, որով ներգրավվել է ավանդը, ինչպես նաև ՀՀ դրամով` հիմք ընդունելով վճարման օրը տվյալ արտարժույթի համար Բանկի կողմից սահմանված անկանխիկ առքի փոխարժեքը:</li>
+                <li>{t('depositsPage.important.p13')}</li>
               </ol>
             </div>
           </main>
@@ -229,7 +251,8 @@ export default function AnhatAvandner() {
           /* ================= 3. ԱՎԱՆԴՆԵՐԻ ՑԱՆԿԻ ԷՋ ================= */
           <main className="max-w-7xl mx-auto px-4 py-6 md:py-8">
             <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 text-left flex-wrap">
-              <span>🏠</span> &gt; <span>{t('depositsPage.breadcrumbIndividual')}</span> &gt; <span className="text-gray-700 font-medium">{t('depositsPage.tabDeposits')}</span>
+              <span>🏠</span> {'>'} <span>{t('depositsPage.breadcrumbIndividual')}</span> {'>'}{' '}
+              <span className="text-gray-700 font-medium">{t('depositsPage.tabDeposits')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 mb-6 md:mb-8 text-left">
@@ -239,15 +262,15 @@ export default function AnhatAvandner() {
             {/* Deposit Cards List */}
             <div className="space-y-6 md:space-y-12 mb-16">
               {depositsList.map((deposit) => (
-                <div 
+                <div
                   key={deposit.id}
                   className="bg-white border border-gray-100 rounded-2xl sm:rounded-[32px] p-5 sm:p-6 md:p-8 shadow-sm hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center"
                 >
                   {/* Left Image */}
                   <div className="lg:col-span-5 rounded-2xl sm:rounded-3xl overflow-hidden flex items-center justify-center bg-gray-50 p-4 aspect-[16/10]">
-                    <img 
-                      src={deposit.image} 
-                      alt={deposit.title} 
+                    <img
+                      src={deposit.image}
+                      alt={deposit.title}
                       className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -280,7 +303,7 @@ export default function AnhatAvandner() {
 
                     {/* Button */}
                     <div className="pt-2">
-                      <button 
+                      <button
                         onClick={() => {
                           setSelectedDeposit(deposit);
                           window.scrollTo({ top: 0, behavior: 'smooth' });

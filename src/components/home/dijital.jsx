@@ -1,9 +1,12 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import EvocaOnlineMobile from './evocaonlinemobile';
 import Footer from './footer';
 
 export default function Dijital() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -12,23 +15,29 @@ export default function Dijital() {
         <main className="max-w-6xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Դիջիթալ</span> &gt; <span className="text-gray-700 font-medium">V-POS Տերմինալ</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('vposPage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('vposPage.breadcrumb.digital')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('vposPage.title')}</span>
           </div>
 
           {/* Banner / Header Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center mb-10 md:mb-12 bg-gray-50 rounded-2xl md:rounded-3xl p-5 sm:p-6 md:p-10 border border-gray-100">
             <div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-4 md:mb-6">
-                V-POS Տերմինալ
+                {t('vposPage.title')}
               </h1>
               <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                <strong>V-POS-ը</strong> (virtual point of sale) վիրտուալ վճարային համակարգ է, որը հարմարավետ, ապահով և հեշտ լուծում է օնլայն առևտրով զբաղվող բիզնեսների համար։ Արագ և տեղում օնլայն վճարումներ կատարելն այսօր կարևոր նախապայման է Ձեր գնորդների համար։
+                <strong>{t('vposPage.vposBold')}</strong> {t('vposPage.bannerDesc')}
               </p>
             </div>
             <div className="flex justify-center">
-              <img 
-                src="https://www.evoca.am/images-cache/menu/1/16158111599306/780x585.jpg" 
-                alt="V-POS Terminal" 
+              <img
+                src="https://www.evoca.am/images-cache/menu/1/16158111599306/780x585.jpg"
+                alt={t('vposPage.title')}
                 className="w-full max-w-md rounded-xl md:rounded-2xl shadow-sm object-cover"
               />
             </div>
@@ -43,44 +52,47 @@ export default function Dijital() {
 
             <div className="flex-1 space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed w-full">
               <p className="text-gray-800 leading-relaxed">
-                Evocabank-ը կապահովի Ձեր կայքում V-POS տերմինալի տեղադրումը։ Այն հնարավորություն կտա Ձեզ խուսափել լրացուցիչ ծրագրային ծախսերից, սերտիֆիկացումից և հետագա ծրագրային ապահովումից։
+                {t('vposPage.p1')}
               </p>
 
               <p className="text-gray-800 leading-relaxed">
-                Ձեր գնորդները կկարողանան գնումներ կատարել Ձեր կայքից ու վճարել դրանց համար իրենց միջազգային VISA, Mastercard և տեղական ArCa վճարային քարտերով։
+                {t('vposPage.p2')}
               </p>
 
               <p className="text-gray-800 font-medium">
-                V-POS-ը հասանելի կլինի ինչպես Ձեր կայքում, այնպես էլ՝ մոբայլ հավելվածում։
+                {t('vposPage.p3')}
               </p>
 
               <h3 className="text-sm sm:text-base font-bold text-[#6400dc] pt-2">
-                Իսկ ինչո՞ւ տեղադրել Evocabank-ի V-POS տերմինալ՝
+                {t('vposPage.whyTitle')}
               </h3>
 
               <ul className="list-disc pl-5 space-y-2 text-gray-700">
-                <li>Օնլայն վաճառքների շնորհիվ կաճեն Ձեր եկամուտները,</li>
-                <li>Evocabank-ը V-POS-ով կատարված վաճառքներից կգանձի նվազագույն միջնորդավճարներ՝ հատուկ Ձեր բիզնեսի համար,</li>
+                <li>{t('vposPage.whyB1')}</li>
+                <li>{t('vposPage.whyB2')}</li>
               </ul>
 
               <p className="font-bold text-gray-900 pt-2">
-                Սպասարկման կետի գրանցման համար անհրաժեշտ V-POS տերմինալների տեղադրման ստանդարտ սակագներն են՝
+                {t('vposPage.tariffsIntro')}
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
                 <table className="w-full text-left border-collapse text-xs md:text-sm min-w-[650px]">
                   <thead>
                     <tr className="bg-purple-50/50 border-b border-gray-200 text-gray-900 font-bold">
-                      <th className="p-3">Գործարքի տեսակ</th>
-                      <th className="p-3">Արքա /ArCa/ վճարային համակարգի քարտերով կատարված գործարքների դեպքում</th>
-                      <th className="p-3">ՀՀ տարածքում գործող բանկերի կողմից թողարկված MasterCard, Visa քարտերի դեպքում</th>
-                      <th className="p-3">Արտասահմանյան բանկերի կողմից թողարկված MasterCard, Visa քարտերի դեպքում</th>
-                      <th className="p-3">QR կոդով վճարման դեպքում</th>
+                      <th className="p-3">{t('vposPage.table.colType')}</th>
+                      <th className="p-3">{t('vposPage.table.colArca')}</th>
+                      <th className="p-3">{t('vposPage.table.colLocalCards')}</th>
+                      <th className="p-3">{t('vposPage.table.colForeignCards')}</th>
+                      <th className="p-3">{t('vposPage.table.colQr')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200 text-gray-700">
                     <tr>
-                      <td className="p-3 font-medium bg-gray-50">Վճարվող գումարի չափ<sup>[1]</sup></td>
+                      <td className="p-3 font-medium bg-gray-50">
+                        {t('vposPage.table.rowAmount')}
+                        <sup>[1]</sup>
+                      </td>
                       <td className="p-3">1.50%</td>
                       <td className="p-3">1.90%</td>
                       <td className="p-3">3.00%</td>
@@ -88,7 +100,7 @@ export default function Dijital() {
                     </tr>
                     <tr>
                       <td className="p-3 font-medium bg-gray-50" colSpan="3">
-                        200,000 (երկու հարյուր հազար) ՀՀ դրամը չգերազանցող շրջանառության պարագայում
+                        {t('vposPage.table.rowTurnover')}
                       </td>
                       <td className="p-3 font-bold text-neutral-900" colSpan="2">
                         3000<sup>[2]</sup>
@@ -96,7 +108,7 @@ export default function Dijital() {
                     </tr>
                     <tr>
                       <td className="p-3 font-medium bg-gray-50" colSpan="3">
-                        Վճարային էջի ստանդարտից դուրս դիզայնի պատվիրման պարագայում
+                        {t('vposPage.table.rowCustomDesign')}
                       </td>
                       <td className="p-3 font-bold text-neutral-900" colSpan="2">
                         20000<sup>[3]</sup>
@@ -107,86 +119,99 @@ export default function Dijital() {
               </div>
 
               <div className="space-y-1 text-[11px] sm:text-xs text-gray-500 pt-2 border-b border-gray-100 pb-4">
-                <p><sup>[1]</sup> Կախված ոլորտի առանձնահատկություններից և շրջանառությունից՝ սակագները կարող են փոփոխվել։</p>
-                <p><sup>[2]</sup> Ներառյալ կիրառելի բոլոր հարկերը։</p>
-                <p><sup>[3]</sup> Ներառյալ կիրառելի բոլոր հարկերը։</p>
+                <p>
+                  <sup>[1]</sup> {t('vposPage.footnotes.f1')}
+                </p>
+                <p>
+                  <sup>[2]</sup> {t('vposPage.footnotes.f2')}
+                </p>
+                <p>
+                  <sup>[3]</sup> {t('vposPage.footnotes.f3')}
+                </p>
               </div>
 
               <ul className="list-disc pl-5 space-y-2 text-gray-700 pt-2">
-                <li>Վճարումներն անվտանգ են, գործում են 3D Secure Code անվտանգության համակարգերը,</li>
-                <li>Վճարման պարզ գործընթաց, Ձեր գնորդները վճարում կկատարեն 1 քայլով,</li>
-                <li>Անվճար տեխնիկական խորհրդատվություն և տեխնիկական սպասարկում Բանկի մասնագետների կողմից,</li>
-                <li>Անհատական մոտեցում Ձեր բիզնեսին ու կայքին։</li>
+                <li>{t('vposPage.feat1')}</li>
+                <li>{t('vposPage.feat2')}</li>
+                <li>{t('vposPage.feat3')}</li>
+                <li>{t('vposPage.feat4')}</li>
               </ul>
 
               <p className="text-gray-800 pt-2">
-                V-POS տերմինալ տեղադրելու համար լրացրեք <span className="text-[#6400dc] font-bold underline cursor-pointer">Տերմինալի տեղադրման հայտը</span> հիմա։
+                {t('vposPage.applyPrefix')}{' '}
+                <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                  {t('vposPage.applyLink')}
+                </span>{' '}
+                {t('vposPage.applySuffix')}
               </p>
 
               <ol className="list-decimal pl-5 space-y-2 text-gray-700">
-                <li>Մեր մասնագետը 3 աշխատանքային օրում կապ կհաստատի Ձեզ հետ, կներկայացնի պայմանները, կպատասխանի Ձեր բոլոր հարցերին և կպատրաստի գործընթացի համար անհրաժեշտ բոլոր փաստաթղթերը։</li>
-                <li>Պայմանագրի ստորագրումից հետո V-POS-ը կտեղադրվի Ձեր բիզնեսի կայքում։</li>
+                <li>{t('vposPage.step1')}</li>
+                <li>{t('vposPage.step2')}</li>
               </ol>
 
               <p className="font-bold text-neutral-900 text-sm sm:text-base pt-2">
-                Կառուցեք Ձեր բիզնեսի թվային ապագան։
+                {t('vposPage.digitalFuture')}
               </p>
 
               <p className="text-gray-800 pt-4">
-                Evocabank-ում այսուհետ գործում են բիզնես վարկ և բիզնես օվերդրաֆտ POS տերմինալի շրջանառության հիման վրա։
+                {t('vposPage.posLoanIntro')}
               </p>
 
               <div className="py-4">
-                <img 
-                  src="https://www.evoca.am/file_manager/pos2-600x315.jpg" 
-                  alt="POS Terminal Loan" 
+                <img
+                  src="https://www.evoca.am/file_manager/pos2-600x315.jpg"
+                  alt={t('vposPage.posLoanImgAlt')}
                   className="w-full max-w-md rounded-2xl border border-gray-100 shadow-xs object-cover"
                 />
               </div>
 
               <div className="pt-4 space-y-4">
                 <h2 className="text-lg sm:text-xl font-bold text-neutral-900">
-                  Բիզնես վարկ POS տերմինալի շրջանառության հիման վրա
+                  {t('vposPage.loanHeading')}
                 </h2>
                 <p className="text-gray-700 leading-relaxed">
-                  Եթե ունեք փոքր և միջին բիզնես ու իրականացնում եք անկանխիկ գործարքներ, ապա այս բիզնես վարկը Ձեզ համար է։ Մեզ մոտ փոքր և միջին բիզնեսներն ունեն հնարավորություն ձևակերպել արագ բիզնես վարկեր իրենց կարճաժամկետ ֆինանսական խնդիրները լուծելու համար։
+                  {t('vposPage.loanDesc')}
                 </p>
 
-                <p className="font-bold text-[#6400dc]">Վարկի համար կարող են դիմել՝</p>
+                <p className="font-bold text-[#6400dc]">{t('vposPage.eligibleTitle')}</p>
                 <ul className="list-disc pl-5 space-y-1 text-gray-700">
-                  <li>ՀՀ ռեզիդենտ անհատ ձեռնարկատեր և իրավաբանական անձինք, ովքեր գրանցված գործունեություն են ծավալում առնվազն 12 ամիս</li>
-                  <li>Այն հաճախորդները, ովքեր Evocabank-ի հետ ունեն կնքված POS տերմինալի համագործակցության պայմանագիր</li>
+                  <li>{t('vposPage.loanElig1')}</li>
+                  <li>{t('vposPage.loanElig2')}</li>
                 </ul>
 
-                <p className="font-bold text-[#6400dc]">Որպես վարկի ապահովության միջոց կարող են հանդիսանալ՝</p>
+                <p className="font-bold text-[#6400dc]">{t('vposPage.collateralTitle')}</p>
                 <ul className="list-disc pl-5 space-y-1 text-gray-700">
-                  <li>POS տերմինալի շրջանառություն</li>
-                  <li>Անհրաժեշտության դեպքում ֆիզիկական և/կամ իրավաբանական անձի երաշխավորություն</li>
+                  <li>{t('vposPage.col1')}</li>
+                  <li>{t('vposPage.col2')}</li>
                 </ul>
 
                 <p className="text-gray-800">
-                  Օգտվեք մեր կողմից տրվող հնարավորությունից և գրանցեք Ձեր նոր բիզնես հաջողությունները։
+                  {t('vposPage.successLine')}
                 </p>
                 <p className="text-gray-800">
-                  Վարկի պայմանների կարող եք ծանոթանալ <span className="text-[#6400dc] font-bold underline cursor-pointer">այստեղ</span>:
+                  {t('vposPage.termsLinkPrefix')}{' '}
+                  <span className="text-[#6400dc] font-bold underline cursor-pointer">
+                    {t('vposPage.hereLink')}
+                  </span>
+                  :
                 </p>
               </div>
 
               <div className="pt-6 space-y-4 border-t border-gray-100">
                 <h2 className="text-lg sm:text-xl font-bold text-neutral-900">
-                  Բիզնես օվերդրաֆտ POS տերմինալի շրջանառության հիման վրա
+                  {t('vposPage.overdraftHeading')}
                 </h2>
                 <p className="text-gray-700 leading-relaxed">
-                  Evocabank-ում կարող եք ձեռք բերել բիզնես օվերդրաֆտ՝ առանց ավելորդ թղթաբանության և ժամանակի կորստի։ Եթե կան կարճաժամկետ ֆինանսական խնդիրներ կամ պարզապես ցանկանում եք ավելի զարգացնել բիզնեսը, ապա մեզ մոտ շատ արագ և պարզ տարբերակով կարող եք ձևակերպել բիզնես օվերդրաֆտ։
+                  {t('vposPage.overdraftDesc')}
                 </p>
 
-                <p className="font-bold text-[#6400dc]">Վարկի համար կարող են դիմել՝</p>
+                <p className="font-bold text-[#6400dc]">{t('vposPage.eligibleTitle')}</p>
                 <ul className="list-disc pl-5 space-y-1 text-gray-700">
-                  <li>ՀՀ ռեզիդենտ իրավաբանական և անհատ ձեռնարկատեր անձինք, ովքեր գրանցված գործունեություն են ծավալում առնվազն 12 ամիս</li>
-                  <li>Այն հաճախորդները, ովքեր Evocabank-ի հետ ունեն կնքված POS տերմինալի համագործակցության առնվազն 6 ամսվա պայմանագիր</li>
+                  <li>{t('vposPage.overdraftElig1')}</li>
+                  <li>{t('vposPage.overdraftElig2')}</li>
                 </ul>
               </div>
-
             </div>
           </div>
         </main>

@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
 export default function Finansavorum() {
+  const { t } = useTranslation();
   const [openSection, setOpenSection] = useState(null);
 
   const toggleSection = (index) => {
-    setOpenSection(openSection === index ? null : index);
+    setOpenSection((prev) => (prev === index ? null : index));
   };
 
   return (
@@ -17,11 +19,17 @@ export default function Finansavorum() {
         <main className="max-w-6xl mx-auto px-4 py-6 md:py-8 text-left">
           {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span>Բիզնես</span> &gt; <span>Առևտրի ֆինանսավորում</span> &gt; <span className="text-gray-700 font-medium">Երաշխիք</span>
+            <span>🏠</span>
+            <span>/</span>
+            <span>{t('tradeFinanceGuaranteePage.breadcrumb.business')}</span>
+            <span>/</span>
+            <span>{t('tradeFinanceGuaranteePage.breadcrumb.tradeFinance')}</span>
+            <span>/</span>
+            <span className="text-gray-700 font-medium">{t('tradeFinanceGuaranteePage.title')}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Երաշխիք
+            {t('tradeFinanceGuaranteePage.title')}
           </h1>
 
           <div className="flex gap-8 items-start mb-12">
@@ -35,42 +43,60 @@ export default function Finansavorum() {
             {/* Հիմնական տեքստ */}
             <div className="flex-1 space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed w-full">
               <p className="text-gray-800 leading-relaxed">
-                Բանկային երաշխիքը անկախ, անվերապահ և գրավոր պարտավորություն է, որը բանկը ստանձնում է իր հաճախորդի (Applicant) հանձնարարությամբ հօգուտ երրորդ կողմի (Beneficiary)՝ վճարելու երաշխիքով սահմանված գումարը ներկայացված պահանջի դիմաց, եթե պահանջը համապատասխանում է երաշխիքի պայմաններին:
+                {t('tradeFinanceGuaranteePage.p1')}
               </p>
               <p className="text-gray-800 leading-relaxed">
-                Բանկային երաշխիքները, որպես կանոն, կարգավորվում են Միջազգային առևտրի պալատի (ICC) կողմից ընդունված URDG 758 կանոններով, եթե երաշխիքում այլ բան նախատեսված չէ:
+                {t('tradeFinanceGuaranteePage.p2')}
               </p>
 
               {/* Հիմնական տեսակները */}
               <div className="space-y-4 pt-2">
                 <h3 className="text-sm sm:text-base font-bold text-[#6400dc]">
-                  Բանկային երաշխիքների հիմնական տեսակները
+                  {t('tradeFinanceGuaranteePage.typesTitle')}
                 </h3>
 
                 <ul className="space-y-4 text-gray-700">
                   <li>
-                    <strong className="text-neutral-900">• Կանխավճարային երաշխիք (Advance Payment Guarantee)</strong><br />
-                    Տրվում է այն դեպքերում, երբ գնորդը (Buyer) մատակարարին (Seller) տրամադրում է կանխավճար մինչև ապրանքի մատակարարումը կամ ծառայության մատուցումը։ Երաշխիքը ապահովում է կանխավճարի վերադարձը բենեֆիցիարին, եթե դիմողը չի կատարում հիմնական պայմանագրով նախատեսված իր պարտավորությունները։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typeAdvanceBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typeAdvanceText')}
                   </li>
                   <li>
-                    <strong className="text-neutral-900">• Պարտավորությունների կատարման երաշխիք (Performance Guarantee / Performance Bond)</strong><br />
-                    Տրվում է պայմանագրով նախատեսված պարտավորությունների պատշաճ կատարումն ապահովելու նպատակով։ Բանկը պարտավորվում է վճարել բենեֆիցիարին երաշխիքով սահմանված գումարը՝ պայմանագրային պարտավորությունների չկատարման կամ ոչ պատշաճ կատարման դեպքում։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typePerformanceBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typePerformanceText')}
                   </li>
                   <li>
-                    <strong className="text-neutral-900">• Մրցութային երաշխիք (Tender / Bid Guarantee)</strong><br />
-                    Տրվում է մրցույթներին կամ տենդերներին մասնակցելու, ինչպես նաև պայմանագրի, որակավորման, կանխավճարի ապահովման նպատակներով։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typeTenderBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typeTenderText')}
                   </li>
                   <li>
-                    <strong className="text-neutral-900">• Վճարման երաշխիք (Payment Guarantee)</strong><br />
-                    Կիրառվում է բաց հաշվով վճարման (open account) առևտրային գործարքներում։ Երաշխիքը ապահովում է բենեֆիցիարի վճարումը այն դեպքում, երբ դիմողը չի կատարում պայմանագրով սահմանված վճարային պարտավորությունները։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typePaymentBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typePaymentText')}
                   </li>
                   <li>
-                    <strong className="text-neutral-900">• Մաքսային երաշխիք (Customs Guarantee)</strong><br />
-                    Տրվում է մաքսային մարմինների օգտին և ապահովում է մաքսային տուրքերի, հարկերի և այլ վճարների կատարումը՝ մաքսային օրենսդրությամբ նախատեսված դեպքերում։ Մաքսային երաշխիքները կարող են կարգավորվել ինչպես ազգային օրենսդրությամբ, այնպես էլ համապատասխան միջազգային կանոններով։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typeCustomsBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typeCustomsText')}
                   </li>
                   <li>
-                    <strong className="text-neutral-900">• Պահուստային ակրեդիտիվ (Standby Letter of Credit – SBLC)</strong><br />
-                    Պահուստային ակրեդիտիվը անկախ վճարային գործիք է, որը իր տնտեսական էությամբ համարժեք է բանկային երաշխիքին։ Այն սովորաբար կարգավորվում է ICC ISP98 կամ UCP 600 կանոններով և կիրառվում է այն դեպքերում, երբ բանկային երաշխիքի թողարկումը իրավական կամ գործառնական տեսանկյունից սահմանափակ է։ SBLC-ի հիման վրա վճարումը կատարվում է միայն բենեֆիցիարի կողմից պայմաններին համապատասխան պահանջ ներկայացնելու դեպքում։
+                    <strong className="text-neutral-900">
+                      • {t('tradeFinanceGuaranteePage.typeStandbyBold')}
+                    </strong>
+                    <br />
+                    {t('tradeFinanceGuaranteePage.typeStandbyText')}
                   </li>
                 </ul>
               </div>
@@ -78,33 +104,39 @@ export default function Finansavorum() {
               {/* Առավելությունները */}
               <div className="space-y-3 pt-2">
                 <h3 className="text-sm sm:text-base font-bold text-[#6400dc]">
-                  Բանկային երաշխիքների առավելությունները
+                  {t('tradeFinanceGuaranteePage.advantagesTitle')}
                 </h3>
                 <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
-                  <li>նվազեցնում են առևտրային և ֆինանսական ռիսկերը,</li>
-                  <li>ապահովում են գործարքների վստահելի իրականացումը,</li>
-                  <li>հնարավորություն են տալիս կիրառել հետաձգված վճարման պայմաններ,</li>
-                  <li>նպաստում են գործընկերների միջև երկարաժամկետ և վստահելի համագործակցությանը,</li>
-                  <li>հանդիսանում են վարկային միջոցներին համեմատ ավելի ճկուն և ծախսարդյունավետ գործիք։</li>
+                  <li>{t('tradeFinanceGuaranteePage.adv1')}</li>
+                  <li>{t('tradeFinanceGuaranteePage.adv2')}</li>
+                  <li>{t('tradeFinanceGuaranteePage.adv3')}</li>
+                  <li>{t('tradeFinanceGuaranteePage.adv4')}</li>
+                  <li>{t('tradeFinanceGuaranteePage.adv5')}</li>
                 </ul>
               </div>
 
               {/* Accordion Header */}
               <h2 className="text-base sm:text-lg font-bold text-neutral-900 tracking-wide pt-6 mb-4">
-                ԱՆՀՐԱԺԵՇՏ ՏԵՂԵԿԱՏՎՈՒԹՅՈՒՆ
+                {t('tradeFinanceGuaranteePage.necessaryInfo')}
               </h2>
 
               <div className="space-y-4">
-
                 {/* 1. Միջազգային Բանկային Երաշխիքներ */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(1)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer"
                   >
                     <span className="flex items-center gap-3 text-xs sm:text-sm">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 1 ? 'rotate-180' : ''}`}>▼</span>
-                      Միջազգային Բանկային Երաշխիքներ
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 1 ? 'rotate-180' : ''
+                        }`}
+                      >
+                        ▼
+                      </span>
+                      {t('tradeFinanceGuaranteePage.intlTitle')}
                     </span>
                   </button>
 
@@ -113,14 +145,54 @@ export default function Finansavorum() {
                       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
                         <table className="w-full text-left border-collapse text-xs min-w-[500px]">
                           <tbody className="divide-y divide-gray-200">
-                            <tr><td className="p-3 font-bold bg-purple-50/50 w-1/3">1. Արժույթ</td><td className="p-3">ԱՄՆ դոլար, Եվրո, ՌԴ ռուբլի կամ Բանկի համար ընդունելի այլ արտարժույթ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">2. Գումարային սահմանաչափ</td><td className="p-3">Պայմանագրային</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">3. Ժամկետներ</td><td className="p-3">Պայմանագրային</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">4. Երաշխիքի թողարկում և/կամ հաստատում (տարեկան)</td><td className="p-3">Պայմանագրային</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">5. Երաշխիքի պայմանների փոփոխում (ա.թ. երկարաձգում)</td><td className="p-3">0.15%, նվազ. 50,000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">6. Երաշխիքի ծանուցում</td><td className="p-3">0.15%, նվազ. 50,000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">7. Բանկի կողմից թողարկված և/կամ հաստատված երաշխիքով վճարում</td><td className="p-3">0.5%, նվազ. 50,000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">8. Երաշխիքի հետ կանչում</td><td className="p-3">50,000 ՀՀ դրամ</td></tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50 w-1/3">
+                                {t('tradeFinanceGuaranteePage.intl.r1Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.intl.r1Val')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r2Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.contractual')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r3Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.contractual')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r4Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.contractual')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r5Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.intl.r5Val')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r6Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.intl.r6Val')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r7Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.intl.r7Val')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.intl.r8Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.intl.r8Val')}</td>
+                            </tr>
                           </tbody>
                         </table>
                       </div>
@@ -131,12 +203,19 @@ export default function Finansavorum() {
                 {/* 2. Տեղական Բանկային Երաշխիքներ */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(2)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer"
                   >
                     <span className="flex items-center gap-3 text-xs sm:text-sm">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 2 ? 'rotate-180' : ''}`}>▼</span>
-                      Տեղական Բանկային Երաշխիքներ
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 2 ? 'rotate-180' : ''
+                        }`}
+                      >
+                        ▼
+                      </span>
+                      {t('tradeFinanceGuaranteePage.localTitle')}
                     </span>
                   </button>
 
@@ -145,16 +224,66 @@ export default function Finansavorum() {
                       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
                         <table className="w-full text-left border-collapse text-xs min-w-[500px]">
                           <tbody className="divide-y divide-gray-200">
-                            <tr><td className="p-3 font-bold bg-purple-50/50 w-1/3">1. Արժույթ</td><td className="p-3">ՀՀ դրամ կամ արտարժույթ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">2. Գումարային սահմանաչափ</td><td className="p-3">Պայմանագրային</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">3. Ժամկետներ</td><td className="p-3">Մինչև 60 ամիս մարման ժամկետով</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">4. Գանձվող վճարներ</td><td className="p-3">Իրավաբանական անձանց և անհատ ձեռնարկատերերին տրամադրված երաշխիքների դեպքում, եթե գանձման ենթակա տոկոսագումարը տրամադրվող երաշխիքի գործողության փաստացի կամ ամբողջ ժամանակահատվածի համար չի գերազանցում 20,000 ՀՀ դրամը, ապա Պրինցիպալից գանձվում է միանվագ վճար 20,000 ՀՀ դրամ գումարի չափով։</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">5. Փոփոխություն</td><td className="p-3">15 000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">6. Տարեկան տոկոսադրույք՝ դրամական ապահովվածության դեպքում</td><td className="p-3">1-3%</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">7. Տարեկան տոկոսադրույք այլ ապահովվածության դեպքում</td><td className="p-3">2-6%</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">8. Չեղյալ համարում</td><td className="p-3">25 000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">9. Վճարում պահանջի դիմաց</td><td className="p-3">0.5%, նվազ. 50,000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">10. Վարկ դառնալու դեպքում</td><td className="p-3">Ոչ ավել քան ՀՀ կենտրոնական բանկի սահմանված բանկային տոկոսի հաշվարկային տոկոսադրույքի կրկնապատիկ</td></tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50 w-1/3">
+                                {t('tradeFinanceGuaranteePage.local.r1Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.amdOrForeign')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r2Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.contractual')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r3Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.upTo60Months')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r4Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.minFeeNote')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r5Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.fee15k')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r6Label')}
+                              </td>
+                              <td className="p-3">1-3%</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r7Label')}
+                              </td>
+                              <td className="p-3">2-6%</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r8Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.fee25k')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r9Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.payOnDemandVal')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.local.r10Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.loanRateCap')}</td>
+                            </tr>
                           </tbody>
                         </table>
                       </div>
@@ -165,12 +294,19 @@ export default function Finansavorum() {
                 {/* 3. Առաջնակարգ ապահովվածությամբ առանց վարկունակության գնահատման Բանկային երաշխիքներ */}
                 <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
                   <button
+                    type="button"
                     onClick={() => toggleSection(3)}
                     className="w-full flex justify-between items-center p-4 sm:p-5 text-left font-bold text-gray-800 hover:text-[#6400dc] transition cursor-pointer"
                   >
                     <span className="flex items-center gap-3 text-xs sm:text-sm">
-                      <span className={`text-[#6400dc] text-xs transition-transform duration-200 ${openSection === 3 ? 'rotate-180' : ''}`}>▼</span>
-                      Առաջնակարգ ապահովվածությամբ առանց վարկունակության գնահատման Բանկային երաշխիքներ
+                      <span
+                        className={`text-[#6400dc] text-xs transition-transform duration-200 ${
+                          openSection === 3 ? 'rotate-180' : ''
+                        }`}
+                      >
+                        ▼
+                      </span>
+                      {t('tradeFinanceGuaranteePage.primeTitle')}
                     </span>
                   </button>
 
@@ -179,25 +315,73 @@ export default function Finansavorum() {
                       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
                         <table className="w-full text-left border-collapse text-xs min-w-[500px]">
                           <tbody className="divide-y divide-gray-200">
-                            <tr><td className="p-3 font-bold bg-purple-50/50 w-1/3">1. Արժույթ</td><td className="p-3">ՀՀ դրամ կամ արտարժույթ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">2. Գումարային սահմանաչափ</td><td className="p-3">Պայմանագրային</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">3. Ժամկետներ</td><td className="p-3">Մինչև 60 ամիս մարման ժամկետով</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">4. Ապահովվածություն</td><td className="p-3">Դրամական միջոցների (ավանդային հաշվի կամ ընթացիկ հաշվի մնացորդ) մնացորդ, ինչպես նաև Բանկի կողմից թողարկված պարտատոմսեր, պետական պարտատոմսեր</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">5. Գանձվող վճարներ</td><td className="p-3">Իրավաբանական անձանց և անհատ ձեռնարկատերերին տրամադրված երաշխիքների դեպքում, եթե գանձման ենթակա տոկոսագումարը տրամադրվող երաշխիքի գործողության փաստացի կամ ամբողջ ժամանակահատվածի համար չի գերազանցում 20,000 ՀՀ դրամը, ապա Պրինցիպալից գանձվում է միանվագ վճար 20,000 ՀՀ դրամ գումարի չափով։</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">6. Փոփոխություն</td><td className="p-3">15 000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">7. Տարեկան տոկոսադրույք</td><td className="p-3">1-3%</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">8. Չեղյալ համարում</td><td className="p-3">25 000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">9. Վճարում պահանջի դիմաց</td><td className="p-3">0.5%, նվազ. 50,000 ՀՀ դրամ</td></tr>
-                            <tr><td className="p-3 font-bold bg-purple-50/50">10. Վարկ դառնալու դեպքում</td><td className="p-3">Ոչ ավել քան ՀՀ կենտրոնական բանկի սահմանված բանկային տոկոսի հաշվարկային տոկոսադրույքի կրկնապատիկ</td></tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50 w-1/3">
+                                {t('tradeFinanceGuaranteePage.prime.r1Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.amdOrForeign')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r2Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.contractual')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r3Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.upTo60Months')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r4Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.prime.r4Val')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r5Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.minFeeNote')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r6Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.fee15k')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r7Label')}
+                              </td>
+                              <td className="p-3">1-3%</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r8Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.fee25k')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r9Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.payOnDemandVal')}</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold bg-purple-50/50">
+                                {t('tradeFinanceGuaranteePage.prime.r10Label')}
+                              </td>
+                              <td className="p-3">{t('tradeFinanceGuaranteePage.loanRateCap')}</td>
+                            </tr>
                           </tbody>
                         </table>
                       </div>
                     </div>
                   )}
                 </div>
-
               </div>
-
             </div>
           </div>
         </main>
