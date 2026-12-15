@@ -18,8 +18,8 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 export const db = getFirestore(app);
 
-// Փոխարինի՛ր քո իրական Admin Google էլ. հասցեով
-export const ADMIN_EMAIL = 'your-admin-email@gmail.com';
+// Տեղադրի՛ր քո իրական Admin Gmail հասցեն այստեղ (փոքրատառով)
+export const ADMIN_EMAIL = 'nonna.julikyan.ait@gmail.com';
 
 export const loginWithGoogle = () => signInWithPopup(auth, googleProvider);
 export const logoutUser = () => signOut(auth);

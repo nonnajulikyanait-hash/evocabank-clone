@@ -1,6 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, ADMIN_EMAIL, loginWithGoogle, logoutUser } from "../../services/firebase";
+import {
+  addDoc,
+  collection,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+} from 'firebase/firestore';
+import { auth, db, ADMIN_EMAIL, loginWithGoogle, logoutUser } from '../../services/firebase';
 import AgoraCallRoom from './agoracallroom';
 
 export default function SupportChatWidget() {
@@ -8,104 +18,175 @@ export default function SupportChatWidget() {
   const [currentUser, setCurrentUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  // Mutq exats ogtatereri cank@ (demo state; real-time sync-i hamar karox es miacnel Firestore/Realtime DB)
-  const [onlineUsers, setOnlineUsers] = useState([]);
-  const [selectedPeerEmail, setSelectedPeerEmail] = useState(ADMIN_EMAIL);
-
-  const [messagesByRoom, setMessagesByRoom] = useState({});
+  const [registeredUsers, setRegisteredUsers] = useState([]);
+  const [selectedUserUid, setSelectedUserUid] = useState('');
+  const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
+  const [activeCall, setActiveCall] = useState(null); // { channel: string, type: 'audio' | 'video' }
 
-  // Call state: null | { channel: string, type: 'audio' | 'video' }
-  const [activeCall, setActiveCall] = useState(null);
+  const isAdmin = useMemo(() => {
+    if (!currentUser?.email || !ADMIN_EMAIL) return false;
+    return currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  }, [currentUser]);
 
-  const isAdmin = currentUser?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-
+  // 1. Auth state + գրանցել օգտատիրոջ պրոֆիլը Firestore-ում
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
+    const unsub = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
       setAuthLoading(false);
 
       if (user) {
-        setOnlineUsers((prev) => {
-          const filtered = prev.filter((u) => u.email !== user.email);
-          return [
-            ...filtered,
-            {
-              uid: user.uid,
-              name: user.displayName || user.email,
-              email: user.email,
-              photoURL: user.photoURL || '',
-            },
-          ];
-        });
+        const displayName = user.displayName || user.email || 'User';
+        const userPayload = {
+          uid: user.uid,
+          name: displayName,
+          email: user.email || '',
+          photoURL: user.photoURL || '',
+          lastSeen: serverTimestamp(),
+        };
 
-        if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-          setSelectedPeerEmail(ADMIN_EMAIL);
+        try {
+          await setDoc(doc(db, 'users', user.uid), userPayload, { merge: true });
+
+          if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            await setDoc(
+              doc(db, 'chats', user.uid),
+              {
+                userUid: user.uid,
+                userName: displayName,
+                userEmail: user.email || '',
+                userPhoto: user.photoURL || '',
+                updatedAt: serverTimestamp(),
+              },
+              { merge: true }
+            );
+            setSelectedUserUid(user.uid);
+          }
+        } catch (err) {
+          console.error('Error saving user profile:', err);
         }
+      } else {
+        setSelectedUserUid('');
+        setMessages([]);
+        setActiveCall(null);
       }
     });
 
     return () => unsub();
   }, []);
 
-  const getRoomId = (emailA, emailB) => {
-    return [emailA.toLowerCase(), emailB.toLowerCase()].sort().join('__');
-  };
+  // 2. Admin-ի համար՝ բոլոր գրանցված օգտատերերի (չաթերի) ցանկը real-time
+  useEffect(() => {
+    if (!currentUser || !isAdmin) return;
 
-  const activeRoomId = currentUser
-    ? getRoomId(currentUser.email, isAdmin ? selectedPeerEmail : ADMIN_EMAIL)
-    : 'guest';
+    const chatsRef = collection(db, 'chats');
+    const unsub = onSnapshot(chatsRef, (snapshot) => {
+      const list = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((u) => u.userEmail?.toLowerCase() !== ADMIN_EMAIL.toLowerCase());
 
-  const roomMessages = messagesByRoom[activeRoomId] || [];
+      setRegisteredUsers(list);
 
-  const handleSendMessage = (e) => {
+      if (!selectedUserUid && list.length > 0) {
+        setSelectedUserUid(list[0].userUid || list[0].id);
+      }
+    });
+
+    return () => unsub();
+  }, [currentUser, isAdmin, selectedUserUid]);
+
+  const activeChatUserUid = isAdmin ? selectedUserUid : currentUser?.uid || '';
+
+  const selectedUserObj = useMemo(() => {
+    if (!isAdmin) return null;
+    return registeredUsers.find((u) => (u.userUid || u.id) === selectedUserUid) || null;
+  }, [isAdmin, registeredUsers, selectedUserUid]);
+
+  // 3. Ընտրված սենյակի նամակները real-time
+  useEffect(() => {
+    if (!currentUser || !activeChatUserUid) {
+      setMessages([]);
+      return;
+    }
+
+    const q = query(
+      collection(db, 'chats', activeChatUserUid, 'messages'),
+      orderBy('createdAt', 'asc')
+    );
+
+    const unsub = onSnapshot(q, (snapshot) => {
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      setMessages(items);
+    });
+
+    return () => unsub();
+  }, [currentUser, activeChatUserUid]);
+
+  const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!draft.trim() || !currentUser) return;
+    if (!draft.trim() || !currentUser || !activeChatUserUid) return;
 
-    const newMsg = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      senderEmail: currentUser.email,
-      senderName: currentUser.displayName || currentUser.email,
-      text: draft.trim(),
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    setMessagesByRoom((prev) => ({
-      ...prev,
-      [activeRoomId]: [...(prev[activeRoomId] || []), newMsg],
-    }));
+    const textToSend = draft.trim();
     setDraft('');
+
+    try {
+      await addDoc(collection(db, 'chats', activeChatUserUid, 'messages'), {
+        senderUid: currentUser.uid,
+        senderEmail: currentUser.email || '',
+        senderName: isAdmin
+          ? `Admin (${currentUser.displayName || currentUser.email})`
+          : currentUser.displayName || currentUser.email || 'User',
+        text: textToSend,
+        createdAt: serverTimestamp(),
+      });
+
+      await setDoc(
+        doc(db, 'chats', activeChatUserUid),
+        {
+          lastMessage: textToSend,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+    } catch (err) {
+      console.error('Send message error:', err);
+    }
   };
 
   const startCall = (type) => {
-    const safeChannel = `evoca_${activeRoomId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40)}`;
+    if (!activeChatUserUid) return;
+    const safeChannel = `evoca_${activeChatUserUid.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 45)}`;
     setActiveCall({ channel: safeChannel, type });
   };
 
-  const nonAdminUsers = onlineUsers.filter(
-    (u) => u.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
-  );
+  const formatTime = (createdAt) => {
+    if (!createdAt?.toDate) return '';
+    return createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
-      {/* Chat Drawer / Window */}
       {isOpen && (
-        <div className="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[540px]">
+        <div className="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[560px]">
           {/* Header */}
           <div className="bg-[#6400dc] text-white px-4 py-3 flex items-center justify-between">
-            <div>
-              <p className="text-sm font-bold">
-                {isAdmin ? 'Admin Chat & Call' : 'Online Chat'}
+            <div className="min-w-0">
+              <p className="text-sm font-bold truncate">
+                {isAdmin
+                  ? selectedUserObj
+                    ? `Chat: ${selectedUserObj.userName}`
+                    : 'Admin Panel'
+                  : 'Online Chat'}
               </p>
               {currentUser && (
-                <p className="text-[11px] text-purple-100 truncate max-w-[200px]">
+                <p className="text-[11px] text-purple-100 truncate">
                   {isAdmin ? `Admin: ${currentUser.email}` : currentUser.email}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5">
-              {currentUser && (
+            <div className="flex items-center gap-1.5 shrink-0">
+              {currentUser && activeChatUserUid && (
                 <>
                   <button
                     type="button"
@@ -123,15 +204,17 @@ export default function SupportChatWidget() {
                   >
                     🎥
                   </button>
-                  <button
-                    type="button"
-                    title="Durs gal"
-                    onClick={() => logoutUser()}
-                    className="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold cursor-pointer"
-                  >
-                    Exit
-                  </button>
                 </>
+              )}
+              {currentUser && (
+                <button
+                  type="button"
+                  title="Durs gal"
+                  onClick={() => logoutUser()}
+                  className="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold cursor-pointer"
+                >
+                  Exit
+                </button>
               )}
               <button
                 type="button"
@@ -162,32 +245,58 @@ export default function SupportChatWidget() {
               </div>
             ) : (
               <>
-                {/* Admin: Mutq exats ogtatereri cank@ */}
+                {/* Admin: Գրանցված օգտատերերի ցանկ */}
                 {isAdmin && (
                   <div className="bg-white p-2.5 rounded-xl border border-gray-200">
-                    <p className="text-[11px] font-bold text-gray-700 mb-1.5">
-                      Mutq exats ogtaterer ({nonAdminUsers.length})
+                    <p className="text-[11px] font-bold text-gray-700 mb-2">
+                      Grancvats ogtaterer ({registeredUsers.length})
                     </p>
-                    {nonAdminUsers.length === 0 ? (
+                    {registeredUsers.length === 0 ? (
                       <p className="text-[11px] text-gray-400">
-                        Der urish ogtater Google-ov mutq chi arel ays seshnum.
+                        Der och mi ogtater Google-ov mutq chi arel:
                       </p>
                     ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {nonAdminUsers.map((u) => {
-                          const active = selectedPeerEmail === u.email;
+                      <div className="max-h-28 overflow-y-auto space-y-1 pr-1">
+                        {registeredUsers.map((u) => {
+                          const uid = u.userUid || u.id;
+                          const active = selectedUserUid === uid;
                           return (
                             <button
-                              key={u.email}
+                              key={uid}
                               type="button"
-                              onClick={() => setSelectedPeerEmail(u.email)}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition ${
+                              onClick={() => {
+                                setSelectedUserUid(uid);
+                                setActiveCall(null);
+                              }}
+                              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-[11px] cursor-pointer transition ${
                                 active
-                                  ? 'bg-[#6400dc] text-white'
-                                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                  ? 'bg-[#6400dc] text-white font-semibold'
+                                  : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                               }`}
                             >
-                              {u.name}
+                              {u.userPhoto ? (
+                                <img
+                                  src={u.userPhoto}
+                                  alt={u.userName}
+                                  className="w-5 h-5 rounded-full object-cover shrink-0"
+                                />
+                              ) : (
+                                <span className="w-5 h-5 rounded-full bg-purple-300 text-purple-950 flex items-center justify-center text-[10px] font-bold shrink-0">
+                                  {(u.userName || 'U')[0].toUpperCase()}
+                                </span>
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate">{u.userName}</p>
+                                {u.lastMessage && (
+                                  <p
+                                    className={`text-[10px] truncate ${
+                                      active ? 'text-purple-100' : 'text-gray-500'
+                                    }`}
+                                  >
+                                    {u.lastMessage}
+                                  </p>
+                                )}
+                              </div>
                             </button>
                           );
                         })}
@@ -207,13 +316,17 @@ export default function SupportChatWidget() {
 
                 {/* Messages */}
                 <div className="space-y-2 min-h-[160px]">
-                  {roomMessages.length === 0 ? (
+                  {!activeChatUserUid ? (
+                    <p className="text-[11px] text-gray-400 text-center py-6">
+                      Entreq ogtater cankic՝ namak grelu kam zangaharelu hamar:
+                    </p>
+                  ) : messages.length === 0 ? (
                     <p className="text-[11px] text-gray-400 text-center py-6">
                       Namakner der chkan: Gre՛q arajin haghordagrutyun@ kam skseq call:
                     </p>
                   ) : (
-                    roomMessages.map((msg) => {
-                      const mine = msg.senderEmail === currentUser.email;
+                    messages.map((msg) => {
+                      const mine = msg.senderUid === currentUser.uid;
                       return (
                         <div
                           key={msg.id}
@@ -229,7 +342,8 @@ export default function SupportChatWidget() {
                             <p>{msg.text}</p>
                           </div>
                           <span className="text-[10px] text-gray-400 mt-0.5 px-1">
-                            {msg.senderName} · {msg.time}
+                            {msg.senderName}
+                            {formatTime(msg.createdAt) ? ` · ${formatTime(msg.createdAt)}` : ''}
                           </span>
                         </div>
                       );
@@ -241,7 +355,7 @@ export default function SupportChatWidget() {
           </div>
 
           {/* Message Input */}
-          {currentUser && (
+          {currentUser && activeChatUserUid && (
             <form
               onSubmit={handleSendMessage}
               className="p-2.5 bg-white border-t border-gray-200 flex items-center gap-2"
