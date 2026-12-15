@@ -18,27 +18,27 @@ import ImportantInformation from './components/home/importantinformation';
 import UnsecuredConsumerLoan from './components/home/unsecuredconsumerloan';
 import LoanDetail from './components/home/loandetail';
 import Qarter from './components/home/qarter';
-import Qartez from './components/home/qartez'; 
-import Iravakan from './components/home/iravakan';         
-import Guyq from './components/home/guyq';                 
-import Karucapatox from './components/home/karucapatox';   
-import Avtosrahner from './components/home/avtosrahner';   
-import Iravunqner from './components/home/iravunqner';       
-import Chapanishner from './components/home/chapanishner';   
-import Kargavorum from './components/home/kargavorum';       
-import Gaxtniutyun from './components/home/gaxtniutyun';     
-import Hashtarar from './components/home/hashtarar';         
-import Kanxargelum from './components/home/kanxargelum';     
-import Hxumner from './components/home/hxumner';             
-import Footerevoca from './components/home/footerevoca';         
-import Footerpahatuper from './components/home/footerpahatuper'; 
-import Footerharcer from './components/home/footerharcer';     
+import Qartez from './components/home/qartez';
+import Iravakan from './components/home/iravakan';
+import Guyq from './components/home/guyq';
+import Karucapatox from './components/home/karucapatox';
+import Avtosrahner from './components/home/avtosrahner';
+import Iravunqner from './components/home/iravunqner';
+import Chapanishner from './components/home/chapanishner';
+import Kargavorum from './components/home/kargavorum';
+import Gaxtniutyun from './components/home/gaxtniutyun';
+import Hashtarar from './components/home/hashtarar';
+import Kanxargelum from './components/home/kanxargelum';
+import Hxumner from './components/home/hxumner';
+import Footerevoca from './components/home/footerevoca';
+import Footerpahatuper from './components/home/footerpahatuper';
+import Footerharcer from './components/home/footerharcer';
 import AnhatAvandner from './components/home/anhatavandner';
-import Hashivner from './components/home/hashivner'; 
-import Poxancumner from './components/home/poxancumner'; 
-import Arjetxter from './components/home/arjetxter'; 
-import EvocaSalary from './components/home/evocasalary'; 
-import EvocaTouch from './components/home/evocatouch'; 
+import Hashivner from './components/home/hashivner';
+import Poxancumner from './components/home/poxancumner';
+import Arjetxter from './components/home/arjetxter';
+import EvocaSalary from './components/home/evocasalary';
+import EvocaTouch from './components/home/evocatouch';
 import EvocaOnline from './components/home/evocaonline';
 import BiznesVarker from './components/home/biznesvarker';
 import Lizing from './components/home/lizing';
@@ -47,7 +47,7 @@ import BiznesHashivner from './components/home/bizneshashivner';
 import ArarkayazurkMetaxakanHashivner from './components/home/ararkayazurkmetaxakanhashivner';
 import BiznesAvandner from './components/home/biznesavandner';
 import BiznesArjetxter from './components/home/biznesarjetxter';
-import Partatomser from './components/home/partatomser'; 
+import Partatomser from './components/home/partatomser';
 import Carayutyunner from './components/home/carayutyunner';
 import Gorcarqner from './components/home/gorcarqner';
 import EvocaInvest from './components/home/evocainvest';
@@ -78,7 +78,7 @@ import MermasinTarekan from './components/home/mermasintarekan';
 import Kariera from './components/home/kariera';
 import Aravelutyunner from './components/home/aravelutyunner';
 import Harcer from './components/home/harcer';
-import Yndunum from './components/home/yndunum'; 
+import Yndunum from './components/home/yndunum';
 import Haytararutyun from './components/home/haytararutyun';
 import Praktika from './components/home/praktika';
 import Usumnakan from './components/home/usumnakan';
@@ -90,7 +90,8 @@ import Arxiv from './components/home/arxiv';
 import Dibrary from './components/home/dibrary';
 import Bukletner from './components/home/bukletner';
 import Kap from './components/home/kap';
-import Kayqiqartez from './components/home/kayqiqartez'; // ⬅️ Ավելացվել է
+import Kayqiqartez from './components/home/kayqiqartez';
+import SupportChatWidget from './components/home/supportchatwidget';
 
 function HomePage() {
   return (
@@ -124,20 +125,20 @@ function App() {
         <Route path="/cards" element={<Qarter />} />
         <Route path="/qarter" element={<Qarter />} />
         <Route path="/qartez" element={<Qartez />} />
-        <Route path="/iravakan" element={<Iravakan />} />               
-        <Route path="/guyq" element={<Guyq />} />                       
-        <Route path="/karucapatox" element={<Karucapatox />} />         
-        <Route path="/avtosrahner" element={<Avtosrahner />} />         
-        <Route path="/iravunqner" element={<Iravunqner />} />           
-        <Route path="/chapanishner" element={<Chapanishner />} />       
-        <Route path="/kargavorum" element={<Kargavorum />} />           
-        <Route path="/gaxtniutyun" element={<Gaxtniutyun />} />         
-        <Route path="/hashtarar" element={<Hashtarar />} />             
-        <Route path="/kanxargelum" element={<Kanxargelum />} />         
-        <Route path="/hxumner" element={<Hxumner />} />                 
-        <Route path="/footerevoca" element={<Footerevoca />} />         
-        <Route path="/footerpahatuper" element={<Footerpahatuper />} /> 
-        <Route path="/footerharcer" element={<Footerharcer />} />       
+        <Route path="/iravakan" element={<Iravakan />} />
+        <Route path="/guyq" element={<Guyq />} />
+        <Route path="/karucapatox" element={<Karucapatox />} />
+        <Route path="/avtosrahner" element={<Avtosrahner />} />
+        <Route path="/iravunqner" element={<Iravunqner />} />
+        <Route path="/chapanishner" element={<Chapanishner />} />
+        <Route path="/kargavorum" element={<Kargavorum />} />
+        <Route path="/gaxtniutyun" element={<Gaxtniutyun />} />
+        <Route path="/hashtarar" element={<Hashtarar />} />
+        <Route path="/kanxargelum" element={<Kanxargelum />} />
+        <Route path="/hxumner" element={<Hxumner />} />
+        <Route path="/footerevoca" element={<Footerevoca />} />
+        <Route path="/footerpahatuper" element={<Footerpahatuper />} />
+        <Route path="/footerharcer" element={<Footerharcer />} />
         <Route path="/visa-infinite" element={<Qarter />} />
         <Route path="/mastercard-gold" element={<Qarter />} />
         <Route path="/visa-gold" element={<Qarter />} />
@@ -155,7 +156,7 @@ function App() {
         <Route path="/business-unallocated-metal-accounts" element={<ArarkayazurkMetaxakanHashivner />} />
         <Route path="/business-deposits" element={<BiznesAvandner />} />
         <Route path="/business-securities" element={<BiznesArjetxter />} />
-        <Route path="/bonds" element={<Partatomser />} /> 
+        <Route path="/bonds" element={<Partatomser />} />
         <Route path="/cda-services" element={<Carayutyunner />} />
         <Route path="/repo-reverse-repo" element={<Gorcarqner />} />
         <Route path="/evocainvest-service" element={<EvocaInvest />} />
@@ -189,8 +190,8 @@ function App() {
         <Route path="/kariera" element={<Kariera />} />
         <Route path="/aravelutyunner" element={<Aravelutyunner />} />
         <Route path="/harcer" element={<Harcer />} />
-        <Route path="/yndunum" element={<Yndunum />} /> 
-        <Route path="/haytararutyunner" element={<Haytararutyun />} /> 
+        <Route path="/yndunum" element={<Yndunum />} />
+        <Route path="/haytararutyunner" element={<Haytararutyun />} />
         <Route path="/praktika" element={<Praktika />} />
         <Route path="/usumnakan" element={<Usumnakan />} />
         <Route path="/evocabridge" element={<Evocabridge />} />
@@ -201,8 +202,9 @@ function App() {
         <Route path="/dibrary" element={<Dibrary />} />
         <Route path="/bukletner" element={<Bukletner />} />
         <Route path="/kap" element={<Kap />} />
-        <Route path="/kayqiqartez" element={<Kayqiqartez />} /> {/* ⬅️ Ավելացվել է */}
+        <Route path="/kayqiqartez" element={<Kayqiqartez />} />
       </Routes>
+      <SupportChatWidget />
     </Router>
   );
 }
