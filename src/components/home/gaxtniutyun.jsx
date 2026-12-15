@@ -1,8 +1,43 @@
 import React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
+const SECTION_1_PARAGRAPHS = [
+  { key: 'p1', hasLink: false },
+  { key: 'p2', hasLink: false },
+  { key: 'p3', hasLink: true },
+  { key: 'p4', hasLink: false },
+  { key: 'p5', hasLink: false },
+  { key: 'p6', hasLink: false },
+];
+
+const DIRECT_DATA_PURPOSES_KEYS = [
+  'u1',
+  'u2',
+  'u3',
+  'u4',
+  'u5',
+  'u6',
+  'u7',
+  'u8',
+  'u9',
+  'u10',
+  'u11',
+];
+
+const SECTION_2_GENERAL_ITEMS_KEYS = ['g1', 'g2', 'g3', 'g4'];
+const SECTION_3_ITEMS_KEYS = ['i1', 'i2', 'i3', 'i4'];
+const SECTION_4_ITEMS_KEYS = ['c1', 'c2'];
+const SECTION_5_PURPOSES_KEYS = ['sp1', 'sp2', 'sp3'];
+const SECTION_6_ITEMS_KEYS = ['s1', 's2', 's3'];
+const SECTION_7_ITEMS_KEYS = ['ck1', 'ck2'];
+const SECTION_9_RIGHTS_KEYS = ['r1', 'r2', 'r3', 'r4'];
+const SECTION_10_ITEMS_KEYS = ['ch1', 'ch2'];
+
 export default function Gaxtniutyun() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -10,177 +45,216 @@ export default function Gaxtniutyun() {
 
         {/* Բովանդակության գլխավոր կոնտեյներ */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 text-left">
-          
           {/* Հացի փշրանքներ (Breadcrumbs) */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span className="text-gray-700 font-medium">Գաղտնիության քաղաքականություն</span>
+            <span aria-hidden="true">🏠</span>
+            <span aria-hidden="true">›</span>
+            <span className="text-gray-700 font-medium">
+              {t('privacyPolicyPage.breadcrumb')}
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Գաղտնիության քաղաքականություն
+            {t('privacyPolicyPage.pageTitle')}
           </h1>
 
           <div className="space-y-8 text-xs sm:text-sm text-gray-700 leading-relaxed">
-            
             {/* 1. Ընդհանուր դրույթներ */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">1. Ընդհանուր դրույթներ</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s1.title')}
+              </h2>
               <div className="space-y-3">
-                <p>
-                  «ԷՎՈԿԱԲԱՆԿ» ԲԲԸ-ն (այսուհետ` Բանկ) հարգում է գաղտնիության իրավունքը և գնահատում է իր հաճախորդների, գործընկերների և աշխատակիցների վստահությունը:
-                </p>
-                <p>
-                  Մենք խստորեն պահպանում ենք ՀՀ Սահմանադրության, «Անձնական տվյալների պաշտպանության մասին», «Բանկային գաղտնիքի մասին» ՀՀ օրենքների պահանջները և առաջնորդվում ենք տվյալների պաշտպանության միջազգային լավագույն փորձով:
-                </p>
-                <p>
-                  Սույն Քաղաքականությամբ ներկայացված են Բանկի Գաղտնիության քաղաքականության սկզբունքները` կապված տեղեկատվության հավաքագրման, օգտագործման, պահպանման և բացահայտման հետ, որը Բանկին է տրամադրվում իր ինտերնետային կայքի` <a href="https://www.evocabank.am" target="_blank" rel="noreferrer" className="text-[#6400dc] underline font-semibold">www.evocabank.am</a>, Բանկի սոցիալական ցանցերի, Բանկի Evoca Online, Evoca Touch, Evoca Invest հավելվածների (այսուհետ միասին` Կայք) միջոցով:
-                </p>
-                <p>
-                  Խնդրում ենք ծանոթանալ սույն Գաղտնիության քաղաքականությանը՝ նախքան Ձեր անձնական տվյալները Բանկին տրամադրելը:
-                </p>
-                <p>
-                  Օգտագործելով Կայքը և դրա միջոցով տրամադրելով Ձեր անձնական տվյալները Բանկին՝ Դուք հստակ, ազատ և տեղեկացված ձևով տալիս եք Ձեր համաձայնությունը սույն Գաղտնիության քաղաքականության դրույթներին:
-                </p>
-                <p>
-                  Կայքը կարող է պարունակել հղումներ դեպի այլ կազմակերպությունների կայքեր։ Եթե Դուք այդ հղումներով անցնում եք երրորդ անձանց կայքեր, Բանկը պատասխանատվություն չի կրում դրանց գաղտնիության քաղաքականության և տվյալների մշակման գործելաոճի համար: Այդ նպատակով մենք խորհուրդ ենք տալիս նախքան Ձեր անձնական տվյալների տրամադրումը, ծանոթանալ այդ կազմակերպությունների գաղտնիության քաղաքականությանը:
-                </p>
+                {SECTION_1_PARAGRAPHS.map((para) => (
+                  <p key={para.key}>
+                    {para.hasLink ? (
+                      <Trans
+                        i18nKey={`privacyPolicyPage.sections.s1.paragraphs.${para.key}`}
+                        components={{
+                          websiteLink: (
+                            <a
+                              href="https://www.evocabank.am"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[#6400dc] underline font-semibold"
+                            />
+                          ),
+                        }}
+                      />
+                    ) : (
+                      t(`privacyPolicyPage.sections.s1.paragraphs.${para.key}`)
+                    )}
+                  </p>
+                ))}
               </div>
             </div>
 
             {/* 2. Տեղեկատվության հավաքագրում և օգտագործում */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">2. Տեղեկատվության հավաքագրում և օգտագործում</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s2.title')}
+              </h2>
               <div className="space-y-3">
-                <p>Բանկը հավաքագրում և մշակում է անձնական տվյալներ հետևյալ նպատակներով և ծավալով․</p>
-                
+                <p>{t('privacyPolicyPage.sections.s2.intro')}</p>
+
                 <div className="pl-4 space-y-2">
-                  <p className="font-semibold text-neutral-900">2.1. Ձեր կողմից անմիջականորեն տրամադրվող տվյալներ, մասնավորապես՝ անուն, ազգանուն, հեռախոսահամար, էլ. փոստի հասցե և այլ տվյալներ, որոնք օգտագործվում են՝</p>
+                  <p className="font-semibold text-neutral-900">
+                    {t('privacyPolicyPage.sections.s2.direct.title')}
+                  </p>
                   <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                    <li>Ձեզ հետ կապ հաստատելու համար,</li>
-                    <li>Ձեր ինքնության հաստատման և նույնականացման համար,</li>
-                    <li>Ձեր հարցերին և խնդիրներին արձագանքելու համար,</li>
-                    <li>Ձեզ ծառայություններ մատուցելու համար,</li>
-                    <li>Ձեզ ծառայության պայմանների փոփոխությունների և նոր ծառայությունների ներդրման մասին տեղեկացնելու համար,</li>
-                    <li>Ձեզ առաջարկներ ուղարկելու համար,</li>
-                    <li>Բանկի և Ձեր միջև կնքված պայմանագրով սահմանված պարտավորությունների իրագործման համար,</li>
-                    <li>Սպասարկման որակի բարելավման համար,</li>
-                    <li>Հնարավոր խնդիրների և չարաշահումների բացահայտման համար,</li>
-                    <li>Կայքի բարելավման համար,</li>
-                    <li>ՀՀ օրենսդրական այլ պահանջների ապահովման համար։</li>
+                    {DIRECT_DATA_PURPOSES_KEYS.map((key) => (
+                      <li key={key}>
+                        {t(`privacyPolicyPage.sections.s2.direct.purposes.${key}`)}
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
                 <div className="pl-4 space-y-2 pt-2">
-                  <p className="font-semibold text-neutral-900">2.2. Ավտոմատացված եղանակով հավաքագրվող տվյալներ՝</p>
+                  <p className="font-semibold text-neutral-900">
+                    {t('privacyPolicyPage.sections.s2.automated.title')}
+                  </p>
                   <p className="text-gray-600">
-                    IP հասցե, սարքի տեսակ, օպերացիոն համակարգ, զննարկչի (browser) տեսակ, կայքում անցկացրած ժամանակ և այլ տեխնիկական տվյալներ, որոնք օգտագործվում են Կայքի աշխատանքը բարելավելու, անվտանգությունն ապահովելու և վիճակագրական վերլուծություններ իրականացնելու համար։
+                    {t('privacyPolicyPage.sections.s2.automated.description')}
                   </p>
                 </div>
 
                 <ul className="list-disc pl-5 space-y-2 text-gray-600 pt-2">
-                  <li>Ստացված տվյալները ենթակա չեն փոխանցման երրորդ անձանց առանց Ձեր համաձայնության, բայց դրանք կարող են օգտագործվել Բանկի ներսում ցանկացած կառուցվածքային և տարածքային ստորաբաժանումների կողմից (բացառությամբ ՀՀ օրենսդրությամբ սահմանված պարտադիր դեպքերի):</li>
-                  <li>Ստացված տվյալները կարող են օգտագործվել նաև՝ ՀՀ օրենսդրությամբ (մասնավորապես՝ փողերի լվացման դեմ պայքարի և հարկային օրենսդրությամբ) Բանկի վրա դրված պարտականությունները կատարելու համար:</li>
-                  <li>Կայքի միջոցով ստացված անձնական տեղեկատվությունը կարող է համակցվել այն տեղեկատվության հետ, որը Դուք Բանկին տրամադրում եք այլ եղանակով (բանավոր կամ գրավոր)` Բանկ այցելելիս և/կամ փաստաթղթեր տրամադրելիս, Evoca Online, Evoca Touch, Evoca Invest համակարգերի միջոցով, Կոնտակտային կենտրոն զանգահարելիս և այլն:</li>
-                  <li>Ձեր կողմից տրամադրված տեղեկատվությունը պահպանվում է Բանկի կողմից վարվող տվյալների շտեմարանում, որը թարմացվում է յուրաքանչյուր նոր տվյալ ստանալու ժամանակ:</li>
+                  {SECTION_2_GENERAL_ITEMS_KEYS.map((key) => (
+                    <li key={key}>
+                      {t(`privacyPolicyPage.sections.s2.generalItems.${key}`)}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
 
             {/* 3. Տեղեկատվության հասանելիություն */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">3. Տեղեկատվության հասանելիություն</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s3.title')}
+              </h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
-                <li>Բանկը չի հրապարակում, վաճառում կամ փոխանցում Ձեր անձնական տվյալները երրորդ անձանց՝ առանց Ձեր նախնական համաձայնության, բացառությամբ ՀՀ օրենսդրությամբ սահմանված պարտադիր դեպքերի (օրինակ՝ իրավապահ մարմինների, դատարանների, ՀՀ կենտրոնական բանկի պահանջով):</li>
-                <li>Բանկի ներսում Ձեր տվյալներին հասանելիություն ունեն միայն այն աշխատակիցները, որոնց այդ տեղեկատվությունն անհրաժեշտ է իրենց աշխատանքային պարտականությունները կատարելու և Ձեզ ծառայություններ մատուցելու համար:</li>
-                <li>Կայքի հոստինգ իրականացնող կազմակերպությունները, ինչպես նաև՝ Բանկին կայքի շահագործման, տեխնիկական սպասարկման և գործունեության ապահովման հարցերում աջակցող այլ ծառայություններ մատուցող անձինք կարող են ստանալ և մշակել օգտատերերի անձնական տվյալներ միայն այն չափով, որքան անհրաժեշտ է իրենց ծառայությունների մատուցման համար։ Նշված անձինք համարվում են տվյալների մշակման գործընթացում ներգրավված երրորդ անձինք և պարտավորվում են պայմանագրային հիմունքներով ապահովել տվյալների գաղտնիությունը, անվտանգությունը և օգտագործումը բացառապես սահմանված նպատակներով։ Բանկը պահանջում է այդ կազմակերպություններից կիրառել համապատասխան տեխնիկական և կազմակերպչական միջոցներ՝ տվյալների պաշտպանությունը ապահովելու համար՝ համաձայն գործող օրենսդրության և կնքված պայմանագրերի։</li>
-                <li>Ձեր վերաբերյալ ոչ անձնական տվյալները կարող են տրամադրվել երրորդ անձանց` մարքեթինգային, գովազդային և այլ կոմերցիոն նպատակներով:</li>
+                {SECTION_3_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s3.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 4. Ընտրության հնարավորություն */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">4. Ընտրության հնարավորություն</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s4.title')}
+              </h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
-                <li>Բանկը Ձեզ հնարավորություն է տալիս ստանալու տարբեր բնույթի տեղեկատվություն, որը կարող է ներառել տեղեկատվություն նոր պրոդուկտների և ծառայությունների, հատուկ առաջարկների մասին: Բանկի բոլոր նյութերը տրամադրվում են էլեկտրոնային եղանակով։</li>
-                <li>Եթե չեք ցանկանում ստանալ նման տեղեկատվություն, կարող եք հրաժարվել` դիմելով Բանկին:</li>
+                {SECTION_4_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s4.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 5. Առցանց հարցումներ */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">5. Առցանց հարցումներ</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s5.title')}
+              </h2>
               <div className="space-y-2 text-gray-600">
-                <p>Կայքի միջոցով տրամադրված տվյալների հիման վրա Բանկը կարող է իրականացնել հարցումներ, որոնում Ձեզ հարցեր են տրվելու Ձեր տարիքի, եկամտի, սեռի և այլ անձնական տվյալների վերաբերյալ:</p>
-                <p>Բանկին այդ տեղեկությունները անհրաժեշտ են հետևյալ նպատակներով․</p>
+                <p>{t('privacyPolicyPage.sections.s5.intro')}</p>
+                <p>{t('privacyPolicyPage.sections.s5.purposesLead')}</p>
                 <ul className="list-disc pl-8 space-y-1">
-                  <li>ծառայություններ մատուցել,</li>
-                  <li>հաճախորդների նախասիրությունները հաստատել,</li>
-                  <li>բանկային պրոդուկտների և ծառայությունների որակը բարելավել:</li>
+                  {SECTION_5_PURPOSES_KEYS.map((key) => (
+                    <li key={key}>
+                      {t(`privacyPolicyPage.sections.s5.purposes.${key}`)}
+                    </li>
+                  ))}
                 </ul>
-                <p>Դուք կարող եք ցանկացած պահի ազատ հրաժարվել նման տեղեկատվություն տրամադրելուց:</p>
+                <p>{t('privacyPolicyPage.sections.s5.optOutNote')}</p>
               </div>
             </div>
 
             {/* 6. Տեղեկատվության անվտանգության ապահովում */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">6. Տեղեկատվության անվտանգության ապահովում</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s6.title')}
+              </h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
-                <li>Բանկը կիրառում է ժամանակակից կազմակերպչական, տեխնիկական և ծրագրային անվտանգության միջոցառումներ՝ Ձեր անձնական տվյալները պաշտպանելու համար: Այս միջոցառումները ներառում են տվյալների գաղտնագրում (encryption), անվտանգ կապուղիներ (SSL / firewalls) և այլ անվտանգության միջոցներ։</li>
-                <li>Այս միջոցներով Բանկը ապահովում է Ձեր անձնական տվյալների պաշտպանությունը չարտոնված մուտքից, կորստից, ոչնչացումից, փոփոխումից և բացահայտումից:</li>
-                <li>Ցանկացած տվյալ, որը Դուք մուտքագրում եք Կայքում, պաշտպանված է արդիական տեխնոլոգիաների միջոցով: Բանկը լրացուցիչ անվտանգության մեխանիզմներ է կիրառում՝ ապահովելու Ձեր կողմից տրամադրված անձնական տվյալների անվտանգությունը:</li>
+                {SECTION_6_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s6.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 7. Քուքիների (Cookies) քաղաքականություն */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">7. Քուքիների (Cookies) քաղաքականություն</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s7.title')}
+              </h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
-                <li>Կայքի աշխատանքն առավել արդյունավետ դարձնելու և Ձեր նախասիրություններին համապատասխանեցնելու նպատակով մենք օգտագործում ենք «քուքիներ» (cookies): Դրանք փոքր տեքստային ֆայլեր են, որոնք պահպանվում են Ձեր սարքում:</li>
-                <li>Դուք կարող եք Ձեր զննարկչի (browser) կարգավորումների միջոցով արգելափակել քուքիների կիրառումը կամ ջնջել դրանք, սակայն այդ դեպքում Կայքի որոշ գործառույթներ կարող են հասանելի չլինել կամ սահմանափակ աշխատել:</li>
+                {SECTION_7_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s7.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 8. Տեղեկատվության պահպանման ժամկետները */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">8. Տեղեկատվության պահպանման ժամկետները</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s8.title')}
+              </h2>
               <p className="text-gray-600">
-                Բանկը պահպանում է Ձեր անձնական տվյալներն այնքան ժամանակ, որքան անհրաժեշտ է սույն Քաղաքականությամբ սահմանված հաճախորդակենտրոն նպատակներին հասնելու համար, կամ որքանով դա պահանջվում է բանկային, հարկային և «Փողերի լվացման և ահաբեկչության ֆինանսավորման դեմ պայքարի մասին» ՀՀ օրենսդրությամբ (որպես կանոն՝ գործարար հարաբերությունների ավարտից հետո առնվազն 5 տարի):
+                {t('privacyPolicyPage.sections.s8.description')}
               </p>
             </div>
 
             {/* 9. Ձեր իրավունքները */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">9. Ձեր իրավունքները</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s9.title')}
+              </h2>
               <p className="text-gray-600 mb-2">
-                Համաձայն ՀՀ օրենսդրության (ՀՀ Սահմանադրություն, «Բանկային գաղտնիքի մասին» ՀՀ օրենք, «Անձնական տվյալների պաշտպանության մասին» ՀՀ օրենք)՝ Դուք իրավունք ունեք․
+                {t('privacyPolicyPage.sections.s9.intro')}
               </p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>տեղեկանալ, թե Ձեր որ տվյալներ են մշակվում Բանկի կողմից,</li>
-                <li>պահանջել ուղղել Ձեր անձնական տվյալները, եթե դրանք սխալ կամ թերի են,</li>
-                <li>պահանջել արգելափակել կամ ոչնչացնել (ջնջել) Ձեր տվյալները, եթե դրանց մշակումն այլևս անհրաժեշտ չէ, կամ եթե հետ եք կանչում Ձեր համաձայնությունը (բացառությամբ այն տվյալների, որոնց պահպանումը Բանկի համար պարտադիր է ՀՀ օրենսդրությամբ),</li>
-                <li>հրաժարվել մարքեթինգային կամ գովազդային հաղորդագրություններ ստանալուց՝ ցանկացած պահի դիմելով Բանկին կամ օգտագործելով նամակում առկա «Հրաժարվել» (Unsubscribe) հղումը։</li>
+                {SECTION_9_RIGHTS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s9.rights.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 10. Գաղտնիության քաղաքականության փոփոխություններ */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">10. Գաղտնիության քաղաքականության փոփոխություններ</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s10.title')}
+              </h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600">
-                <li>Բանկն իրավունք ունի միակողմանիորեն փոփոխել սույն Քաղաքականությունը։ Բոլոր նոր փոփոխությունները կհրապարակվեն Կայքի այս էջում այն ուժի մեջ մտնելուց առնվազն 15 օր առաջ, իսկ էական փոփոխությունների դեպքում Բանկը կարող է ծանուցել Ձեզ նաև այլ կապի միջոցներով:</li>
-                <li>Քաղաքականության թարմացված տարբերակն ուժի մեջ է մտնում Կայքում հրապարակվելու պահից 15 օր հետո, եթե հրապարակված տեղեկատվության մեջ այլ ժամկետ նշված չէ։</li>
+                {SECTION_10_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`privacyPolicyPage.sections.s10.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 11. Հետադարձ կապ */}
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">11. Հետադարձ կապ</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
+                {t('privacyPolicyPage.sections.s11.title')}
+              </h2>
               <p className="text-gray-600">
-                Սույն Քաղաքականության կամ Ձեր անձնական տվյալների մշակման վերաբերյալ հարցերի, բողոքների կամ առաջարկների դեպքում կարող եք կապ հաստատել Բանկի հետ Կայքի «Հետադարձ կապ» բաժնի բոլոր հնարավոր կապուղիներով, կոնտակտային կենտրոնի միջոցով կամ անմիջապես Բանկ այցելելով։
+                {t('privacyPolicyPage.sections.s11.description')}
               </p>
             </div>
-
           </div>
-
         </div>
       </div>
 

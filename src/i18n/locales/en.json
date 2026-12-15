@@ -9032,5 +9032,2336 @@
     "reportTitle": "Semi-Annual Report (H1 {{year}})"
   },"annualReportsPage": {
     "reportTitle": "{{year}} Annual Report"
+  },"announcementsPage": {
+    "fromDate": "From",
+    "toDate": "To",
+    "imgAlt": "Announcements",
+    "nextPage": "Next page",
+    "items": {
+      "a1": {
+        "title": "Extraordinary General Meeting of Shareholders of EVOCABANK OJSC",
+        "p1Strong": "On November 10, 2026 at 13:00",
+        "p1Rest": "(Yerevan time), an Extraordinary General Meeting of Shareholders of EVOCABANK OJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the Extraordinary General Meeting includes the following items:",
+        "li1": "Election of a new member of the Bank's Board, approval of remuneration amount and term of office.",
+        "li2": "Approval of amendments to the Charter of Evocabank OJSC."
+      },
+      "a2": {
+        "title": "Annual General Meeting of Shareholders of EVOCABANK OJSC",
+        "p1Strong": "On June 22, 2026 at 12:00",
+        "p1Rest": "(Yerevan time), the Annual General Meeting of Shareholders of EVOCABANK OJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the Annual General Meeting includes the following items:",
+        "li1": "Report of the Chairman of the Management Board on the Bank's 2025 activities and 2026 plans.",
+        "li2": "Report of the Chief Accountant: the Bank's 2025 annual balance sheet, execution of expenses and revenues.",
+        "li3": "Distribution of net profit accumulated from the Bank's operations.",
+        "li4": "Approval of the external auditor of the Bank for 2026.",
+        "li5": "Election/re-election of members of the Bank's Board, approval of remuneration amount and term of office.",
+        "li6": "Approval of remuneration amount for members of the Bank's Board based on 2025 results.",
+        "li7": "Establishment of a subsidiary."
+      },
+      "a3": {
+        "title": "Transaction Blocking Feature",
+        "p1": "Starting July 1, the new Transaction Blocking feature will be available in the EvocaTOUCH app and EvocaONLINE system.",
+        "p2": "It allows you to independently and with just 1 click temporarily block individual or all remote banking services, ensuring a high level of account security. To unblock transactions, you will need to visit any branch of the Bank.",
+        "warningStrong": "Attention.",
+        "warningRest": "The Transaction Blocking tool is intended to ensure the security of your funds and data. Please do not use it for testing purposes, as once blocked, the selected services will become unavailable and unblocking them will require visiting a branch of the Bank."
+      },
+      "a4": {
+        "title": "Annual General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On June 19, 2025 at 15:00",
+        "p1Rest": "(Yerevan time), the Annual General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the Annual General Meeting includes the following items:",
+        "li1": "Report of the Chairman of the Management Board on the Bank's 2024 activities and 2025 plans.",
+        "li2": "Report of the Chief Accountant: the Bank's 2024 annual balance sheet, execution of expenses and revenues.",
+        "li3": "Distribution of net profit accumulated from the Bank's operations.",
+        "li4": "Approval of the external auditor of the Bank for 2025.",
+        "li5": "Election/re-election of members of the Bank's Board, approval of remuneration amount and term of office.",
+        "li6": "Approval of remuneration amount for members of the Bank's Board based on 2024 results."
+      },
+      "a5": {
+        "title": "Extraordinary General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On April 14, 2025 at 15:00",
+        "p1Rest": "(Yerevan time), an Extraordinary General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the Extraordinary General Meeting includes the following items:",
+        "li1": "Election of members of the Board of EVOCABANK CJSC, approval of remuneration amount.",
+        "li2": "Election of the external auditor of EVOCABANK CJSC for 2025.",
+        "li3": "Approval of amendments to the Charter of EVOCABANK CJSC."
+      },
+      "a6": {
+        "title": "Announcement of Open Public Tender for External Audit",
+        "p1": "Evocabank CJSC announces an open public tender for selecting an external auditor for the Bank's 2025 operations in accordance with the requirements of the Procedure for Selecting an Independent Audit Organization approved by Board Protocol No. 20 dated 25.12.2019.",
+        "p2": "Tender participation applications are accepted from 03.01.2025 through 15.02.2025, every working day from 09:30 to 17:00, at 44/2 Hanrapetutyan Street, Yerevan, at the Staff of the Bank's Board."
+      },
+      "a7": {
+        "title": "Transfer tariff between cards in the same currency within the Bank set at 0%",
+        "p1": "Please be informed that in the EvocaTOUCH app and EvocaONLINE system, the transfer tariff between cards in the same currency within the Bank has been set at 0%.",
+        "noteTitle": "Please note that:",
+        "li1": "Other tariffs remain unchanged.",
+        "li2": "The change does not apply to Visa Infinite cards."
+      },
+      "a8": {
+        "title": "Annual General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On June 28, 2024 at 16:00",
+        "p1Rest": "(Yerevan time), the Annual General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the Annual General Meeting of Shareholders includes the following items:",
+        "li1": "Report of the Chairman of the Management Board on the Bank's 2023 activities and 2024 plans.",
+        "li2": "Report of the Chief Accountant: the Bank's 2023 annual balance sheet, execution of expenses and revenues.",
+        "li3": "Distribution of net profit accumulated from the Bank's operations.",
+        "li4": "Approval of the external auditor of the Bank for 2024.",
+        "li5": "Election/re-election of members of the Bank's Board, approval of remuneration amount and term of office.",
+        "li6": "Approval of remuneration amount for members of the Bank's Board based on 2023 results."
+      },
+      "a9": {
+        "title": "Termination of MIR card servicing",
+        "p1": "Please be informed that starting March 29, the Bank is ceasing the issuance of ArCa MIR cards and servicing of MIR cards across its network due to international sanctions applied against the MIR payment system.",
+        "p2": "That means henceforth, purchases via POS, vPOS, and mPOS terminals serviced by Evocabank and cash withdrawals at the Bank's ATMs will not be possible using MIR cards.",
+        "p3": "We also note that upon request, ArCa MIR cards issued by the Bank will be reissued free of charge as Mastercard Standard or Visa Classic cards."
+      },
+      "a10": {
+        "title": "Change in banknote deposit tariff",
+        "p1": "Please be informed that there has been a change in cash deposit tariffs in USD.",
+        "p2": "Depositing banknotes up to 1,000 USD per person within 1 day is FREE OF CHARGE.",
+        "p3": "The tariff enters into force on 08.09.2023."
+      },
+      "a11": {
+        "title": "Temporary change in cash withdrawal fee from foreign currency accounts",
+        "p1": "Starting 15.08.2023, the cash withdrawal fee from current foreign currency accounts (in USD and EUR) of Evocabank CJSC, as well as from the Bank's ArCa, ArCa MIR, ArCa Transfer, MasterCard, and VISA cards and card accounts in USD and EUR, will be 0.5%."
+      },
+      "a12": {
+        "title": "Annual General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On June 02, 2023 at 16:00",
+        "p1Rest": "(Yerevan time), the Annual General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference using Zoom at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the meeting includes the following items:",
+        "li1": "Report of the Chairman of the Management Board on the Bank's 2022 activities and 2023 plans.",
+        "li2": "Report of the Chief Accountant: the Bank's 2022 annual balance sheet, execution of expenses and revenues.",
+        "li3": "Distribution of net profit accumulated from the Bank's operations.",
+        "li4": "Approval of the external auditor of the Bank for 2023.",
+        "li5": "Election/re-election of members of the Bank's Board, approval of remuneration amount and term of office.",
+        "li6": "Approval of remuneration amount for members of the Bank's Board based on 2022 results."
+      },
+      "a13": {
+        "title": "Regarding fast money transfers received in USD and EUR",
+        "p1": "Starting 27.03.2023, cash payout of all funds received in USD and EUR through all fast money transfer systems (including Ria, Intelexpress, Unistream, Moneygram) is carried out without charging a cash withdrawal fee."
+      },
+      "a14": {
+        "title": "Extraordinary General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On February 06, 2023 at 17:00",
+        "p1Rest": "(Yerevan time), an Extraordinary General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference using Zoom at 44/2 Hanrapetutyan Street, Yerevan.",
+        "agendaTitle": "The agenda of the meeting includes the following item:",
+        "p2": "Adopting a decision on paying dividends in the amount of AMD 2 billion on ordinary registered shares from net profit accumulated in the Bank, including 2021 results."
+      },
+      "a15": {
+        "title": "Temporary change in cash withdrawal fee from foreign currency accounts",
+        "p1": "Starting 01.01.2023, the cash withdrawal fee from current foreign currency accounts (in USD and EUR) of Evocabank CJSC, as well as from the Bank's ArCa, ArCa MIR, ArCa Transfer, MasterCard, and VISA cards and card accounts in USD and EUR, will be 2%.",
+        "p2": "The changes will be in effect until 31.03.2023."
+      },
+      "a16": {
+        "title": "Annual General Meeting of Shareholders of EVOCABANK CJSC",
+        "p1Strong": "On June 18, 2022 at 12:00",
+        "p1Rest": ", the Annual General Meeting of Shareholders of EVOCABANK CJSC will be held via video conference at 44/2 Hanrapetutyan Street, Yerevan.",
+        "li1": "Report of the Chairman of the Management Board on the Bank's 2021 activities and 2022 plans.",
+        "li2": "Report of the Chief Accountant: the Bank's 2021 annual balance sheet, execution of expenses and revenues.",
+        "li3": "Distribution of net profit accumulated from the Bank's operations.",
+        "li4": "Approval of the external auditor of the Bank for 2022.",
+        "li5": "Election of members of the Bank's Board and approval of remuneration amount.",
+        "li6": "Approval of remuneration amount for members of the Bank's Board based on 2021 results.",
+        "li7": "Re-election of the minority shareholders' representative on the Bank's Board."
+      }
+    }
+  },"allNewsPage": {
+    "backBtn": "← Back",
+    "nextPage": "Next page",
+    "categories": {
+      "all": "All",
+      "main": "Main",
+      "banking": "Banking",
+      "interviews": "Interviews",
+      "products": "Products",
+      "innovations": "Innovations",
+      "lifestyle": "Lifestyle",
+      "awards": "Awards",
+      "csr": "CSR",
+      "other": "Other"
+    },
+    "items": {
+      "n100": {
+        "title": "Short number 8444",
+        "content": "Welcome to Evocabank. We were waiting for your call. From now on, Evocabank customers can contact the Bank more easily and quickly simply by dialing 8444 from landline or mobile phones."
+      },
+      "n1": {
+        "title": "Evocabank and IFC launch the first environmental program",
+        "content": "Evocabank has raised USD 10 million in financing from the International Finance Corporation (IFC), a member of the World Bank Group, to expand lending to micro, small, and medium enterprises."
+      },
+      "n2": {
+        "title": "Steven Bartlett in Yerevan at Evoca Conference 2026",
+        "content": "Is it possible to bring together internationally renowned speakers, successful entrepreneurs, and a curious audience in one place? The answer is yes."
+      },
+      "n3": {
+        "title": "Evocabank is the general partner of FinComm Armenia 2026",
+        "content": "The conference organized by Mediamax media company was dedicated to communication developments in the financial sector."
+      },
+      "n4": {
+        "title": "Evocabank is the general partner of Armenia-UK Business Forum",
+        "content": "Evocabank was the general partner of Armenia-UK Business Forum 2026."
+      },
+      "n5": {
+        "title": "Evocabank is the financial partner of TRF 2026",
+        "content": "From October 9 to 11, Dilijan hosted the Tourism Regional Forum 2026."
+      },
+      "n6": {
+        "title": "Evocabank has raised a USD 10 million loan",
+        "content": "Evocabank has raised a USD 10 million subordinated loan from funds managed by Finance in Motion."
+      },
+      "n7": {
+        "title": "Most Innovative Digital Bank in Armenia 2026",
+        "content": "Most Innovative Digital Bank in Armenia 2026 for the 4th consecutive year by Global Business & Finance Magazine."
+      },
+      "n8": {
+        "title": "Evocabank is a sponsor of AUA's 35th anniversary event",
+        "content": "On September 25, a celebratory event was held on the occasion of the American University of Armenia's 35th anniversary, partnered by Evocabank."
+      },
+      "n9": {
+        "title": "Evocabank introduced the Arca-UnionPay co-branded card",
+        "content": "The issuance of Arca-UnionPay co-branded cards officially launched."
+      },
+      "n10": {
+        "title": "Evoca participates in Armenian Auto Show 2026",
+        "content": "From September 25 to 27, Evoca is participating in Armenian Auto Show 2026."
+      },
+      "n11": {
+        "title": "Trendy apparel and 15% cashback from Evoca",
+        "content": "Get up to 15% cashback when paying with Evoca cards at the Rien-a-Porter store or website."
+      },
+      "n12": {
+        "title": "Dilijan, here we come",
+        "content": "On September 18, we celebrate the opening of Evocabank's new branch at Dilijan Central Square."
+      },
+      "n13": {
+        "title": "Evocabank participates in CCF 2026",
+        "content": "At Career City Fest 2026, Evocabank offers interactive games and job opportunities."
+      },
+      "n14": {
+        "title": "Karen Yeghiazaryan at IMF and WBG Spring Meetings 2026",
+        "content": "Karen Yeghiazaryan is participating in the meetings held in Washington from April 13 to 18."
+      },
+      "n15": {
+        "title": "Evoca participates in Leasing Expo 2026",
+        "content": "On April 10, 11, and 12, Evocabank is participating in LEASING EXPO 2026."
+      },
+      "n16": {
+        "title": "ESG management system at Evocabank",
+        "content": "Evocabank prioritizes the implementation of environmental and social principles."
+      },
+      "n17": {
+        "title": "Evocabank joined the financing of a megaproject",
+        "content": "Six financial institutions united under the first syndicated loan agreement in the history of the RA banking system."
+      },
+      "n18": {
+        "title": "Evoca participates in TOON EXPO 2026",
+        "content": "Evocabank is participating in TOON EXPO 2026, the real estate and construction exhibition."
+      },
+      "n19": {
+        "title": "Pay with Evoca Mastercard and get 10% cashback",
+        "content": "From March 10 to April 10, get 10% cashback for payments abroad or online."
+      },
+      "n20": {
+        "title": "Investment offer for women",
+        "content": "On the occasion of Women's Month, open a brokerage account and make your first 3 trades with zero commission via EvocaINVEST."
+      },
+      "n21": {
+        "title": "Your Crypto account is now in EvocaTOUCH",
+        "content": "Now you can add your Binance account in EvocaTOUCH and view your balance on one platform."
+      },
+      "n22": {
+        "title": "Karen Yeghiazaryan's interview with Los Angeles Times",
+        "content": "The Chairman of the Management Board of Evocabank spoke about the Bank's mobile-first format and digital solutions."
+      },
+      "n23": {
+        "title": "Evocabank joined AmCham Armenia",
+        "content": "Evocabank joined the American Chamber of Commerce in Armenia, expanding international ties."
+      },
+      "n24": {
+        "title": "Evocabank Excellence in Travel Segment Innovation",
+        "content": "The Bank received an award from Mastercard for Evoca Travel Card."
+      },
+      "n25": {
+        "title": "Special offers for Evoca Visa premium cardholders",
+        "content": "Special discounts and privileges at restaurants and hotels for Visa Infinite cardholders."
+      },
+      "n26": {
+        "title": "Evoca is the most innovative partner for SME lending",
+        "content": "International Finance magazine named Evocabank the most innovative partner for SME lending."
+      },
+      "n27": {
+        "title": "iPhone and MacBook Air with 0% service fee",
+        "content": "Get iPhone and MacBook Air with an exclusive offer at 0% interest rate for the first months."
+      },
+      "n28": {
+        "title": "Offer for Evoca Visa cardholders",
+        "content": "Get up to 30% cashback from buy.am when shopping with your Evoca Visa card."
+      },
+      "n29": {
+        "title": "New offer for Evoca Mastercard cardholders",
+        "content": "Get a free iced americano and donut when paying with Evoca Mastercard at KFC."
+      },
+      "n30": {
+        "title": "Evoca participates in TOON EXPO 2025",
+        "content": "Evocabank offers mortgage loans and EvocaHOME overdraft at the exhibition."
+      },
+      "n31": {
+        "title": "New composition of Evocabank's Board",
+        "content": "Following the meeting held on June 19, new members of Evocabank's Board were elected."
+      },
+      "n32": {
+        "title": "Evocabank is a sponsor of the BACEE Jubilee conference",
+        "content": "At the BACEE international banking conference, Evocabank acts as a platinum sponsor."
+      },
+      "n33": {
+        "title": "Back to School with Evoca Mastercard",
+        "content": "Get 20% cashback when paying with Evoca Mastercard at bookstores."
+      },
+      "n34": {
+        "title": "Evocabank OJSC",
+        "content": "In accordance with the decision of the Central Bank of Armenia, Evocabank CJSC was reorganized and operates as an open joint-stock company."
+      },
+      "n35": {
+        "title": "Evoca x Al Fardan Exchange transfers to the UAE",
+        "content": "Evocabank offers a convenient and fast solution for SWIFT transfers."
+      },
+      "n36": {
+        "title": "10% cashback and Skip The Line access",
+        "content": "Evoca Visa cardholders get 10% cashback at the bar and fast-track entry."
+      },
+      "n37": {
+        "title": "Get an apartment at 12%",
+        "content": "Get an apartment from the secondary market at 12% instead of the previous 13%."
+      },
+      "n38": {
+        "title": "30% cashback at buy.am with Evoca Visa card",
+        "content": "When making purchases on buy.am with your Evoca Visa card, you will get 30% cashback."
+      },
+      "n39": {
+        "title": "Gift a card and win",
+        "content": "By ordering an Evoca Gift Card, you get a chance to win one of the gift cards."
+      },
+      "n40": {
+        "title": "Phubber and Evoca Visa 0% fee",
+        "content": "Buy gifts from Phubber with your Evoca Visa card with 0% fee."
+      },
+      "n41": {
+        "title": "Evocabank's Hanrapetutyan branch is now open",
+        "content": "Customers will be served at the newly opened branch from Monday to Sunday."
+      },
+      "n42": {
+        "title": "15% discount at KinoPark for Evoca Visa cardholders",
+        "content": "Pay with your Evoca Visa card online and get a 15% discount at KinoPark."
+      },
+      "n43": {
+        "title": "15% cashback at Myler for Evoca Visa cardholders",
+        "content": "Head to Myler Mountain Resort, pay with your Evoca Visa card, and get 15% cashback."
+      },
+      "n44": {
+        "title": "Evoca Visa premium cards",
+        "content": "Travel without borders using Fast Track and business lounges."
+      },
+      "n45": {
+        "title": "Unlimited Lounge Key access under new terms",
+        "content": "The new terms apply to Evoca Visa Infinite cardholders."
+      },
+      "n46": {
+        "title": "New discounts for Evoca Mastercard cardholders",
+        "content": "Discounts on electronics and accessories when paying with Evoca Mastercard."
+      },
+      "n47": {
+        "title": "30% cashback at buy.am with Evoca Visa card",
+        "content": "Shop on buy.am, pay with your Evoca Visa card, and get cashback."
+      },
+      "n48": {
+        "title": "Evocabank participated in MDCC",
+        "content": "The Miami-Dubai Chamber of Commerce aims to strengthen ties between international markets."
+      },
+      "n49": {
+        "title": "Evoca Digital cards",
+        "content": "Evoca Digital card is a Visa digital card that lets you make all transactions."
+      },
+      "n50": {
+        "title": "New EvocaTOUCH",
+        "content": "Evocabank introduced its new EvocaTOUCH app with modern digital solutions."
+      },
+      "n51": {
+        "title": "Evocabank will raise USD 10 million from BSTDB",
+        "content": "Evocabank started cooperation with BSTDB for SME and commercial activities."
+      },
+      "n52": {
+        "title": "General partner of Project Management Awards 2024",
+        "content": "Evocabank is the general partner of Project Management Awards 2024."
+      },
+      "n53": {
+        "title": "Mortgage loan at a lower interest rate",
+        "content": "Get a mortgage loan from the secondary market at 12.5%."
+      },
+      "n54": {
+        "title": "Partner of Tourism Regional Forum 2024",
+        "content": "Evocabank is a partner of Tourism Regional Forum 2024 held in central Dilijan."
+      },
+      "n55": {
+        "title": "30% discount on Glovo with Evoca Mastercard",
+        "content": "When ordering on Glovo, pay with Evoca Mastercard and get a 30% discount."
+      },
+      "n56": {
+        "title": "Offer for Evoca Visa cardholders",
+        "content": "Link your Evoca Visa card to buy.am and get cashback through October 31."
+      },
+      "n57": {
+        "title": "Evocabank at DigiTec24",
+        "content": "At DigiTec24, we introduced Armenia's first digital Evoca Mastercard Gift Card."
+      },
+      "n58": {
+        "title": "Best SME Bank in Armenia",
+        "content": "For the 4th consecutive year, Evoca receives the Best SME Bank award from Global Finance magazine."
+      },
+      "n59": {
+        "title": "Evoca raised USD 10.35 million from Symbiotics Investments",
+        "content": "Evocabank raised funds from the Swiss company to finance businesses."
+      },
+      "n60": {
+        "title": "Auto loan starting from 9.9%",
+        "content": "Together with Auto Gallery, Evocabank offers an auto loan with fast approval."
+      }
+    }
+  },"newsPage": {
+    "backBtn": "← Back",
+    "allBtn": "All",
+    "importantBadge": "Important",
+    "cryptoBannerAlt": "Crypto banner",
+    "topNews": {
+      "title": "Evocabank and IFC launch the first environmental program",
+      "desc": "IFC has provided a USD 10 million loan to Evocabank to support MSMEs in Armenia, create jobs, and finance environmental projects.",
+      "content": "IFC has provided a USD 10 million loan to Evocabank to support MSMEs in Armenia, create jobs, and finance environmental projects. Within the scope of the program, financing will be directed toward green projects, the introduction of energy-efficient technologies, and the sustainable development of small and medium businesses."
+    },
+    "mainNews": {
+      "title": "Evocabank is an AMX AWARDS 2026 winner",
+      "desc": "During AMX AWARDS 2026, Evocabank received the 'Best Partner in Using Automated Depository Systems' award.",
+      "content": "The annual AMX AWARDS 2026 ceremony took place, bringing together leading organizations of Armenia's financial sector. Within the framework of the awards, the Central Depository of Armenia granted Evocabank the 'Best Partner in Using Automated Depository Systems' award. This recognition once again confirms Evocabank's consistent work toward digital transformation."
+    },
+    "sideNews": {
+      "s1": {
+        "title": "Evocabank: Best SME Bank in Armenia for the second…",
+        "content": "'Best SME Bank in Armenia' for the 2nd consecutive year. Small and medium enterprises are the backbone of Armenia's economy. At Evocabank, we continuously develop our financial instruments and services."
+      },
+      "s2": {
+        "title": "Your Crypto account is now in EvocaTOUCH",
+        "content": "Finances are becoming more accessible and manageable through EvocaTOUCH. Now you can add your Binance account in EvocaTOUCH and view your balance, changes, and overall picture on one platform."
+      },
+      "s3": {
+        "title": "Karen Yeghiazaryan's interview with Los Angeles Times…",
+        "content": "In an interview with the international Los Angeles Times magazine, Evocabank's Chairman of the Management Board Karen Yeghiazaryan spoke about the Bank's mobile-first format, the importance of digital solutions, and its customer-centric model."
+      },
+      "s4": {
+        "title": "Evocabank's Ajapnyak branch is now open",
+        "content": "From now on, Evocabank customers will be served in the comfortable, state-of-the-art hall of the newly opened Ajapnyak branch. Working hours are Monday to Friday, 09:30–17:00."
+      }
+    },
+    "middleNews": {
+      "title": "Block transactions with 1 button",
+      "desc": "Starting July 1, the new 'Transaction Blocking' functionality will be available in the EvocaTOUCH app and EvocaONLINE system.",
+      "content": "Today in the digital world, fraud attempts are becoming increasingly diverse. Therefore, the new 'Transaction Blocking' tool will be available in the EvocaTOUCH app and EvocaONLINE system, allowing you to temporarily block individual or all online banking services with just one button."
+    },
+    "bottomNews": {
+      "b1": {
+        "title": "Evocabank brings new colors to our city",
+        "content": "Yerevan has many beautiful corners that will soon take on a brand-new life. Evocabank and the Kentron Administrative District signed a memorandum of cooperation, joining forces to transform Yerevan's public spaces."
+      },
+      "b2": {
+        "title": "ESG management system at Evocabank",
+        "content": "Evocabank prioritizes the implementation of environmental and social principles, viewing them as an essential factor in responsible and sustainable banking."
+      },
+      "b3": {
+        "title": "Evocabank joined AmCham Armenia",
+        "content": "AmCham Armenia, being the country's leading business association, has been uniting prominent companies representing various sectors of the economy for 25 years."
+      }
+    }
+  },"blogPage": {
+    "pageTitle": "Blog",
+    "backBtn": "← Back to blogs",
+    "archiveLink": "Archive",
+    "dontMissTitle": "Don't miss",
+    "bestBadge": "Best",
+    "categories": {
+      "business": "Business",
+      "lifestyle": "Lifestyle",
+      "investments": "Investments"
+    },
+    "items": {
+      "b1": {
+        "title": "Monthly Recap",
+        "description": "Monthly Recap helps summarize the month, understand achievements and misses, and make big, effective changes with small steps.",
+        "content": "We often rush forward with new goals and new plans. Monthly Recap is a simple and very effective method for summarizing the month, helping analyze the previous month, see what worked, and plan the next steps."
+      },
+      "b2": {
+        "title": "EvocaINVEST: how to make trades",
+        "description": "In this blog, we will introduce EvocaINVEST as well as the steps to use the primary essential tools for making trades.",
+        "content": "EvocaINVEST is a platform that provides access to major international exchanges. It allows you to make real-time trades on exchanges around the world in more than a dozen currencies."
+      },
+      "b3": {
+        "title": "The do's and don'ts of investing",
+        "description": "When investing in the financial sector, it is sometimes hard to figure out where to start...",
+        "content": "When investing in the financial sector, it is important to assess risks, diversify, and develop a strategy in advance."
+      },
+      "b4": {
+        "title": "Small steps toward big returns",
+        "description": "How to invest? What kind of investor are you? What is your investment style?",
+        "content": "The most common investment assets are bonds, stocks, and exchange-traded funds (ETFs)."
+      },
+      "b5": {
+        "title": "How to start a business: Guide from A to Z",
+        "description": "Evoca has prepared a guide to starting a business from A to Z with real, practical tips.",
+        "content": "The guide to starting a business covers everything from developing an idea to state registration and raising financing."
+      },
+      "b6": {
+        "title": "Look around and see how many extra things there are",
+        "description": "Everything around us is made of energy, and extra items take away additional energy.",
+        "content": "The Zero Waste methodology helps minimize the accumulation of unnecessary items and live in a more harmonious environment."
+      },
+      "b7": {
+        "title": "Your Evoca-colored New Year wish",
+        "description": "Is it nicer to give a gift or receive one? How to make a wish on New Year's Eve?",
+        "content": "All around are New Year decorations and lights. Different countries around the world have interesting and unique gift traditions."
+      },
+      "b8": {
+        "title": "2021 has become a race of movie premieres",
+        "description": "Fast & Furious 9, No Time to Die, Dune, Free Guy, and this year's most anticipated and talked-about movie premieres.",
+        "content": "This blog features the most anticipated Hollywood movies of 2021."
+      },
+      "b9": {
+        "title": "The 21 most anticipated TV series of 2021",
+        "description": "We present the #mustwatch TV series of 2021 according to official and unofficial data.",
+        "content": "The list includes WandaVision, The Witcher (season 2), La Casa De Papel, and other popular series."
+      },
+      "b10": {
+        "title": "The most in-demand professions of the future",
+        "description": "Let's share the most in-demand professions of the future: IT specialist, Digital Marketing, and more.",
+        "content": "Along with the development of technology, demand for innovative professions is growing."
+      },
+      "b11": {
+        "title": "Psychological profile of the Evoca color",
+        "description": "Color is a marketing tool that affects human psychology. What is the psychology of Evoca's purple?",
+        "content": "Ultra-violet is a royal color: mysterious, precious, refined, and wise."
+      }
+    }
+  },"careerPage": {
+    "prevVideo": "Previous video",
+    "nextVideo": "Next video",
+    "prevQuote": "Previous quote",
+    "nextQuote": "Next quote",
+    "subNav": {
+      "culture": "Culture",
+      "benefits": "Benefits",
+      "faq": "FAQ",
+      "hiring": "How to get hired at Evocabank"
+    },
+    "hero": {
+      "title": "Culture",
+      "desc": "Working at Evoca is enjoyable. Every day is filled with innovations. Here talents continuously grow and improve."
+    },
+    "whyEvoca": {
+      "title": "Why work at Evoca",
+      "quote": "“Discover what makes Evoca so special. Employees are happy and motivated, and a rich benefits package helps take care of them and their families.”",
+      "imageAlt": "Evoca employee"
+    },
+    "cultureSection": {
+      "title": "Culture",
+      "desc": "At Evocabank, we not only do what we love, but also take everything from life. We keep learning, share our experience with colleagues, do sports, and relax. Join us!"
+    },
+    "videos": {
+      "v1": "Evocabank corporate event",
+      "v2": "Evoca New Year Corporate Party 2022",
+      "v3": "EVOCAISLAND Evoca Summer Party 2022",
+      "v4": "Evocabank neon art corporate party",
+      "v5": "Evocabank Life",
+      "v6": "Evocabank Team"
+    },
+    "teamQuotesTitle": "Ask our team: “What is Evoca in 3 words?”",
+    "quotes": {
+      "q1": {
+        "words": ["Trendy", "In-demand", "Cheerful"],
+        "name": "Harutyun Sahakyan",
+        "role": "Security Specialist"
+      },
+      "q2": {
+        "words": ["Dynamic", "Curious", "Evolving"],
+        "name": "Lilit Gaboyan",
+        "role": "Chief Financial Officer"
+      },
+      "q3": {
+        "words": ["Creative", "Innovative", "Purple"],
+        "name": "Alla Zakaryan",
+        "role": "Payment Instruments Specialist"
+      },
+      "q4": {
+        "words": ["Colors", "Emotions", "Innovations"],
+        "name": "Gayane Araqelyan",
+        "role": "Branch Manager"
+      },
+      "q5": {
+        "words": ["Trendy", "In-demand", "Cheerful"],
+        "name": "Harutyun Sahakyan",
+        "role": "Security Specialist"
+      }
+    },
+    "form": {
+      "title": "Become a team member",
+      "subtitle": "If you want to join EvocaTEAM, you can submit an application by attaching your CV.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phone": "Phone number",
+      "email": "Email",
+      "facebook": "Personal Facebook profile link",
+      "linkedin": "Personal LinkedIn profile link",
+      "coverLetter": "Cover letter",
+      "resumeLabel": "Upload your resume",
+      "attachFile": "Attach file(s)",
+      "captchaLabel": "Verification code",
+      "captchaAlt": "Verification code",
+      "captchaPlaceholder": "Enter the code",
+      "submitBtn": "I want to work at Evoca :)"
+    }
+  },"benefitsPage": {
+    "hero": {
+      "title": "Benefits",
+      "desc": "Join a team whose greatest asset is engaged and happy employees."
+    },
+    "sectionTitle": "Our benefits",
+    "formSubtitle": "If you want to join EvocaTEAM, you can submit an application by attaching your CV.",
+    "list": {
+      "b1": "Health insurance",
+      "b2": "Travel insurance",
+      "b3": "Preferential terms on Evocabank services, discounts on insurance services",
+      "b4": "Corporate discounts",
+      "b5": "Holiday and year-end bonuses",
+      "b6": "Bonuses on birthdays, marriage, and childbirth",
+      "b7": "Days-off",
+      "b8": "Sports package",
+      "b9": "Broad opportunities for continuous education and professional development"
+    }
+  },"faqPage": {
+    "heroTitle": "Frequently Asked Questions",
+    "listTitle": "List of questions",
+    "listSubtitle": "Discover what makes Evoca so special. Employees are happy and motivated, and a rich benefits package helps take care of them and their families.",
+    "formSubtitle": "If you want to join EvocaTEAM, you can submit an application by attaching your CV.",
+    "items": {
+      "f1": {
+        "question": "Can I apply for different positions at the same time?",
+        "answer": "The number of applications submitted by one user is unlimited, however, please apply only for positions whose requirements and skills you match."
+      },
+      "f2": {
+        "question": "How long after submitting an application will I be invited to an interview?",
+        "answer": "If you have applied for an announced job opening and are among the shortlisted candidates, our team will contact you within one month after the application deadline."
+      },
+      "f3": {
+        "question": "Will there be testing during the interview?",
+        "answer": "Our hiring process consists of several stages. There is no testing in the first stage. You can find information about further stages in the 'How to get hired at Evocabank' section."
+      }
+    }
+  },"hiringPage": {
+    "heroTitle": "How to get hired at Evocabank",
+    "stepsTitle": "Hiring stages",
+    "formSubtitle": "If you want to join EvocaTEAM, you can submit an application by attaching your CV.",
+    "steps": {
+      "s1": {
+        "title": "Stage one: Application",
+        "beforeEmail": "When applying for a job at Evocabank, a candidate's journey starts with submitting an application, either by filling out the form below or by sending your CV to",
+        "afterEmail": "."
+      },
+      "s2": {
+        "title": "Stage two: Interviews",
+        "intro": "If your experience listed in the CV matches the requirements, an Evocabank interviewer will contact you. Usually, the interview process at Evoca goes through three stages:",
+        "stage1Label": "The first stage",
+        "stage1Text": "is a phone interview. At this stage, you will receive more detailed information about the role you applied for. We will introduce Evocabank to you and what working in our team is like. There will also be a few questions about your professional experience.",
+        "stage2Label": "The second stage",
+        "stage2Text": "is an in-person interview with the interviewer and the recruitment lead. The goal of this stage is to assess your interest and ability to perform day-to-day work and responsibilities.",
+        "stage3Label": "The third stage",
+        "stage3Text": "is an interview with team members, managers, and everyone you may work with later on."
+      },
+      "s3": {
+        "title": "Stage three: Testing and wrap-up",
+        "text": "After testing and the end of interviews, the people you spoke with share their feedback on the results of your interview, and we evaluate whether you will succeed in the role."
+      },
+      "s4": {
+        "title": "Stage four: Checks",
+        "text": "After making a conditional job offer, Evoca conducts mandatory checks on the applicant. Four main types of checks are carried out: criminal history, education, employment history, and referral checks."
+      },
+      "s5": {
+        "title": "Stage five: Job offer",
+        "text": "After receiving positive check results, our team will contact you and present a job offer. Once you accept it, paperwork will be completed and other details finalized. Welcome to Evocabank!"
+      }
+    }
+  },"internshipPage": {
+    "subNav": {
+      "workAtEvoca": "Work at Evoca",
+      "internship": "Internship",
+      "evocaBridge": "EvocaBRIDGE"
+    },
+    "backToList": "← Back to list",
+    "heroBannerAlt": "Work at Evoca",
+    "heroTitle": "Work at Evoca",
+    "lookingForTitle": "What kind of teammate are we looking for?",
+    "vacanciesTitle": "Don't miss your new opportunity",
+    "vacanciesCount": "20 positions",
+    "deadlineLabel": "Application deadline",
+    "locationLabel": "Work location",
+    "seeMoreBtn": "See details and apply",
+    "features": {
+      "motivated": "Motivated",
+      "goalOriented": "Goal-oriented",
+      "fastFlexible": "Fast and flexible",
+      "lovesWork": "Deeply loving their work",
+      "innovativeCreative": "Finding innovative and creative solutions"
+    },
+    "details": {
+      "descriptionTitle": "Job description",
+      "benefitsTitle": "What benefits will you get",
+      "benefitsIntro": "We strive to create a work environment that supports employees' growth and development. By joining the Evoca team, you will get:",
+      "responsibilitiesTitle": "Job responsibilities",
+      "requirementsTitle": "Requirements",
+      "howToApplyTitle": "How to apply",
+      "howToApplyBeforeEmail": "Please send your CV to",
+      "howToApplyMiddle": "with the subject line",
+      "howToApplyQuoteOpen": "\"",
+      "howToApplyQuoteClose": "\"."
+    },
+    "jobs": {
+      "j1": {
+        "title": "Retail Loan Product Development Specialist",
+        "location": "Yerevan, Head Office",
+        "description": "Evoca is looking for a Retail Loan Product Development Specialist who will be responsible for creating, developing, and improving banking consumer products, ensuring their competitiveness, profitability, and alignment with customer needs.",
+        "benefits": {
+          "1": "medical insurance",
+          "2": "travel insurance",
+          "3": "preferential terms on Evoca products and services",
+          "4": "holiday and year-end bonuses",
+          "5": "bonuses for marriage or childbirth",
+          "6": "paid days off",
+          "7": "sports package",
+          "8": "English language courses",
+          "9": "broad opportunities for continuous education and development (participation in international conferences, business trips abroad, opportunity to obtain international certificates and study at the world's top universities)"
+        },
+        "responsibilities": {
+          "1": "regular study of market trends, competitors' offers, and customer needs, and analysis of collected data",
+          "2": "developing terms, tariffs, and financial models for new retail loan products, and agreeing them with relevant units",
+          "3": "developing internal procedures related to products and documents addressed to customers",
+          "4": "implementing process digitalization projects and testing software solutions before product launch",
+          "5": "analyzing results of the product pilot launch, collecting feedback, and carrying out product refinement if necessary",
+          "6": "preparing and circulating current explanatory letters for Bank units regarding products, and training employees",
+          "7": "organizing and supervising current work and presenting reports to the manager"
+        },
+        "requirements": {
+          "1": "higher education in finance, economics, or another relevant field",
+          "2": "at least 1 year of work experience in banking or financial product development",
+          "3": "work experience with the HS system",
+          "4": "knowledge of RA banking legislation and banking services",
+          "5": "organization and a result-oriented work approach",
+          "6": "excellent communication and collaboration skills",
+          "7": "proactiveness and sense of responsibility",
+          "8": "flexible analytical mind and ability to solve problems structurally",
+          "9": "good knowledge of English and Russian"
+        }
+      },
+      "j2": {
+        "title": "Senior SME Lending Specialist",
+        "location": "Yerevan, Head Office",
+        "description": "Evoca is looking for a Senior SME Lending Specialist who will be responsible for attracting new clients and identifying their business needs.",
+        "benefits": {
+          "1": "medical insurance",
+          "2": "travel insurance",
+          "3": "preferential terms on Evoca products and services",
+          "4": "holiday and year-end bonuses",
+          "5": "paid days off",
+          "6": "sports package"
+        },
+        "responsibilities": {
+          "1": "attracting SME clients, establishing and maintaining business relationships",
+          "2": "servicing the loan portfolio",
+          "3": "preparing loan files and submitting loan applications to credit committees"
+        },
+        "requirements": {
+          "1": "higher education in economics, accounting, or finance",
+          "2": "at least 2 years of work experience in SME client servicing and lending",
+          "3": "knowledge of RA banking legislation"
+        }
+      },
+      "j3": {
+        "title": "Loan Approval Specialist (Legal Entities)",
+        "location": "Yerevan, Head Office",
+        "description": "Evoca is looking for a Loan Approval Specialist who will be responsible for reviewing and assessing loan applications from legal entities and sole proprietors.",
+        "benefits": {
+          "1": "medical insurance",
+          "2": "travel insurance"
+        },
+        "responsibilities": {
+          "1": "reviewing and examining loan applications of legal entities"
+        },
+        "requirements": {
+          "1": "higher education in economics or finance"
+        }
+      }
+    }
+  },"internshipStudyPage": {
+    "heroTitle": "Internship",
+    "intro": "Evocabank, paying special attention to youth development and creating opportunities for them, regularly organizes internships in cooperation with leading universities in Armenia.",
+    "partnersTitle": "Within the framework of university internships, we cooperate with the following universities:",
+    "partners": {
+      "ysu": "Yerevan State University",
+      "aua": "American University of Armenia",
+      "asue": "Armenian State University of Economics",
+      "rau": "Russian-Armenian University"
+    },
+    "phasesTitle": "Internship stages",
+    "phases": {
+      "p1": {
+        "title": "Stage one: Cooperation",
+        "text": "An internship agreement is signed between the higher education institution and Evocabank in accordance with the curriculum."
+      },
+      "p2": {
+        "title": "Stage two: Application",
+        "text": "A student who wants to do an internship must fill out an application form and attach their CV."
+      },
+      "p3": {
+        "title": "Stage three: Testing",
+        "intro": "Applicants undergo testing carried out in two stages.",
+        "stage1Bold": "The first stage",
+        "stage1Text": "is a written test on general knowledge and checks hard skills.",
+        "stage2Before": "If the results are satisfactory, the candidate advances to the",
+        "stage2Bold": "second stage",
+        "stage2After": ", which is a team task and checks soft skills."
+      },
+      "p4": {
+        "title": "Stage four: Internship",
+        "para1": "Applicants who show the best results in the previous stage start the internship. After completing an introductory training and getting familiar with the organization, students immediately get involved in day-to-day work, applying university knowledge and skills.",
+        "para2": "At the end of the internship, students gain great experience, practical knowledge, and motivation—and of course, a certificate of internship participation."
+      },
+      "p5": {
+        "title": "Stage five: Job offer",
+        "text": "After receiving positive check results, our team will contact you and present a job offer. Once you accept it, paperwork will be completed and other details finalized. Welcome to Evocabank!"
+      }
+    },
+    "form": {
+      "title": "Internship application form",
+      "subtitle": "If you want to do an internship at Evoca, you can submit an application by attaching your CV.",
+      "phonePlaceholder": "XX XXXXXX",
+      "universityLabel": "University",
+      "uploadFileText": "Attach file(s) (Upload file)",
+      "submittedAlert": "Application submitted successfully!",
+      "uniOptions": {
+        "ysu": "Yerevan State University",
+        "aua": "American University of Armenia",
+        "asue": "Armenian State University of Economics",
+        "rau": "Russian-Armenian (Slavonic) State University"
+      }
+    }
+  },"evocaBridgePage": {
+    "hero": {
+      "title": "EvocaBRIDGE",
+      "subtitle": "EvocaBRIDGE: Bridging Ideas, Shaping The Future"
+    },
+    "introHeading": "Don't have work experience, but looking for a job? Then the EvocaBRIDGE program is for you!",
+    "offers": {
+      "o1": "two-month intensive training program,",
+      "o2": "getting to know the innovative banking environment from the inside,",
+      "o3": "building professional connections,",
+      "o4": "monthly compensation of 180,000 AMD, including taxes and other mandatory payments,",
+      "o5": "opportunity to get hired immediately after completing the program."
+    },
+    "eligibilityTitle": "💼 You can participate in EvocaBRIDGE if...",
+    "eligibility": {
+      "e1": "you are studying in the 4th year of university, in a master's program, or graduated up to 1 year ago,",
+      "e2": "you have a high GPA,",
+      "e3": "you are curious, active, and goal-oriented,",
+      "e4": "you love discovering new things, learning, and growing."
+    },
+    "apply": {
+      "beforeEmail": "💼 To participate in EvocaBRIDGE, send to",
+      "afterEmail": ":",
+      "docs": {
+        "d1": "CV,",
+        "d2": "certificate confirming your GPA,",
+        "d3": "a \"Letter from the Future\" about how you turned your 2 biggest goals into successful projects."
+      },
+      "selectionNote": "Individual interviews will be held with candidates who pass the initial selection, resulting in the selection of program participants."
+    },
+    "detailsTitle": "Program details:",
+    "phasesIntro": "Evoca runs in 3 stages:",
+    "phases": {
+      "p1": {
+        "title": "Stage 1: Theoretical training",
+        "desc": "During theoretical training, participants meet with heads of various Bank departments and gain in-depth knowledge about banking products, services, and various processes."
+      },
+      "p2": {
+        "title": "Stage 2: Practical stage",
+        "desc": "During the practical stage, participants have the opportunity to apply theoretical and practical knowledge in a real-world environment. During this stage, participants also get involved in the exciting process of developing and presenting projects."
+      },
+      "p3": {
+        "title": "Stage 3: Testing and completion",
+        "desc": "After the theoretical and practical stages end, testing takes place and final projects are submitted. Participants with the best results receive a job offer from Evocabank and start their professional path."
+      }
+    }
+  },"biometricSection": {
+    "faceAlt": "Biometric Identification",
+    "title": "Become an Evocabank client with biometric identification",
+    "description": "Scan the QR code, download the convenient EvocaTOUCH app, create your account, and get a card",
+    "qrAlt": "Biometric QR Code",
+    "learnMore": "Learn more"
+  },"cardsSliderSection": {
+    "prevCardAria": "Previous card",
+    "nextCardAria": "Next card",
+    "detailsBtn": "Details",
+    "cards": {
+      "c1": {
+        "title": "Evoca Travel Card",
+        "description": "With its many benefits, this card will become your indispensable travel companion."
+      },
+      "c2": {
+        "title": "Evoca Visa Platinum",
+        "description": "Get an Evoca Visa Platinum card and enjoy preferential banking services."
+      },
+      "c3": {
+        "title": "Wilco Visa Infinite",
+        "description": "Exclusive opportunities and personalized service with Visa Infinite."
+      },
+      "c4": {
+        "title": "Evoca Gift Card",
+        "description": "Evoca Gift Card never disappoints—it is an ideal gift.\nBuy an Evoca Gift Card and the best gift will be yours.\nWith Evoca Gift Card, you can pay at any POS and V-POS terminal in stores, cafes, entertainment centers, supermarkets, and online stores."
+      },
+      "c5": {
+        "title": "Digital Gift Card",
+        "description": "A fast and convenient digital gift card for any occasion."
+      },
+      "c6": {
+        "title": "Visa Infinite",
+        "description": "Your key to a big world of privileges.\nThe card will give you an exclusive package of benefits for safe purchases, insured trips, VIP status, and more. It will satisfy even the most demanding client."
+      },
+      "c7": {
+        "title": "Visa Vision",
+        "description": "Evocabank presents its new Visa Vision card, with which you will get:",
+        "bullets": {
+          "1": "0% cash withdrawal at all Evoca ATMs",
+          "2": "Cashback on all non-cash payments",
+          "3": "Interest accrual on positive balance",
+          "4": "Credit limit per your choice"
+        }
+      },
+      "c8": {
+        "title": "Mastercard World Digital",
+        "description": "Order the digital card now and it will be available in your app within minutes."
+      },
+      "c9": {
+        "title": "UnionPay Business Platinum",
+        "description": "A reliable partner for business transactions and international payments."
+      },
+      "c10": {
+        "title": "MyLer Gift Card",
+        "description": "A unique gift card for the best impressions."
+      },
+      "c11": {
+        "title": "UnionPay Gold",
+        "description": "Your companion for fast and convenient payments worldwide."
+      },
+      "c12": {
+        "title": "4U.am Gift card",
+        "description": "Wide shopping possibilities on the 4U.am platform."
+      },
+      "c13": {
+        "title": "Mastercard Gold",
+        "description": "The card will highlight your status and make all your travels unforgettable.\nWithin minutes, you can buy your flight ticket in advance, book a hotel room, or rent a car paying with your Mastercard Gold card."
+      },
+      "c14": {
+        "title": "Mastercard Standard",
+        "description": "From everyday shopping to an unforgettable trip with your Mastercard Standard card.\nIf you travel often, this card will simply become a necessity for you. You can buy your flight ticket in advance, book a hotel room, or rent a car paying with your Mastercard Standard card."
+      },
+      "c15": {
+        "title": "Visa Digital",
+        "description": "Safe and fast online payments with Visa Digital."
+      },
+      "c16": {
+        "title": "Visa Classic",
+        "description": "A universal payment card available anywhere in the world 24/7.\nMake contactless transactions up to 20,000 AMD with Visa Classic simply and quickly without entering a PIN."
+      },
+      "c17": {
+        "title": "Arca Classic",
+        "description": "Get an ArCa Classic card and make transactions using our stylish card.\nJust one tap in the EvocaTOUCH app and you're done. You can even get the card without visiting the Bank by selecting delivery in the app. Evocabank always cares about your comfort."
+      },
+      "c18": {
+        "title": "Arca-UnionPay",
+        "description": "No need to choose between local and international cards.\nEvoca combines the capabilities of the national Arca and international UnionPay payment systems in one card by issuing the Arca-UnionPay card."
+      },
+      "c19": {
+        "title": "Visa Business",
+        "description": "Go on business trips with Evocabank's Visa Business card. Buy your flight ticket in advance, book a hotel room, or rent a car.\nYour organization's funds are accessible everywhere in the world."
+      },
+      "c20": {
+        "title": "Dalma Gift Card",
+        "description": "Choosing a gift is no longer hard. Gifting a Gift card for holidays has become trendy in the 21st century. You decide how much to give, they decide where to spend it.\nDalma Gift Card is an ideal gift option that meets all your gift-choosing needs."
+      },
+      "c21": {
+        "title": "Rio Gift Card",
+        "description": "With us, you can save what's most precious—time—while having the best gift option at the same time."
+      },
+      "c22": {
+        "title": "Visa Gold",
+        "description": "The card ensures your comfort and makes any purchase enjoyable.\nVisa Gold will be your reliable companion throughout your journey and highlight your unique status."
+      }
+    }
+  },"statueSection": {
+    "shapeAlt": "Decorative shape",
+    "statueAlt": "Statue",
+    "title": "The best from Evocabank",
+    "cards": {
+      "c49": {
+        "tag": "Digital cards",
+        "title": "Evoca Digital Card",
+        "description": "Evoca Digital card is now available via the EvocaTOUCH app. Activate it now and choose your favorite design."
+      },
+      "c2": {
+        "tag": "Gift cards",
+        "title": "Evoca Gift Card",
+        "description": "Buy an Evoca Gift Card and the best gift will be yours. The card suits all occasions."
+      },
+      "c3": {
+        "tag": "New app",
+        "title": "EvocaTOUCH 2",
+        "description": "EvocaTOUCH is not just a banking app; we're sure it will become a lifestyle for you."
+      },
+      "c4": {
+        "tag": "Online payments",
+        "title": "Fast online payments",
+        "description": "Make your current payments through Evocabank's online terminal simply and quickly. It is available 24/7."
+      }
+    }
+  },"calculatorSection": {
+    "sectionTitle": "Calculators",
+    "tabs": {
+      "loan": "Loan",
+      "deposit": "Deposit"
+    },
+    "interestRateLabel": "Annual interest rate",
+    "calculateBtn": "Calculate",
+    "disclaimer": "All calculations are approximate and do not constitute a public offer.",
+    "units": {
+      "monthsValue": "{{count}} months",
+      "daysValue": "{{count}} days"
+    },
+    "loan": {
+      "amountLabel": "Loan amount",
+      "termLabel": "Term",
+      "repaymentLabel": "Repayment type",
+      "annuity": "Annuity",
+      "bullet": "Principal repayment at the end",
+      "ctaHint": "Click \"Calculate\" to see the detailed schedule"
+    },
+    "deposit": {
+      "amountLabel": "Deposit amount",
+      "termLabel": "Deposit term",
+      "ctaHint": "Calculate your deposit income simply and quickly",
+      "incomeAlert": "Total interest income is {{amount}} ֏"
+    },
+    "modal": {
+      "title": "Loan calculator results",
+      "amount": "Amount",
+      "term": "Loan term",
+      "totalPayment": "Total payment (Principal + interest)",
+      "colMonth": "Month",
+      "colInterest": "Interest payable",
+      "colPrincipal": "Principal repayment",
+      "colTotal": "Monthly loan payment"
+    }
+  },"evocaOnlineMobile": {
+    "laptopAlt": "Online Banking Laptop",
+    "videoTitle": "Evocabank Video",
+    "phoneAlt": "Mobile Banking Phone",
+    "title": "Online and mobile banking",
+    "description": "Evocabank is a bank providing fast, simple, and innovative services, standing out with the active use of the latest information technologies.",
+    "downloadLabel": "Download the apps:",
+    "qrAlt": "App download QR Code",
+    "appStoreAlt": "App Store",
+    "googlePlayAlt": "Google Play"
+  },"partnersNewsSection": {
+    "partnersTitle": "Partners",
+    "partnersDescription": "Become an Evocabank partner and let's move toward a new reality together. By becoming a member of the Evoca family, you enter a modern and unique world. We are always open to interesting proposals and collaborations.",
+    "allPartnersBtn": "All partners",
+    "handAlt": "Evocabank Hand",
+    "prevPartnerAria": "Scroll partners left",
+    "nextPartnerAria": "Scroll partners right",
+    "partners": {
+      "p1": "Partner 1",
+      "p2": "Partner 2",
+      "p3": "Partner 3",
+      "p4": "Partner 4",
+      "p5": "Partner 5",
+      "p6": "Partner 6",
+      "p7": "Partner 7",
+      "p8": "Partner 8",
+      "p9": "Partner 9",
+      "p10": "Partner 10",
+      "p11": "Partner 11",
+      "p12": "Partner 12",
+      "p13": "Partner 13",
+      "p14": "Partner 14",
+      "p15": "Partner 15"
+    },
+    "newsTitle": "Latest news",
+    "allNewsBtn": "All news",
+    "news": {
+      "n1": {
+        "category": "Banking",
+        "title": "Evocabank and IFC launch the first environmental program"
+      },
+      "n2": {
+        "category": "Interviews",
+        "title": "Steven Bartlett in Yerevan at Evoca Conference 2026"
+      },
+      "n3": {
+        "category": "Awards",
+        "title": "Evocabank is the main partner of FinComm Armenia 2026"
+      }
+    }
+  },"currencyAndAddresses": {
+    "disclaimer": "For conversions of more than 20,000 USD or equivalent in another foreign currency, the transaction is approved at the Bank's discretion and at the exchange rate set by the Bank. For exchange transactions exceeding 100,000 AMD or equivalent in foreign currency, an ID document must be presented.",
+    "tabs": {
+      "cash": "Cash",
+      "nonCash": "Non-cash",
+      "gold": "Gold rate",
+      "rubCashIn": "RUB cash-in"
+    },
+    "headers": {
+      "currency": "Currency",
+      "buy": "Buy",
+      "sell": "Sell",
+      "hallmark": "Hallmark",
+      "goldLimit": "Limit (Value in AMD per 1 gram)",
+      "limit": "Limit"
+    },
+    "updatedAt": "Updated: {{time}}",
+    "otherCurrencies": "Other currencies",
+    "addresses": {
+      "title": "Our addresses",
+      "subtitle": "Bank addresses, working hours, ATMs",
+      "mapAlt": "Evoca Addresses Map",
+      "viewMapBtn": "View map"
+    }
+  },"reviewsSection": {
+    "handLeftAlt": "Hand Left",
+    "handRightAlt": "Hand Right",
+    "items": {
+      "r1": {
+        "text": "An extraordinary bank in Armenia's reality. Just giving young families the opportunity to buy a home at such a low interest rate deserves deep respect. Thank you for being there.",
+        "author": "Susanna Vanyan",
+        "role": "Client"
+      },
+      "r2": {
+        "text": "Excellent service and a great, lively team at the Azatutyan branch. Very grateful to the loan department—my loan was processed easily, quickly, and with high quality without unnecessary hassle.",
+        "author": "Nune Gevorgyan",
+        "role": "Client"
+      },
+      "r3": {
+        "text": "Toward a new reality—that's where we are heading as we successfully complete every project with Evocabank. Collaborating for more than 5 years, we can say we have come a long way together, full of…",
+        "author": "Aram Azaryan",
+        "role": "Client"
+      },
+      "r4": {
+        "text": "The best innovative and digital bank with the best services and staff.",
+        "author": "Elen Vardanyan",
+        "role": "Client"
+      },
+      "r5": {
+        "text": "A bank that reinforced quality with its grand rebranding event and work format and set the tone for taste in banking. From the very first second, Evocabank made things feel fresh and modern…",
+        "author": "Kamo Tovmasyan",
+        "role": "Founder of KAMOBLOG media platform, influencer"
+      }
+    }
+  },"footer": {
+    "brandName": "evocaBANK",
+    "address": "Yerevan, 0010,\n44/2 Hanrapetutyan St.",
+    "cbaSupervision": "Evocabank is supervised by the Central Bank of the Republic of Armenia",
+    "copyright": "1990 - 2026, © ALL RIGHTS RESERVED",
+    "aboutTitle": "About the Bank",
+    "aboutLinks": {
+      "aboutUs": "About us",
+      "management": "Management",
+      "shareholders": "Shareholders",
+      "reports": "Reports",
+      "legalActs": "Legal acts",
+      "foreclosedProperty": "Foreclosed property",
+      "developers": "Developers",
+      "partnerDealerships": "Partner car dealerships"
+    },
+    "usefulTitle": "Useful links",
+    "usefulLinks": {
+      "clientRights": "Client rights (Complaint submission rules)",
+      "residencyCriteria": "Client residency criteria",
+      "regulation": "Regulation",
+      "privacyPolicy": "Privacy policy",
+      "financialMediator": "Financial mediator",
+      "amlPrevention": "Prevention of financial crimes",
+      "cardholderLinks": "Links for Bank cardholders"
+    },
+    "otherTitle": "Other links",
+    "otherLinks": {
+      "evocaOnline": "EvocaONLINE",
+      "safeDepositBoxes": "Safe deposit boxes",
+      "faq": "FAQ",
+      "announcements": "Announcements",
+      "dibrary": "Dibrary",
+      "booklets": "Booklets",
+      "feedback": "Feedback",
+      "sitemap": "Sitemap"
+    },
+    "socials": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "pinterest": "Pinterest",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "appStoreAlt": "App Store",
+    "googlePlayAlt": "Google Play",
+    "branchesAndAtms": "Bank addresses and working hours",
+    "contactUs": "Contact us",
+    "legalDisclaimer": "Regarding discrepancies in visitor data collected by any technical means on the website, as well as technical cases of non-addressed software handling slots and openings, self-insuring automatically: Evocabank CJSC is not responsible for the content and reliability of third-party websites linked on any website, advertisements placed there, or consequences of using information posted on those websites by third parties.",
+    "partnerAlt": "Partner {{id}}"
+  },"legalActsPage": {
+    "breadcrumb": "Legal acts",
+    "pageTitle": "Legal acts",
+    "lawsTitle": "Laws",
+    "regulationsTitle": "Regulations and other legal acts",
+    "laws": {
+      "l1": "Law of the Republic of Armenia on the Central Bank",
+      "l2": "Civil Code of the Republic of Armenia",
+      "l3": "Law of the Republic of Armenia on Banks and Banking",
+      "l4": "Law of the Republic of Armenia on Bankruptcy of Banks, Credit Organizations, Investment Companies, Investment Fund Managers, and Insurance Companies",
+      "l5": "Law of the Republic of Armenia on Bank Secrecy",
+      "l6": "Law of the Republic of Armenia on Guaranteeing Compensation of Bank Deposits of Individuals",
+      "l7": "Law of the Republic of Armenia on Consumer Lending",
+      "l8": "Law of the Republic of Armenia on Attracting Bank Deposits",
+      "l9": "Law of the Republic of Armenia on Residential Mortgage Lending",
+      "l10": "Law of the Republic of Armenia on Personal Data Protection"
+    },
+    "regulations": {
+      "r1": "Regulation 1 \"Registration and Licensing of Banks and Foreign Bank Branches, Registration of Bank Branches and Representative Offices, Qualification and Registration of Heads of Banks and Foreign Bank Branches\"",
+      "r2": "Regulation 2 \"Regulation of Bank Activities, Main Economic Prudential Standards of Banking\"",
+      "r3": "Regulation 3 \"Bank Reports, Their Submission and Publication\"",
+      "r4": "Regulation 4 \"Minimum Conditions for Implementing Internal Control in Banks\"",
+      "r5": "Regulation 7 \"Procedure and Deadlines for Forming Temporary Administration of Insolvent Banks and Credit Organizations, Reports Submitted by the Head of Temporary Administration\"",
+      "r6": "Regulation 8/01 \"Explanations and Examples for Calculating Annual Percentage Rate\"",
+      "r7": "Regulation 8/02 \"Calculation of Annual Percentage Yield on Bank Deposits\"",
+      "r8": "Regulation 8/03 \"Publication of Information by Banks, Credit Organizations, Insurance Companies, Insurance Brokers, Investment Companies, Investment Fund Managers, the Central Depository, and Payment and Settlement Organizations Carrying Out Money Transfers\"",
+      "r9": "Regulation 8/04 \"Minimum Conditions and Principles for Internal Legal Acts Regulating the Examination of Client Complaints and Claims\"",
+      "r10": "Regulation 8/05 \"Procedure, Terms, Forms, and Minimum Requirements for Communication Between a Bank and a Depositor, Creditor, and Consumer\"",
+      "r11": "Regulation 8/06 \"Requirements for Methods and Procedures of Applying Rules of Business Conduct with Guarantors by Banks and Credit Organizations\"",
+      "r12": "Regulation 8/07 \"Minimum Conditions and Principles for the Internal Process of Accounting, Storing, and Registering Complaints Addressed to Financial System Participants\"",
+      "r13": "Regulation 9 \"Cash Operations Carried Out in Banks Operating on the Territory of the Republic of Armenia\"",
+      "r14": "Regulation 11/01 \"Prohibition of Price Abuse During Foreign Currency Trading and Foreign Currency Auctions, Indicators of Price Abuse, and Procedure for Notifying the Central Bank of Price Abuse\"",
+      "r15": "Regulation 20 \"Documents and Information Required for Prior Consent and Permission for Voluntary Liquidation of Financial Organizations, Qualification Requirements for the Chair and Members of the Liquidation Commission, Head of Temporary Administration, Liquidation Manager, and Mortgage Manager...\"",
+      "r16": "Regulation 20/01 \"Procedure for Recognizing Financial Groups and Terminating Financial Group Qualification, Making Changes to Financial Group Composition, Appointing Responsible Persons of Financial Groups, Types of Financial Groups\"",
+      "r17": "Regulation 20/02 \"Limits of Economic Prudential Standards of Financial Groups, Calculation Procedure, Composition of Elements Participating in Calculation, and Calculation Frequency\"",
+      "r18": "Regulation 20/03 \"Reports Submitted by Financial Groups to the Central Bank of the Republic of Armenia and Their Submission Frequency\"",
+      "r19": "Regulation 20/04 \"Minimum Conditions for Implementing Internal Control in Financial Groups\"",
+      "r20": "Procedure for Classification of Loans and Receivables and Formation of Loan Loss Reserves of Banks Operating on the Territory of the Republic of Armenia",
+      "r21": "Decision No. 188 on the Procedure for Formation and Use of Possible Loss Reserve for Investments in Investment Securities of Banks Operating on the Territory of the Republic of Armenia",
+      "r22": "Decision No. 205-N on Instructions for Completing Standard Forms of Published Financial Statements of Banks, etc."
+    }
+  },"foreclosedPropertyPage": {
+    "breadcrumb": "Foreclosed property",
+    "pageTitle": "Foreclosed property",
+    "table": {
+      "address": "Address",
+      "description": "Description",
+      "area": "Area",
+      "image": "Image"
+    },
+    "items": {
+      "p1": {
+        "address": "Kotayk Province, Solak settlement, 1st St., 4th Alley, Plot No. 2",
+        "description": "land plot",
+        "area": "1340 sq. m"
+      },
+      "p2": {
+        "address": "Yerevan, Arabkir, Baghramyan Ave. 53 bldg. 69",
+        "description": "non-residential premises",
+        "area": "180 sq. m"
+      },
+      "p3": {
+        "address": "Proshyan village, Maysyan 4th Alley, House 21",
+        "description": "residential house",
+        "area": "1,400 sq. m"
+      },
+      "p4": {
+        "address": "Kotayk Province, Marmarik village",
+        "description": "land plot",
+        "area": "7600 sq. m"
+      },
+      "p5": {
+        "address": "Kotayk Province, Artavaz community, Karmir Hovit",
+        "description": "land plot (designated purpose: pasture)",
+        "area": "10000 sq. m"
+      },
+      "p6": {
+        "address": "Gyumri, Ghukasyan St., Row 8, Apt. No. 33",
+        "description": "house",
+        "area": "115 sq. m"
+      }
+    }
+  },"developersPage": {
+    "breadcrumb": "Developers",
+    "pageTitle": "Developers",
+    "leadBold": "Get your stylish and comfortable apartment with Evocabank.",
+    "leadDescription": "Explore the list of partner real estate developers and necessary information below.",
+    "infoHeading": "NECESSARY INFORMATION",
+    "labels": {
+      "project": "Project:",
+      "address": "Address:",
+      "phone": "Tel.:",
+      "website": "Website:"
+    },
+    "imageAlt": "{{title}} {{index}}",
+    "items": {
+      "c1": {
+        "title": "DX Construction",
+        "address": "RA, Kotayk Province, Kasakh settlement, V. Sargsyan St. 10"
+      },
+      "c2": {
+        "title": "ANPP Construction CJSC",
+        "project": "Metsamor Residence",
+        "address": "RA, Armavir Province, Metsamor, 2nd District, Plot 1/2"
+      },
+      "c3": {
+        "title": "Dilijan Eye (DCD LLC)",
+        "address": "RA, Tavush Province, Dilijan, Aroghjaranayin St. 12/4"
+      },
+      "c4": {
+        "title": "MAN INVEST GROUP LLC",
+        "address": "Kotayk Province, Nor Hachn, Kanakeravan village, Yerevanyan Hwy. 8 and 8/3"
+      },
+      "c5": {
+        "title": "ASSTROY LLC",
+        "address": "RA, Ararat Province, Vedi, Artsakh St. 1"
+      },
+      "c6": {
+        "title": "White Island LLC",
+        "address": "RA, Ashtarak"
+      },
+      "c7": {
+        "title": "PARK VIEW (GM DEVELOPMENT LLC)",
+        "address": "Yerevan, Arabkir, G. Ghapantsyan St. 4/9"
+      },
+      "c8": {
+        "title": "OPTIMA 25 LLC",
+        "address": "RA, Kotayk Province, Nairi community, Zovuni village, 41st St., 1st Alley, 5/2"
+      },
+      "c9": {
+        "title": "Midis Park (Midis Construction LLC)",
+        "address": "RA, Kotayk Province, Dzoraghbyur village, 2nd District, 10 (Sales agent: Silver Rea)"
+      },
+      "c10": {
+        "title": "Avenue Group LLC",
+        "address": "RA, Kotayk Province, Nairi, Zovuni 30th St. 33/1"
+      },
+      "c11": {
+        "title": "DGA CONSTRUCTION LLC",
+        "address": "Kotayk Province, Abovyan community, Abovyan, Hatis St. 1/85"
+      },
+      "c12": {
+        "title": "1SQ-ARGO LLC",
+        "address": "RA, Ashtarak, Yerevanyan St. 2/10 (Sales agent: Argo Realty)"
+      },
+      "c13": {
+        "title": "ATARAD LLC",
+        "address": "RA, Yerevan, G. Hovsepyan 26/15"
+      },
+      "c14": {
+        "title": "Majestic Residence (SATURNAVAN LLC)",
+        "address": "Kotayk Province, Abovyan, Tsaghkadzor, Pahlavunyats St. 73"
+      },
+      "c15": {
+        "title": "AMUR 21 LLC",
+        "address": "RA, Kotayk Province, Arinj village, Kh. Abovyan, 18th St., 8"
+      },
+      "c16": {
+        "title": "Pirumyan Shin LLC",
+        "address": "Yerevan, Davtashen community, Pirumyanneri St., 7/6"
+      },
+      "c17": {
+        "title": "In Town",
+        "address": "Kotayk Province, Jrvezh community, Dzoraghbyur, Lchapi St., 1/3 (Sales agent: PREMIUM REALTY)"
+      },
+      "c18": {
+        "title": "MAN INVEST GROUP LLC (Nor Hachn)",
+        "address": "Kotayk Province, Nor Hachn, Kanakeravan village, Yerevanyan Hwy. 6, 6/1, 6/3, 6/4, 6/5"
+      }
+    }
+  },"partnerDealershipsPage": {
+    "breadcrumb": "Partner car dealerships",
+    "pageTitle": "Partner car dealerships",
+    "introLead": "Need an auto loan and decided to apply to Evoca? Know that you already have preferential terms.",
+    "subTitle": "New car, low interest rate",
+    "marketDescription": "You know that at Evoca you can buy a car from both the primary and secondary markets. For the primary market, Evoca cooperates with a number of car dealerships and offers preferential lending terms.",
+    "loanTermsDescription": "Preferential lending terms are not all—you also have the option to submit a loan application on the spot. After submitting the application, you receive a response within minutes. You can sign the loan agreement on the spot and get a new car on special terms. For online lending, the auto loan is provided with no service fees, and CASCO insurance for the remaining loan principal amount is arranged by the Bank and at the Bank's expense each year until the loan maturity date.",
+    "belowPrompt": "You can read detailed terms offered by Evoca's partner car dealerships below:",
+    "infoHeading": "NECESSARY INFORMATION",
+    "labels": {
+      "amount": "Amount:",
+      "term": "Term:",
+      "rate": "Interest rate:",
+      "cars": "Cars:",
+      "insurance": "Insurance:",
+      "address": "Dealership address:",
+      "phone": "Contact details:",
+      "website": "Website:"
+    },
+    "items": {
+      "d1": {
+        "title": "ECO MOTORS",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Davit Bek 97/26\nYerevan, Davit Bek 164/11\nYerevan, Malatia Sebastia 108/2\nKotayk Province, Verin Ptghni 14"
+      },
+      "d2": {
+        "title": "Jcars",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "BYD, Denza, Fangchangbao, Yangwang",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Davit Bek 170"
+      },
+      "d3": {
+        "title": "City Auto",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "LIXIANG, ASTON MARTIN, BYD, ZEEKR, MERCEDES, VOLKSWAGEN",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Mazmanyan 1"
+      },
+      "d4": {
+        "title": "Original Motors",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "MAZDA, BYD",
+        "kasko": "Free CASCO",
+        "address": "Abovyan, Yerevanyan St., 1/100"
+      },
+      "d5": {
+        "title": "Tesla Service Yerevan",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "Tesla",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Garegin Nzhdeh St. 37/4"
+      },
+      "d6": {
+        "title": "E-auto",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "from 14.5%",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Davit Bek St. 138/4"
+      },
+      "d7": {
+        "title": "TESLA ENERGY",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "kasko": "Free CASCO",
+        "address": "RA, Kotayk, Proshyan village, G. Chaush St. 1st Alley 3"
+      },
+      "d8": {
+        "title": "E-Mobile",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "MAZDA, BYD, LiXiang, HONDA, ZEEKR, MERCEDES-BENZ",
+        "kasko": "Free CASCO",
+        "address": "Yerevan, Isakov 15/1"
+      },
+      "d9": {
+        "title": "iMotors",
+        "amount": "up to 50,000,000 AMD",
+        "term": "up to 84 months",
+        "rate": "14.5%",
+        "cars": "BYD, ZEEKR, LiXiang",
+        "kasko": "Free CASCO",
+        "address": "Kotayk, Verin Ptghni, Noravan district, 1st St., 31"
+      }
+    }
+  },"clientRightsPage": {
+    "breadcrumb": "Client rights (Complaint submission rules)",
+    "pageTitle": "Client rights (Complaint submission rules)",
+    "greeting": "Dear Clients,",
+    "introParagraph": "The process of receiving, reviewing, and deciding on (responding to) client complaints and claims is regulated by the Complaint Handling Rules approved by Evocabank CJSC.",
+    "mediatorParagraph": "Your rights can be protected both through judicial procedure and through the Financial System Mediator. Claims subject to review by the Financial System Mediator are complaints submitted against us by an individual client, related to our services, and containing a property claim not exceeding 10 million AMD or an equivalent amount in foreign currency.",
+    "arbitrationParagraph": "If an arbitration agreement has been concluded between You and Us, disputes arising between us are subject to resolution by an arbitration tribunal (in accordance with the RA Law on Commercial Arbitration, the Charter of the Arbitration Tribunal, and the Arbitration Rules).",
+    "mediatorContactParagraph": "You can learn more about the activities of the Financial System Mediator on the official website <fsmLink>www.fsm.am</fsmLink>. For questions regarding claims subject to the Financial System Mediator, you can contact our Legal Department by visiting the Head Office or calling (010) 60-55-55.",
+    "attentionTitle": "Attention:",
+    "attentionItems": {
+      "copies": "Any person has the right to receive copies of information regarding Evocabank CJSC defined under Part 3 of Article 20 and Part 2 of Article 43 of the RA Law on Banks and Banking (the law can be found on the website of the Central Bank of Armenia at <cbaLink>www.cba.am</cbaLink>). One printed paper page of information costs 50 AMD, while electronic delivery is free of charge.",
+      "writtenRequest": "The Bank provides the above information within 3 (three) business days of receiving a written request. A written request may be submitted in person at the Bank's Head Office or any branch, by email to <emailLink>hello@evoca.am</emailLink>, or by mail to Evocabank CJSC, RA, 0010, Yerevan, 44/2 Hanrapetutyan St."
+    }
+  },"residencyCriteriaPage": {
+    "breadcrumb": "Client residency criteria",
+    "pageTitle": "Client residency criteria",
+    "whoIsResident": {
+      "title": "Who is considered a resident of the Republic of Armenia?",
+      "intro": "Your residency status is determined taking into account two key factors.",
+      "conditionLead": "You are considered a resident of the Republic of Armenia if",
+      "criteria": {
+        "c1": "you have spent 183 or more days in the Republic of Armenia in the given tax year,",
+        "c2": "your center of vital interests is in the Republic of Armenia."
+      },
+      "vitalInterestsNote": "When assessing the center of vital interests, factors such as the residence of your family, permanent residence, primary employment or business, property, sources of income, and economic activity may be taken into account."
+    },
+    "nonResident": {
+      "title": "Not a resident of the Republic of Armenia?",
+      "leadLine1": "You are a citizen of another country and do not meet the residency criteria of the Republic of Armenia?",
+      "leadLine2": "You can become a client of the Bank if you meet <atLeastOne>at least one</atLeastOne> of the conditions listed below:",
+      "items": {
+        "realEstate": {
+          "title": "Real estate in the Republic of Armenia",
+          "description": "You own real estate in the Republic of Armenia and hold a registration certificate confirming ownership rights to it."
+        },
+        "deposit": {
+          "title": "Deposit for a term of at least 6 months",
+          "description": "You plan to place a deposit with Evocabank for at least 6 months within the following thresholds:",
+          "thresholds": {
+            "usd": "20,000 USD,",
+            "eur": "20,000 EUR,",
+            "rub": "1,500,000 RUB",
+            "amd": "or the equivalent amount in AMD"
+          }
+        },
+        "soleProprietor": {
+          "title": "Individual entrepreneur in the Republic of Armenia",
+          "description": "You are registered as an individual entrepreneur in the Republic of Armenia and hold the relevant registration certificate."
+        },
+        "shareholder": {
+          "title": "Participant or shareholder in a company registered in the Republic of Armenia",
+          "description": "You are a shareholder of a company registered in the Republic of Armenia, and this status is confirmed by relevant documents."
+        }
+      }
+    }
+  },"regulationPage": {
+    "breadcrumb": "Regulation",
+    "pageTitle": "Regulation",
+    "introLead": "Provision of services by the Bank is regulated by:",
+    "lawsTitle": "Laws of the Republic of Armenia:",
+    "laws": {
+      "l1": "Civil Code of the Republic of Armenia",
+      "l2": "On Bank Secrecy",
+      "l3": "On Attracting Bank Deposits",
+      "l4": "On Funds Transfers by Payment Order",
+      "l5": "On Currency Regulation and Currency Control",
+      "l6": "On the Securities Market",
+      "l7": "On Guaranteeing Compensation of Bank Deposits of Individuals",
+      "l8": "On Payment and Settlement Systems and Payment and Settlement Organizations",
+      "l9": "On Combating Money Laundering and Terrorism Financing",
+      "l10": "On Consumer Lending",
+      "l11": "On Residential Mortgage Lending",
+      "l12": "On State Pensions",
+      "l13": "On the Financial System Mediator",
+      "l14": "On State Benefits",
+      "l15": "On Banks and Banking"
+    },
+    "cbaActsTitle": "Regulatory legal acts of the Central Bank of Armenia:",
+    "cbaActs": {
+      "a1": "Regulation 8/01 \"Explanations and Examples for Calculating Annual Percentage Rate\"",
+      "a2": "Regulation 8/02 \"Calculation of Annual Percentage Yield on Bank Deposits\"",
+      "a3": "Regulation 8/03 \"Publication of Information by Financial Organizations and Financial Groups\"",
+      "a4": "Regulation 8/04 \"Minimum Conditions and Principles for Internal Legal Acts Regulating the Examination of Client Complaints\"",
+      "a5": "Regulation 8/05 \"Rules of Business Conduct of Financial Organizations\"",
+      "a6": "Regulation 9 \"Cash Operations Carried Out in Banks Operating on the Territory of the Republic of Armenia\""
+    },
+    "boardActsNote": "Internal legal acts approved by the Board of the Bank (regulations, rules, procedures, etc.)."
+  },"privacyPolicyPage": {
+    "breadcrumb": "Privacy policy",
+    "pageTitle": "Privacy policy",
+    "sections": {
+      "s1": {
+        "title": "1. General provisions",
+        "paragraphs": {
+          "p1": "Evocabank CJSC (hereinafter referred to as the Bank) respects the right to privacy and values the trust of its clients, partners, and employees.",
+          "p2": "We strictly comply with the requirements of the Constitution of the Republic of Armenia, the RA Laws \"On Personal Data Protection\" and \"On Bank Secrecy,\" and are guided by international best practices in data protection.",
+          "p3": "This Policy sets out the principles of the Bank's Privacy Policy regarding the collection, use, storage, and disclosure of information provided to the Bank through its website <websiteLink>www.evocabank.am</websiteLink>, the Bank's social networks, and the Bank's Evoca Online, Evoca Touch, and Evoca Invest applications (hereinafter collectively referred to as the Website).",
+          "p4": "Please review this Privacy Policy before providing your personal data to the Bank.",
+          "p5": "By using the Website and providing your personal data to the Bank through it, you clearly, freely, and knowingly give your consent to the provisions of this Privacy Policy.",
+          "p6": "The Website may contain links to websites of other organizations. If you follow those links to third-party websites, the Bank is not responsible for their privacy policies and data processing practices. For this reason, we recommend reviewing those organizations' privacy policies before providing your personal data."
+        }
+      },
+      "s2": {
+        "title": "2. Collection and use of information",
+        "intro": "The Bank collects and processes personal data for the following purposes and to the following extent:",
+        "direct": {
+          "title": "2.1. Data provided directly by you, in particular: first name, last name, phone number, email address, and other data used to:",
+          "purposes": {
+            "u1": "contact you,",
+            "u2": "verify and identify your identity,",
+            "u3": "respond to your inquiries and issues,",
+            "u4": "provide services to you,",
+            "u5": "notify you of changes to service terms and the launch of new services,",
+            "u6": "send you offers,",
+            "u7": "fulfill obligations defined in the contract concluded between the Bank and you,",
+            "u8": "improve service quality,",
+            "u9": "detect potential issues and abuses,",
+            "u10": "improve the Website,",
+            "u11": "ensure compliance with other RA statutory requirements."
+          }
+        },
+        "automated": {
+          "title": "2.2. Automatically collected data:",
+          "description": "IP address, device type, operating system, browser type, time spent on the Website, and other technical data used to improve the Website's operation, ensure security, and conduct statistical analyses."
+        },
+        "generalItems": {
+          "g1": "Collected data is not subject to transfer to third parties without your consent, but may be used internally by any structural and territorial subdivisions of the Bank (except in mandatory cases provided by RA legislation).",
+          "g2": "Collected data may also be used to fulfill obligations imposed on the Bank by RA legislation (in particular, anti-money laundering and tax legislation).",
+          "g3": "Personal information obtained through the Website may be combined with information you provide to the Bank by other means (orally or in writing) when visiting the Bank and/or submitting documents, through the Evoca Online, Evoca Touch, and Evoca Invest systems, when calling the Contact Center, etc.",
+          "g4": "Information provided by you is stored in a database maintained by the Bank, which is updated upon receiving each new piece of data."
+        }
+      },
+      "s3": {
+        "title": "3. Access to information",
+        "items": {
+          "i1": "The Bank does not publish, sell, or transfer your personal data to third parties without your prior consent, except in mandatory cases provided by RA legislation (for example, at the request of law enforcement bodies, courts, or the Central Bank of Armenia).",
+          "i2": "Within the Bank, access to your data is granted only to employees who need that information to perform their job duties and provide services to you.",
+          "i3": "Organizations hosting the Website, as well as other service providers supporting the Bank in operating, technically maintaining, and ensuring the functioning of the Website, may receive and process users' personal data only to the extent necessary to provide their services. Such parties are considered third parties involved in data processing and are contractually obligated to ensure data confidentiality, security, and use solely for defined purposes. The Bank requires these organizations to apply appropriate technical and organizational measures to protect data in accordance with applicable legislation and concluded agreements.",
+          "i4": "Non-personal data about you may be provided to third parties for marketing, advertising, and other commercial purposes."
+        }
+      },
+      "s4": {
+        "title": "4. Choice options",
+        "items": {
+          "c1": "The Bank gives you the opportunity to receive information of various types, which may include information about new products and services and special offers. All Bank materials are provided electronically.",
+          "c2": "If you do not wish to receive such information, you can opt out by contacting the Bank."
+        }
+      },
+      "s5": {
+        "title": "5. Online surveys",
+        "intro": "Based on data provided through the Website, the Bank may conduct surveys asking questions regarding your age, income, gender, and other personal data.",
+        "purposesLead": "The Bank needs this information for the following purposes:",
+        "purposes": {
+          "sp1": "to provide services,",
+          "sp2": "to identify client preferences,",
+          "sp3": "to improve the quality of banking products and services."
+        },
+        "optOutNote": "You may freely decline to provide such information at any time."
+      },
+      "s6": {
+        "title": "6. Ensuring information security",
+        "items": {
+          "s1": "The Bank applies modern organizational, technical, and software security measures to protect your personal data. These measures include data encryption, secure channels (SSL / firewalls), and other security controls.",
+          "s2": "Through these measures, the Bank ensures the protection of your personal data against unauthorized access, loss, destruction, alteration, and disclosure.",
+          "s3": "Any data you enter on the Website is protected using modern technologies. The Bank applies additional security mechanisms to ensure the safety of personal data provided by you."
+        }
+      },
+      "s7": {
+        "title": "7. Cookies policy",
+        "items": {
+          "ck1": "To make the Website's operation more effective and tailored to your preferences, we use cookies. They are small text files stored on your device.",
+          "ck2": "You can block the use of cookies or delete them through your browser settings, although in that case some features of the Website may be unavailable or operate with limitations."
+        }
+      },
+      "s8": {
+        "title": "8. Data retention periods",
+        "description": "The Bank retains your personal data for as long as necessary to achieve the client-centric purposes set out in this Policy, or as required by banking, tax, and RA anti-money laundering and terrorism financing legislation (as a rule, for at least 5 years after the termination of business relations)."
+      },
+      "s9": {
+        "title": "9. Your rights",
+        "intro": "In accordance with RA legislation (the Constitution of the Republic of Armenia, the RA Law \"On Bank Secrecy,\" and the RA Law \"On Personal Data Protection\"), you have the right to:",
+        "rights": {
+          "r1": "be informed about which of your data is processed by the Bank,",
+          "r2": "request correction of your personal data if it is inaccurate or incomplete,",
+          "r3": "request blocking or destruction (deletion) of your data if its processing is no longer necessary or if you withdraw your consent (except for data whose retention by the Bank is mandatory under RA legislation),",
+          "r4": "opt out of receiving marketing or promotional messages at any time by contacting the Bank or using the \"Unsubscribe\" link in the message."
+        }
+      },
+      "s10": {
+        "title": "10. Changes to the Privacy Policy",
+        "items": {
+          "ch1": "The Bank has the right to unilaterally amend this Policy. All new changes will be published on this page of the Website at least 15 days before taking effect, and in the case of material changes, the Bank may also notify you through other communication channels.",
+          "ch2": "The updated version of the Policy takes effect 15 days after publication on the Website, unless another timeframe is specified in the published information."
+        }
+      },
+      "s11": {
+        "title": "11. Feedback",
+        "description": "For questions, complaints, or suggestions regarding this Policy or the processing of your personal data, you can contact the Bank through all available channels in the \"Feedback\" section of the Website, via the contact center, or by visiting the Bank in person."
+      }
+    }
+  },"financialMediatorPage": {
+    "breadcrumb": "Financial mediator",
+    "pageTitle": "Financial mediator",
+    "introParagraph": "The Office of the Financial System Mediator is an institution with an independent governance system founded by the Central Bank of Armenia. The Office of the Mediator is established to resolve property disputes arising between individual consumers and financial organizations.",
+    "freeServicesNote": "The services of the Mediator are free of charge.",
+    "goalsTitle": "The objectives of the Financial System Mediator's activities are:",
+    "goals": {
+      "g1": "protecting the rights and interests of consumers in the financial sector,",
+      "g2": "prompt, effective, and free review of consumer claims,",
+      "g3": "increasing public trust in the financial system."
+    },
+    "officeTitle": "Office of the Financial System Mediator:",
+    "office": {
+      "labels": {
+        "chiefMediator": "Chief Financial System Mediator, Head of Office:",
+        "mediator": "Mediator:",
+        "address": "Address:",
+        "phone": "Tel.:",
+        "fax": "Fax:",
+        "email": "Email:",
+        "website": "Official website:"
+      },
+      "chiefMediatorValue": "Vazgen Mnatsakanyan",
+      "mediatorValue": "Piruz Sargsyan",
+      "addressValue": "RA, 0010, Yerevan, 15 M. Khorenatsi St., Elite Plaza Business Center, 7th floor",
+      "websiteDisplay": "www.fsm.am"
+    },
+    "workingHoursTitle": "Working hours:",
+    "workingHoursDescription": "The Office of the Financial System Mediator is open daily from 09:00 to 18:00 (lunch break: 13:00 to 14:00), except weekends and public holidays."
+  },"financialCrimePreventionPage": {
+    "breadcrumb": "Prevention of financial crimes",
+    "pageTitle": "Prevention of financial crimes",
+    "heroImageAlt": "Prevention of financial crimes",
+    "statement": {
+      "title": "Statement on the Prevention of Financial Crimes",
+      "p1": "At Evocabank, we are committed to combating all forms of financial crime, including money laundering, terrorist financing, fraud, bribery, corruption, and sanctions evasion. As a responsible financial organization, we understand our role in the global fight against financial crime and take preventive measures to protect the integrity of the financial system and strengthen client trust in the Bank.",
+      "p2": "We have adopted a comprehensive approach to preventing financial crimes, which includes the following key elements:"
+    },
+    "sections": {
+      "s1": {
+        "title": "1. Know Your Customer and Customer Due Diligence",
+        "intro": "We strictly follow established Know Your Customer (KYC) and Customer Due Diligence (CDD) practices to stay fully informed about our clients' identities, business activities, and risk levels.",
+        "subLead": "This entails the following:",
+        "items": {
+          "i1": "Collecting and verifying personal and business information from all clients, including data on sources of funds and the nature of activities,",
+          "i2": "Assessing each client's risk level on a risk-based approach, considering factors such as geographic location, client business model, and transaction execution methods,",
+          "i3": "Conducting enhanced due diligence for high-risk clients, including politically exposed persons, clients from high-risk jurisdictions, or clients with complex ownership structures."
+        }
+      },
+      "s2": {
+        "title": "2. Anti-Money Laundering measures",
+        "intro": "We are committed to strictly complying with all applicable anti-money laundering laws and regulations. Our anti-money laundering measures include the following:",
+        "items": {
+          "i1": "Ongoing transaction monitoring to detect unusual or suspicious activity,",
+          "i2": "Using modern technologies and advanced data analytics tools to identify and analyze transactions with money laundering indicators,",
+          "i3": "Maintaining and monitoring detailed records of all client transactions to identify cases with money laundering or terrorist financing indicators,",
+          "i4": "Reporting suspicious transactions to relevant regulatory authorities in accordance with local and international regulatory requirements."
+        }
+      },
+      "s3": {
+        "title": "3. Countering the Financing of Terrorism",
+        "intro": "We strictly comply with all counter-terrorist financing regulations, including:",
+        "items": {
+          "i1": "Ensuring that no service or product is offered to individuals or legal entities linked to terrorist organizations or such activities,",
+          "i2": "Periodic screening of clients to identify matches with terrorist lists, UN sanctions lists, or lists of other relevant authorities,",
+          "i3": "Applying a risk-based approach to monitor transactions and identify potential terrorist financing cases."
+        }
+      },
+      "s4": {
+        "title": "4. Sanctions evasion prevention",
+        "intro": "Evocabank is committed to ensuring full compliance with all sanctions rules and regulations, including those enforced by:",
+        "bodies": {
+          "b1": "The United Nations Security Council,",
+          "b2": "The Office of Foreign Assets Control (OFAC) of the U.S. Department of the Treasury,",
+          "b3": "The Bureau of Industry and Security of the U.S. Department of Commerce,",
+          "b4": "The European Commission,",
+          "b5": "His Majesty's Treasury of the United Kingdom."
+        },
+        "subLead": "This includes:",
+        "measures": {
+          "m1": "Screening all clients, transactions, and business relationships to identify matches with the above sanctions lists, sanctioned individuals, legal entities, and countries,",
+          "m2": "Preventing transactions or services related to sanctions evasion and prohibiting transactions with individuals or legal entities included on sanctions lists,",
+          "m3": "Periodically updating our systems to reflect the latest changes to sanctions lists, as well as real-time screening of all transactions,",
+          "m4": "Conducting enhanced due diligence on transactions involving high-risk jurisdictions and legal entities or individuals with sanctions evasion indicators."
+        }
+      },
+      "s5": {
+        "title": "5. Fraud prevention",
+        "intro": "To protect our clients from fraud, the Bank implements a range of preventive measures, including:",
+        "items": {
+          "i1": "Real-time fraud monitoring: our systems continuously monitor transaction data to detect signs of fraud. Upon detecting suspicious behavior, transactions are flagged or temporarily suspended for further review,",
+          "i2": "Client education: we proactively inform and educate our clients about common fraud practices, such as phishing and credential harvesting, providing guidelines on how to identify and report suspicious activity,",
+          "i3": "Multi-factor authentication (MFA): we require identity verification across multiple communication channels (e.g., email, SMS, facial or fingerprint biometric recognition) before allowing clients to access their accounts or complete sensitive transactions,",
+          "i4": "3D Secure technology: we have integrated 3D Secure technology for online payments, adding an additional authentication layer. This ensures client identity verification during payment processing, reducing the likelihood of unauthorized transactions."
+        }
+      },
+      "s6": {
+        "title": "6. Training and awareness",
+        "intro": "We ensure continuous training for all employees in the prevention of financial crimes, including:",
+        "items": {
+          "i1": "Periodic updates on the latest financial crime trends, typologies, and emerging risks,",
+          "i2": "In-depth training on legal and regulatory requirements related to anti-money laundering, countering the financing of terrorism, and financial crime prevention,",
+          "i3": "Encouraging employees to identify and report suspicious activity or transactions."
+        }
+      },
+      "s7": {
+        "title": "7. Internal control system and risk management",
+        "intro": "To reduce financial risks, we have implemented an enhanced internal control system that entails:",
+        "items": {
+          "i1": "Conducting periodic reviews and analyses to ensure compliance with internal regulations and regulatory requirements,",
+          "i2": "Enforcing a zero-tolerance policy toward financial crimes in accordance with clear guidelines for reporting, analysis, and risk mitigation."
+        }
+      },
+      "s8": {
+        "title": "8. Cooperation with regulatory authorities",
+        "intro": "We cooperate closely with national regulatory and law enforcement authorities to stay ahead of evolving threats. Our cooperation includes:",
+        "items": {
+          "i1": "Sharing information and confidential data regarding financial crime risks and suspicious activity with regulatory bodies and agencies in accordance with legal requirements,",
+          "i2": "Responding promptly to information requests from law enforcement and regulatory authorities in accordance with legal requirements."
+        }
+      },
+      "s9": {
+        "title": "9. Compliance with global standards",
+        "intro": "We are committed to meeting global standards in combating financial crimes. This entails complying with:",
+        "items": {
+          "i1": "Recommendations and guidelines of the Financial Action Task Force (FATF),",
+          "i2": "Local and international financial regulations and laws on anti-money laundering and countering the financing of terrorism,",
+          "i3": "Industry best practices adopted by organizations such as the Wolfsberg Group."
+        }
+      },
+      "s10": {
+        "title": "10. Client responsibility",
+        "p1": "We encourage our clients to stay vigilant and report any suspicious activity, unauthorized transactions, or potential fraud. All alerts received from our clients are treated as high-priority threats and escalated to our fraud prevention team for further analysis.",
+        "p2": "If you notice any suspicious or fraudulent transaction on your account, please contact us at <ifmEmail>ifm@evoca.am</ifmEmail>. We are ready to assist you and ensure the security of your financial transactions."
+      }
+    },
+    "contactSection": {
+      "title": "Contact us",
+      "p1": "For questions related to the prevention of financial crimes, please contact us at <ifmEmail>ifm@evoca.am</ifmEmail>.",
+      "p2": "At Evocabank, we believe that preventing financial crimes is essential to maintaining the trust and reliability of our clients and the entire financial system. We continuously strive to improve our policies, systems, and competencies to keep pace with a rapidly changing financial environment."
+    },
+    "documentsSection": {
+      "intro": "Below you can find Evocabank's documents on the prevention of financial crimes:",
+      "links": {
+        "policy": "Financial Crime Prevention Policy",
+        "wolfsberg": "Wolfsberg Questionnaire"
+      }
+    }
+  },"cardholderLinksPage": {
+    "breadcrumb": "Links for Bank cardholders",
+    "pageTitle": "Links for Bank cardholders",
+    "documentsTitle": "Documents",
+    "downloadPdf": "Download PDF",
+    "documents": {
+      "complaintGuide": "What to do if you have a complaint (01.09.2026)",
+      "generalBankingTerms": "Terms of provision of general banking services 16.05.2025"
+    }
+  },"footerPahatuperPage": {
+    "breadcrumb": "Safe Deposit Boxes",
+    "title": "Safe Deposit Boxes",
+    "p1": "We offer resident and non-resident individuals a reliable and secure way to store valuables: fireproof safe deposit boxes.",
+    "p2": "The contents of the safe deposit boxes are your secret alone. You can store any item of value to you (money, securities, precious metals and stones, jewelry, works of art, photo and video tapes, magnetic media, etc.).",
+    "p3": "The safe deposit boxes are located in a dedicated area under 24-hour surveillance. They are equipped with security systems meeting international standards and protected against mechanical and chemical factors. During each visit, you may stay in the dedicated safe deposit area for up to 15 minutes.",
+    "p4Sizes": "We offer safe deposit boxes in 3 sizes: small, medium, large.",
+    "p5Keys": "The boxes are locked with 2 keys, one of which is provided to you and the other is kept with us (the box can only be opened by using both keys simultaneously). You are required to return your copy of the key at the end of the safe deposit box lease agreement term.",
+    "p6Contract": "Safe deposit boxes are rented under an individual agreement for your preferred rental period. The rental price depends on the box size and period according to our tariffs.",
+    "p7Over12Months": "For rental periods longer than 12 months, safe deposit box tariffs are set on a contractual basis.",
+    "p8ServiceHours": "Safe deposit boxes can only be accessed during our service days and hours.",
+    "residentTableTitle": "Fireproof Safe Deposit Box Rental Tariffs",
+    "foreignTableTitle": "Fireproof Safe Deposit Box Rental for Foreign Citizens",
+    "table": {
+      "periodAndSize": "Period / Box Size",
+      "small": "small",
+      "medium": "medium",
+      "large": "large"
+    },
+    "periods": {
+      "days14": "14 days",
+      "month1": "1 month",
+      "months3": "3 months",
+      "months6": "6 months",
+      "months12": "12 months",
+      "longTerm": "Long-term"
+    },
+    "common": {
+      "contractual": "contractual"
+    },
+    "rates": {
+      "resident": {
+        "days14": {
+          "small": "5,000 AMD",
+          "medium": "7,000 AMD",
+          "large": "10,000 AMD"
+        },
+        "month1": {
+          "small": "7,000 AMD",
+          "medium": "10,000 AMD",
+          "large": "12,000 AMD"
+        },
+        "months3": {
+          "small": "10,000 AMD",
+          "medium": "15,000 AMD",
+          "large": "20,000 AMD"
+        },
+        "months6": {
+          "small": "15,000 AMD",
+          "medium": "20,000 AMD",
+          "large": "25,000 AMD"
+        },
+        "months12": {
+          "small": "30,000 AMD",
+          "medium": "40,000 AMD",
+          "large": "50,000 AMD"
+        }
+      },
+      "foreign": {
+        "days14": {
+          "small": "25,000 AMD",
+          "medium": "35,000 AMD",
+          "large": "50,000 AMD"
+        },
+        "month1": {
+          "small": "35,000 AMD",
+          "medium": "50,000 AMD",
+          "large": "60,000 AMD"
+        },
+        "months3": {
+          "small": "50,000 AMD",
+          "medium": "75,000 AMD",
+          "large": "100,000 AMD"
+        },
+        "months6": {
+          "small": "75,000 AMD",
+          "medium": "100,000 AMD",
+          "large": "125,000 AMD"
+        },
+        "months12": {
+          "small": "100,000 AMD",
+          "medium": "125,000 AMD",
+          "large": "150,000 AMD"
+        }
+      }
+    },
+    "extraFees": {
+      "keyLossOrDamage": {
+        "label": "Loss or damage of box key",
+        "value": "20,000 AMD"
+      },
+      "boxDamage": {
+        "label": "Damage to box",
+        "value": "Triple the amount of damage caused"
+      },
+      "unreturnedKey": {
+        "label": "Failure to return key upon contract expiration",
+        "value": "1,000 AMD for each overdue day"
+      },
+      "otherAreaStorage": {
+        "label": "Fee for storing items in another area of the Bank",
+        "value": "1,000 AMD for each day accepted for storage"
+      }
+    },
+    "noteLabel": "Note:",
+    "noteText": "Fees are inclusive of VAT."
+  },"footerHarcerPage": {
+    "breadcrumb": "Frequently Asked Questions",
+    "pageTitle": "Frequently Asked Questions",
+    "categoryTitle": "Bonds",
+    "faqs": {
+      "q1": {
+        "question": "What is a bond?",
+        "answer": "A bond (from Latin obligatio — obligation) is a debt security certifying the holder's right to receive from the issuer at the specified maturity date the nominal value of the bond, as well as interest."
+      },
+      "q2": {
+        "question": "What happens if I need the money invested in bonds before the maturity date?",
+        "answer": "Bonds issued by Evocabank are listed on the Armenia Securities Exchange, and you can buy or sell them at any time."
+      },
+      "q3": {
+        "question": "Why should I buy bonds instead of placing a deposit?",
+        "answer": "Buying bonds is even more advantageous and convenient. Bonds have several advantages:\n• Income earned from bonds is exempt from income tax and non-resident profit tax.\n• When selling bonds, you retain the interest accrued up to that point."
+      },
+      "q4": {
+        "question": "My deposits are guaranteed by the Deposit Guarantee Fund, what about bonds?",
+        "answer": "Bonds are also guaranteed.\nUnder the RA Law 'On Guaranteeing Compensation of Bank Deposits of Individuals', funds attracted through nominal bonds issued by the Bank are considered guaranteed bank deposits and are guaranteed by the 'Deposit Guarantee Fund'."
+      },
+      "q5": {
+        "question": "How can I buy Evocabank bonds?",
+        "answer": "To buy bonds, you need to:\nVisit any branch of the Bank, fill out the bond acquisition application-order, transfer the funds to a special account, or use the online option from anywhere in the world, at any time of day."
+      },
+      "q6": {
+        "question": "Can I take a loan secured by bonds if needed?",
+        "answer": "Yes, you can.\nJust like with a deposit, with bonds you can also take a short-term loan secured by the bonds.\nThe loan is granted for a maximum term up to the bond's maturity date at the bond's coupon interest rate +2%, i.e., in AMD at 12%, and in USD at 7.5% annual nominal interest rate."
+      },
+      "q7": {
+        "question": "What is a stock?",
+        "answer": "A stock is a security representing an ownership share in a company. When buying a stock, an investor becomes a partial owner of that company and can earn profit from stock price appreciation or dividends paid by the company. Stock prices can fluctuate depending on market demand, company performance, and economic conditions."
+      },
+      "q8": {
+        "question": "What is an ETF?",
+        "answer": "An ETF (Exchange Traded Fund) is an investment fund that is bought and sold on an exchange like a regular stock. It typically combines multiple assets into a single instrument, such as stocks, bonds, or an entire index."
+      },
+      "q9": {
+        "question": "What is the difference between stocks, bonds, and ETFs?",
+        "answer": "A stock is tied to a single company and generally has higher return potential, as well as higher risk potential.\nA bond is typically a more stable instrument and can provide predictable interest income.\nAn ETF allows you to invest in multiple assets at once through a single instrument, which often helps diversify risk."
+      },
+      "q10": {
+        "question": "Can I open a brokerage account without visiting a branch?",
+        "answer": "Yes, of course.\nYou need to log in to the EvocaTOUCH app, select 'Brokerage Account' in the 'Accounts' section, and register completely online in just a few steps."
+      },
+      "q11": {
+        "question": "Which markets and instruments does EvocaINVEST provide access to?",
+        "answer": "Access is provided to US, European, and Asian stock exchanges, where stocks, bonds, Eurobonds, and ETFs are available."
+      },
+      "q12": {
+        "question": "Can I hold different types of securities at the same time?",
+        "answer": "Yes. Many investors do just that: they combine stocks, bonds, and ETFs in their portfolio to balance risk and potential return."
+      },
+      "q13": {
+        "question": "How do I find and buy a specific security?",
+        "answer": "Enter the company name or ticker in the search field of EvocaINVEST's Trade section, select the security, and place a buy order from the same screen."
+      },
+      "q14": {
+        "question": "What is the difference between limit and market orders?",
+        "answer": "A limit order is executed only at your specified price or better. This helps control the execution price, but the order may not be filled if that price is not available on the market.\nA market order is executed at the best available price on the market at that moment. It usually executes faster, but the final price may differ from what you expect, especially during high market volatility."
+      },
+      "q15": {
+        "question": "What is a ticker?",
+        "answer": "It is a short, multi-letter symbol for a security on an exchange. For example, Apple's ticker is AAPL, and Google's is GOOGL."
+      },
+      "q16": {
+        "question": "What is a dividend?",
+        "answer": "A dividend is a portion of a company's profit paid to shareholders. Not all stocks pay dividends, and payouts depend on the company's policy."
+      },
+      "q17": {
+        "question": "Can I place orders outside exchange trading hours?",
+        "answer": "Yes. EvocaINVEST accepts orders 24/7. Orders placed outside exchange hours are queued and executed automatically when the exchange opens."
+      },
+      "q18": {
+        "question": "Why is diversification important?",
+        "answer": "Diversification means spreading your investments across different instruments, sectors, or markets so that a price drop in one asset has as little impact as possible on the overall portfolio."
+      },
+      "q19": {
+        "question": "Can I sell a security at any time?",
+        "answer": "You can place a sell order at any time. If the market is open and there is a matching offer, the order can be executed immediately or according to your order terms."
+      },
+      "q20": {
+        "question": "In what currencies can I invest?",
+        "answer": "That depends on the selected market and instrument. Different securities can trade in different currencies, such as AMD, USD, or EUR."
+      },
+      "q21": {
+        "question": "What risks does investing carry?",
+        "answer": "Security prices can rise or fall depending on market conditions. Before investing, it is important to understand that you can not only earn a profit, but sometimes also incur a loss."
+      }
+    }
+  },"footerEvocaPage": {
+    "breadcrumb": "EvocaONLINE",
+    "pageTitle": "EvocaONLINE",
+    "overview": {
+      "title": "Description and Capabilities",
+      "intro": "EvocaOnline is an internet-banking system for remote management of bank accounts, through which you can remotely manage your bank accounts. You can use EvocaOnline via the corresponding link on our website. Through the system, you can:",
+      "viewTitle": "View various information:",
+      "viewItems": {
+        "i1": "bank account balances and operations,",
+        "i2": "statements of accounts, payment cards, loans, and deposits,",
+        "i3": "online balances of payment cards,",
+        "i4": "full information on loans and repayment schedules,",
+        "i5": "full information on deposits,",
+        "i6": "foreign exchange rates."
+      },
+      "transactionsTitle": "Perform transactions:",
+      "transactionItems": {
+        "t1": "transfers internationally and within Armenia (including batch transfers),",
+        "t2": "currency exchanges,",
+        "t3": "loan repayments,",
+        "t4": "opening and replenishing deposits,",
+        "t5": "utility payments (including batch payments),",
+        "t6": "budget transfers,",
+        "t7": "property tax payments,",
+        "t8": "cash withdrawals,",
+        "t9": "cancellation of documents."
+      },
+      "additionalTitle": "As well as:",
+      "additionalItems": {
+        "a1": "send and receive free-format messages with attached files (MS Word, Excel, etc.),",
+        "a2": "import data from an XML-formatted file,",
+        "a3": "create document templates."
+      }
+    },
+    "attention": {
+      "title": "Attention:",
+      "items": {
+        "n1": "When performing transactions through the EvocaOnline application, a favorable discount system for applying fees is in effect.",
+        "n2": "Learn about our Evoca Online deposit type, under which higher interest rates apply (compared to other deposit types offered by us)."
+      },
+      "termsPrefix": "Our contractual relations with you are governed by the ",
+      "termsBold": "TERMS AND CONDITIONS FOR THE PROVISION OF COMPREHENSIVE BANKING SERVICES",
+      "termsSuffix": ", which is a public offer (oferta) and is deemed accepted by you from the moment you submit a duly completed and authenticated application/request to use banking services in person or through remote systems. You can review the Terms and Conditions for the Provision of Comprehensive Banking Services here."
+    },
+    "essentialInfo": {
+      "title": "ESSENTIAL INFORMATION",
+      "security": {
+        "title": "Security",
+        "paragraphs": {
+          "p1": "To make the system even more secure, we offer users of our EvocaOnline system the Vasco Token Digipass GO-6 device.",
+          "p2": "The Vasco Token Digipass GO-6 security device is our property, which we provide to you to generate appropriate security passcodes for accessing the EvocaOnline system.",
+          "p3": "Secure Socket Layer (SSL) technology is used for data encryption."
+        }
+      },
+      "activation": {
+        "title": "Activation Procedure",
+        "paragraphs": {
+          "p1": "We provide the application to our clients with 'View Only' or 'View and Transact' functionality.",
+          "p2": "Upon concluding any agreement for the provision of banking services between us and you (opening accounts, granting loans, attracting deposits, etc.), the application is activated automatically with 'View Only' functionality. Credentials for accessing the systems (Login, Password) are available in the service provision agreements. The agreements also include a QR code link to download the application from the App Store or Play Store.",
+          "p3": "If desired, you can activate the application with 'View and Transact' functionality.",
+          "p4": "If you already use our services, you can contact us and activate the application with 'View Only' or 'View and Transact' functionality."
+        }
+      }
+    }
+  },"dibraryPage": {
+    "breadcrumb": "Dibrary",
+    "title": "Dibrary - Digital Library",
+    "heroDesc": "At Evocabank's new and ultra-modern Tumanyan branch at 15 Tumanyan Street, in addition to standard banking services, Dibrary – digital library will also operate.",
+    "brandTag": "#dibrary",
+    "p1": ", you can freely access electronic business resources: e-Duke Journals Scholarly Collection, ASTM Compass, Edward Elgar Publishing Journals, Mathematical Sciences Publishers Journals, Royal Society Journals Collection, SAGE Premier, and more...",
+    "p2": "'s books, articles, and publications will be continuously expanded to include restricted paid resources from the world's top universities. In addition to electronic materials, at #dibrary you can also find classic books as well as modern business literature bestsellers, which can be read on site or, if desired, taken home.",
+    "p3": " was supported in its launch by DLAA — the Digital Library Association of Armenia, Avetik Isahakyan Library, and American Corner Yerevan. Thanks to their support, at #dibrary you can freely access materials from publishers whose membership is quite expensive and inaccessible to many.",
+    "partnersTitle": "Partner Libraries and Platforms"
+  },"bukletnerPage": {
+    "breadcrumb": "Booklets",
+    "pageTitle": "Booklets",
+    "pdfLabel": "PDF",
+    "items": {
+      "parkingLoan": "Parking Space Acquisition Loan",
+      "carLoan": "Car Acquisition Loan",
+      "propertySecuredLoans": "Loans Secured by Immovable and Movable Property",
+      "mortgageLoans": "Mortgage Loans",
+      "businessLoans": "Business Loans",
+      "goldSecuredLoans": "Gold-Secured Loans",
+      "safeDepositBoxes": "Safe Deposit Boxes",
+      "factoring": "Factoring"
+    }
+  },"kapPage": {
+    "breadcrumb": "Contact Us",
+    "pageTitle": "Contact Us",
+    "info": {
+      "addressLabel": "Address",
+      "addressValue": "44/2 Hanrapetutyan Str., 0010 Yerevan, RA",
+      "phoneLabel": "Phone",
+      "phoneValue": "+374 10 605555,\n84-44",
+      "emailLabel": "Email",
+      "emailValue": "hello@evoca.am",
+      "swiftLabel": "SWIFT",
+      "swiftValue": "PRML AM 22",
+      "workHoursLabel": "Working Hours",
+      "workHoursValue": "9:00 - 18:00",
+      "serviceHoursLabel": "Customer Service Hours",
+      "serviceHoursValue": "9:30 - 17:00"
+    },
+    "intro": {
+      "description": "We would love to hear your thoughts, suggestions, concerns, or questions regarding any issue so we can improve our services.",
+      "fillPrompt": "To send a message, please fill in the fields below:"
+    },
+    "form": {
+      "personTypeLabel": "You are a",
+      "individual": "Individual",
+      "legalEntity": "Legal Entity",
+      "contactTypeLabel": "Type of feedback *",
+      "gratitude": "Express gratitude",
+      "suggestion": "Submit a suggestion",
+      "nameLabel": "First Name *",
+      "namePlaceholder": "Enter your first name",
+      "surnameLabel": "Last Name *",
+      "surnamePlaceholder": "Enter your last name",
+      "phoneLabel": "Phone *",
+      "phonePrefix": "+374",
+      "phonePlaceholder": "XX XXXXXX",
+      "emailLabel": "Email *",
+      "emailPlaceholder": "example@mail.com",
+      "messageLabel": "Message *",
+      "messagePlaceholder": "Write your message...",
+      "attachLabel": "Attach a document",
+      "attachHint": "Attach file / Upload file",
+      "captchaLabel": "Verification code *",
+      "captchaAlt": "Captcha",
+      "captchaPlaceholder": "Enter the code",
+      "submitBtn": "Send",
+      "submittedAlert": "Your message has been sent."
+    }
+  },"kayqiqartezPage": {
+    "breadcrumb": "Sitemap",
+    "pageTitle": "Sitemap",
+    "individual": {
+      "header": "Individual",
+      "loans": {
+        "title": "Loans",
+        "items": {
+          "loansMain": "Loans",
+          "creditHistory": "Credit History and Score",
+          "importantInfo": "Important Information"
+        }
+      },
+      "cards": {
+        "title": "Cards",
+        "items": {
+          "cardsMain": "Cards",
+          "cardIssuance": "Card Issuance and Servicing",
+          "socialCards": "Social Security Payment Cards",
+          "evocaBenefits": "Evoca Benefits"
+        }
+      },
+      "deposits": {
+        "title": "Deposits",
+        "items": {
+          "depositsMain": "Deposits",
+          "importantInfo": "Important Information"
+        }
+      },
+      "accounts": {
+        "title": "Accounts",
+        "items": {
+          "savingsAccount": "Evoca Savings Account",
+          "accountOpening": "Account Opening and Servicing",
+          "metalAccounts": "Unallocated Metal Accounts",
+          "nonResidentRemote": "Remote Servicing for Non-Resident Clients"
+        }
+      },
+      "transfers": {
+        "title": "Transfers",
+        "items": {
+          "moneyTransfers": "Money Transfers",
+          "paymentSystems": "Payment Systems"
+        }
+      },
+      "securities": {
+        "title": "Securities",
+        "items": {
+          "investmentServices": "Investment Services",
+          "bonds": "Bonds",
+          "cdaServices": "CDA Services",
+          "repoTransactions": "Repo/Reverse Repo Transactions",
+          "evocaInvest": "EvocaINVEST"
+        }
+      },
+      "directLinks": {
+        "evocaSalary": "EvocaSALARY",
+        "evocaTouch": "EvocaTOUCH"
+      }
+    },
+    "business": {
+      "header": "Business",
+      "loans": {
+        "title": "Loans",
+        "items": {
+          "businessLoansMain": "Business Loans"
+        }
+      },
+      "leasing": {
+        "title": "Leasing",
+        "items": {
+          "evocaLeasing": "Evoca Leasing",
+          "specialOffer": "Special Offer"
+        }
+      },
+      "accounts": {
+        "title": "Accounts",
+        "items": {
+          "accountOpening": "Account Opening and Servicing",
+          "metalAccounts": "Unallocated Metal Accounts"
+        }
+      },
+      "deposits": {
+        "title": "Deposits",
+        "items": {
+          "classicDeposit": "Classic Deposit"
+        }
+      },
+      "securitiesMarket": {
+        "title": "Securities Market",
+        "items": {
+          "investmentServices": "Investment Services",
+          "bonds": "Bonds",
+          "cdaServices": "CDA Services",
+          "repoTransactions": "Repo/Reverse Repo Transactions",
+          "evocaInvest": "EvocaINVEST"
+        }
+      },
+      "tradeFinance": {
+        "title": "Trade Finance",
+        "items": {
+          "guarantee": "Guarantee",
+          "factoringFinancing": "Factoring Financing",
+          "letterOfCredit": "Letter of Credit",
+          "collection": "Collection"
+        }
+      },
+      "digital": {
+        "title": "Digital",
+        "items": {
+          "vPosTerminal": "V-POS Terminal",
+          "posTerminal": "POS Terminal",
+          "tariffs": "Tariffs",
+          "terminalApplication": "Terminal Installation Application",
+          "mobilePos": "Evoca Mobile POS: mPOS"
+        }
+      },
+      "other": {
+        "title": "Other",
+        "items": {
+          "safeDepositBoxes": "Safe Deposit Boxes",
+          "transfers": "Transfers"
+        }
+      },
+      "instantPayments": {
+        "title": "Instant Payments",
+        "items": {
+          "instantPaymentsMain": "Instant Payments"
+        }
+      }
+    },
+    "aboutUs": {
+      "header": "About Us",
+      "items": {
+        "aboutEvoca": "About Evoca",
+        "general": "General",
+        "structure": "Structure",
+        "shareholders": "Shareholders",
+        "management": "Management",
+        "partners": "Partners",
+        "awards": "Awards",
+        "csr": "CSR",
+        "evocaGroup": "Evoca Financial Group"
+      }
+    },
+    "tariffs": {
+      "header": "Tariffs",
+      "items": {
+        "loansIndividuals": "Loans for Individuals",
+        "loansLegalEntities": "Loans for Legal Entities",
+        "commissionTariffs": "Commission Tariffs",
+        "depositTariffs": "Deposit Tariffs",
+        "archive": "Archive"
+      }
+    },
+    "reports": {
+      "header": "Reports",
+      "items": {
+        "auditOpinion": "Audit Opinion",
+        "financialReports": "Financial Reports",
+        "forInvestors": "For Investors",
+        "semiAnnualReport": "Semi-Annual Report",
+        "annualReport": "Annual Report"
+      }
+    },
+    "otherSections": {
+      "header": "Other Sections",
+      "items": {
+        "announcements": "Announcements",
+        "news": "News",
+        "blog": "Blog",
+        "career": "Career",
+        "evocaLife": "Evoca Life / Culture / Benefits",
+        "faq": "Frequently Asked Questions",
+        "howToGetHired": "How to Get Hired at Evocabank",
+        "jobsAndInternships": "Jobs and Internships",
+        "evocaBridge": "EvocaBRIDGE"
+      }
+    }
   }
 }

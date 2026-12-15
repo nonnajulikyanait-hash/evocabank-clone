@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+const getLangLabelFromCode = (code) => {
+  if (!code) return 'ENG';
+  if (code.startsWith('hy')) return 'ՀԱՅ';
+  if (code.startsWith('ru')) return 'РУС';
+  return 'ENG';
+};
+
 export default function Navbar() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -11,7 +18,9 @@ export default function Navbar() {
   const [isOnlineAppOpen, setIsOnlineAppOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState('ENG');
+  const [currentLang, setCurrentLang] = useState(() =>
+    getLangLabelFromCode(i18n.language)
+  );
 
   // Modal states
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
@@ -56,13 +65,15 @@ export default function Navbar() {
     location.pathname === '/norutyunner' ||
     location.pathname.startsWith('/bolor-norutyunner');
 
-  const isBlogPage = location.pathname === '/blog' || location.pathname.startsWith('/blog/');
+  const isBlogPage =
+    location.pathname === '/blog' || location.pathname.startsWith('/blog/');
+
+  const isEditorialPage = isNorutyunnerPage || isBlogPage;
 
   const isBusinessSection =
     !isMerMasinPage &&
     !isKarieraPage &&
-    !isNorutyunnerPage &&
-    !isBlogPage &&
+    !isEditorialPage &&
     (location.pathname.startsWith('/business') ||
       location.pathname === '/biznesvarker' ||
       location.pathname === '/leasing' ||
@@ -132,8 +143,7 @@ export default function Navbar() {
     !isBusinessSection &&
     !isMerMasinPage &&
     !isKarieraPage &&
-    !isNorutyunnerPage &&
-    !isBlogPage;
+    !isEditorialPage;
 
   return (
     <header className="w-full bg-white border-b border-gray-100 sticky top-0 z-50 font-sans">
@@ -473,7 +483,7 @@ export default function Navbar() {
               {t('navbarPage.mainNav.announcements')}
             </Link>
           </nav>
-        ) : isBusinessSection ? (
+        ) : isEditorialPage ? null : isBusinessSection ? (
           <nav className="hidden lg:flex items-center gap-7 text-[13px] font-bold text-gray-800 overflow-x-auto whitespace-nowrap">
             <Link
               to="/business-loans"

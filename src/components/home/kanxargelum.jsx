@@ -1,8 +1,23 @@
 import React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
+const SECTION_1_ITEMS_KEYS = ['i1', 'i2', 'i3'];
+const SECTION_2_ITEMS_KEYS = ['i1', 'i2', 'i3', 'i4'];
+const SECTION_3_ITEMS_KEYS = ['i1', 'i2', 'i3'];
+const SECTION_4_BODIES_KEYS = ['b1', 'b2', 'b3', 'b4', 'b5'];
+const SECTION_4_MEASURES_KEYS = ['m1', 'm2', 'm3', 'm4'];
+const SECTION_5_ITEMS_KEYS = ['i1', 'i2', 'i3', 'i4'];
+const SECTION_6_ITEMS_KEYS = ['i1', 'i2', 'i3'];
+const SECTION_7_ITEMS_KEYS = ['i1', 'i2'];
+const SECTION_8_ITEMS_KEYS = ['i1', 'i2'];
+const SECTION_9_ITEMS_KEYS = ['i1', 'i2', 'i3'];
+const DOC_LINKS_KEYS = ['policy', 'wolfsberg'];
+
 export default function Kanxargelum() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -10,224 +25,248 @@ export default function Kanxargelum() {
 
         {/* Բովանդակության գլխավոր կոնտեյներ */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 text-left">
-          
           {/* Հացի փշրանքներ (Breadcrumbs) */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span className="text-gray-700 font-medium">Ֆինանսական հանցագործությունների կանխարգելում</span>
+            <span aria-hidden="true">🏠</span>
+            <span aria-hidden="true">›</span>
+            <span className="text-gray-700 font-medium">
+              {t('financialCrimePreventionPage.breadcrumb')}
+            </span>
           </div>
 
           {/* Վերնագիր և մեծ նկար */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 leading-tight">
-              Ֆինանսական հանցագործությունների կանխարգելում
+              {t('financialCrimePreventionPage.pageTitle')}
             </h1>
             <div className="rounded-2xl overflow-hidden shadow-sm border border-gray-200">
-              <img 
-                src="https://www.evoca.am/images-cache/menu/1/17387447069114/780x585.png" 
-                alt="Ֆինանսական հանցագործությունների կանխարգելում" 
+              <img
+                src="https://www.evoca.am/images-cache/menu/1/17387447069114/780x585.png"
+                alt={t('financialCrimePreventionPage.heroImageAlt')}
                 className="w-full h-auto object-cover"
-                onError={(e) => { e.target.style.display = 'none'; }}
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
               />
             </div>
           </div>
 
           <div className="space-y-8 text-xs sm:text-sm text-gray-700 leading-relaxed">
-            
             {/* Հայտարարություն */}
             <div>
               <h2 className="text-base sm:text-lg font-bold text-neutral-900 mb-3">
-                Ֆինանսական հանցագործությունների կանխարգելման մասին հայտարարություն
+                {t('financialCrimePreventionPage.statement.title')}
               </h2>
-              <p className="space-y-3">
-                Evocabank-ում մենք պարտավորվել ենք պայքարել ֆինանսական հանցագործությունների բոլոր ձևերի դեմ, ներառյալ՝ փողերի լվացման, ահաբեկչության ֆինանսավորման, խարդախությունների, կաշառակերության, կոռուպցիայի և պատժամիջոցներից խուսափելու դեպքերը: Որպես պատասխանատու ֆինանսական կազմակերպություն՝ մենք ըմբռնումով ենք մոտենում ֆինանսական հանցագործությունների դեմ համընդհանուր պայքարում մեր դերին և ձեռնարկում ենք կանխարգելիչ միջոցներ՝ ֆինանսական համակարգի ամբողջականությունը պաշտպանելու և հաճախորդների վստահությունը Բանկի նկատմամբ ամրապնդելու համար:
-              </p>
-              <p className="mt-3">
-                Մենք ընդունել ենք ֆինանսական հանցագործությունների կանխարգելման համապարփակ մոտեցում, որը ներառում է հետևյալ առանցքային տարրերը՝
-              </p>
+              <p>{t('financialCrimePreventionPage.statement.p1')}</p>
+              <p className="mt-3">{t('financialCrimePreventionPage.statement.p2')}</p>
             </div>
 
             {/* 1. Ճանաչիր քո հաճախորդին */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                1. Ճանաչիր քո հաճախորդին և Հաճախորդի պատշաճ ուսումնասիրություն
+                {t('financialCrimePreventionPage.sections.s1.title')}
               </h3>
-              <p className="mb-2">
-                Մենք խստորեն հետևում ենք Ճանաչիր քո հաճախորդին (KYC) և Հաճախորդի պատշաճ ուսումնասիրության (CDD) ընդունված գործելակերպերին՝ նպատակ ունենալով լիովին տեղեկացված լինել մեր հաճախորդների ինքնության, բիզնես գործունեության և ռիսկի մակարդակների մասին:
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s1.intro')}</p>
+              <p className="font-semibold text-neutral-900 mb-1">
+                {t('financialCrimePreventionPage.sections.s1.subLead')}
               </p>
-              <p className="font-semibold text-neutral-900 mb-1">Սա ենթադրում է հետևյալը՝</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Բոլոր հաճախորդներից անձնական և գործարար տեղեկությունների, այդ թվում՝ ֆինանսական միջոցների աղբյուրների և գործունեության բնույթի մասին տվյալների հավաքագրում և ստուգում,</li>
-                <li>Ռիսկերի հիման վրա յուրաքանչյուր հաճախորդի ռիսկի մակարդակի գնահատում՝ հաշվի առնելով այնպիսի գործոններ, ինչպիսիք են աշխարհագրական վայրը, հաճախորդի բիզնես մոդելը և գործարքների իրականացման ձևերը,</li>
-                <li>Հավելյալ պատշաճ ուսումնասիրության իրականացում բարձր ռիսկային հաճախորդների, այդ թվում՝ քաղաքական ազդեցություն ունեցող անձանց, բարձր ռիսկային երկրներ ներկայացնող կամ սեփականության բարդ կառուցվածք ունեցող հաճախորդների համար:</li>
+                {SECTION_1_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s1.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 2. Փողերի լվացման դեմ պայքարի միջոցառումներ */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                2. Փողերի լվացման դեմ պայքարի միջոցառումներ
+                {t('financialCrimePreventionPage.sections.s2.title')}
               </h3>
-              <p className="mb-2">
-                Մենք պարտավորվել ենք խստորեն հետևել փողերի լվացման դեմ գործող բոլոր օրենքներին և կանոնակարգերին: Փողերի լվացման դեմ պայքարի մեր միջոցները ներառում են հետևյալը՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s2.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Անսովոր կամ կասկածելի գործունեության բացահայտման նպատակով՝ գործարքների շարունակական դիտանցում,</li>
-                <li>Նորագույն տեխնոլոգիաների և տվյալների վերլուծության առաջադեմ գործիքների օգտագործում՝ փողերի լվացման հատկանիշներ ունեցող գործարքների բացահայտման և վերլուծության համար,</li>
-                <li>Հաճախորդների բոլոր գործարքների մանրազնին գրանցումների պահպանում և մշտադիտարկում՝ փողերի լվացման կամ ահաբեկչության ֆինանսավորման հատկանիշներ ունեցող դեպքերի բացահայտման նպատակով,</li>
-                <li>Համապատասխան կանոնակարգող մարմիններին կասկածելի գործարքների մասին հաշվետվության ներկայացում՝ համաձայն տեղական և միջազգային նորմատիվային պահանջների:</li>
+                {SECTION_2_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s2.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 3. Ահաբեկչության ֆինանսավորման դեմ պայքար */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                3. Ահաբեկչության ֆինանսավորման դեմ պայքար
+                {t('financialCrimePreventionPage.sections.s3.title')}
               </h3>
-              <p className="mb-2">
-                Մենք խստորեն հետևում ենք ահաբեկչության ֆինանսավորման դեմ պայքարի բոլոր կանոնակարգերին, այդ թվում՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s3.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Երաշխիք, որ ոչ մի ծառայություն կամ պրոդուկտ չի առաջարկվի այն ֆիզիկական կամ իրավաբանական անձանց, որոնք կապված են ահաբեկչական կազմակերպությունների կամ նման գործողությունների հետ,</li>
-                <li>Հաճախորդների պարբերական ուսումնասիրություն՝ նպատակ ունենալով բացահայտել ահաբեկչական ցուցակների, ՄԱԿ-ի պատժամիջոցների կամ այլ համապատասխան մարմինների ցուցակների հետ համընկնման դեպքերը,</li>
-                <li>Ռիսկերի վրա հիմնված մոտեցման կիրառում՝ գործարքների դիտանցման և ահաբեկչության ֆինանսավորման հավանական դեպքերի բացահայտման նպատակով:</li>
+                {SECTION_3_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s3.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 4. Պատժամիջոցներից խուսափում */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                4. Պատժամիջոցներից խուսափում
+                {t('financialCrimePreventionPage.sections.s4.title')}
               </h3>
-              <p className="mb-2">
-                Evocabank-ը պարտավորվել է ապահովել լիարժեք համապատասխանություն պատժամիջոցների բոլոր կանոններին և կանոնակարգերին, այդ թվում՝ նրանց, որոնք ուժի մեջ են դրվել՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s4.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600 mb-3">
-                <li>Միավորված ազգերի կազմակերպության Անվտանգության խորհրդի կողմից,</li>
-                <li>ԱՄՆ-ի Գանձապետարանի Օտարերկրյա ակտիվների վերահսկման գրասենյակի (OFAC) կողմից,</li>
-                <li>ԱՄՆ-ի Առևտրի դեպարտամենտի Արդյունաբերության և անվտանգության բյուրոյի կողմից,</li>
-                <li>Եվրոպական հանձնաժողովի կողմից,</li>
-                <li>Միացյալ Թագավորության Նորին Մեծության գանձապետարանի կողմից։</li>
+                {SECTION_4_BODIES_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s4.bodies.${key}`)}
+                  </li>
+                ))}
               </ul>
-              <p className="font-semibold text-neutral-900 mb-1">Սա ներառում է՝</p>
+              <p className="font-semibold text-neutral-900 mb-1">
+                {t('financialCrimePreventionPage.sections.s4.subLead')}
+              </p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Բոլոր հաճախորդների, գործարքների և գործարար հարաբերությունների ուսումնասիրություն՝ պատժամիջոցների վերոնշյալ ցուցակների հետ համընկնումների, պատժամիջոցներին ենթակա ֆիզիկական և իրավաբանական անձանց և երկրների բացահայտման նպատակով,</li>
-                <li>Պատժամիջոցներից խուսափելու դեպքերի հետ կապված գործարքների կամ ծառայությունների կանխարգելում, ինչպես նաև պատժամիջոցների ցուցակներում ընդգրկված ֆիզիկական կամ իրավաբանական անձանց հետ գործարքների բացառում,</li>
-                <li>Մեր համակարգերի պարբերական թարմացում՝ արտացոլելով պատժամիջոցների ցուցակների վերջին փոփոխությունները, ինչպես նաև՝ իրական ժամանակում բոլոր գործարքների ուսումնասիրություն,</li>
-                <li>Բարձր ռիսկային երկրների, պատժամիջոցներից խուսափելու հատկանիշներ ունեցող իրավաբանական և ֆիզիկական անձանց գործարքների հավելյալ պատշաճ ուսումնասիրություն:</li>
+                {SECTION_4_MEASURES_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s4.measures.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 5. Խարդախությունների կանխարգելում */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                5. Խարդախությունների կանխարգելում
+                {t('financialCrimePreventionPage.sections.s5.title')}
               </h3>
-              <p className="mb-2">
-                Մեր հաճախորդներին խարդախության դեպքերից պաշտպանելու նպատակով՝ Բանկն իրականացնում է մի շարք կանխարգելիչ միջոցառումներ, այդ թվում՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s5.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Իրական ժամանակում խարդախությունների դիտանցում. մեր համակարգերը շարունակաբար հետևում են գործարքների տվյալներին՝ բացահայտելու խարդախության նախանշանները: Կասկածելի վարքագծի բացահայտման դեպքում՝ գործարքները առանձնացվում են կամ ժամանակավորապես կասեցվում՝ լրացուցիչ ուսումնասիրության համար,</li>
-                <li>Հաճախորդներին կրթում. մենք նախապես իրազեկում և կրթում ենք մեր հաճախորդներին խարդախությունների, օրինակ՝ ֆիշինգի ու նույնականացման տվյալների հափշտակման ընդհանուր գործելակերպերի վերաբերյալ ուղենիշներ տրամադրելով՝ ինչպես բացահայտել և հայտնել կասկածելի գործունեության մասին,</li>
-                <li>Բազմագործոն հավաստագրում (MFA). մենք պահանջում ենք հաճախորդների ինքնության ստուգում կապի բազմաթիվ ուղիներով (օր.՝ էլ-փոստ, կարճ հաղորդագրություն, դեմքի կամ մատնահետքի կենսաչափական ճանաչում)՝ նախքան հաճախորդներին թույլ կտրվի մուտք գործել իրենց հաշիվներ կամ նախքան նրանք կավարտեն գաղտնի գործարքները,</li>
-                <li>3D Secure տեխնոլոգիա. մենք ինտեգրել ենք 3D Secure տեխնոլոգիան օնլայն վճարումների ժամանակ՝ ավելացնելով հավաստագրման լրացուցիչ փուլ: Սրանով վճարման գործընթացում ապահովվում է հաճախորդների ինքնության ստուգումը՝ նվազեցնելով չարտոնված գործարքների հավանականությունը։</li>
+                {SECTION_5_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s5.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 6. Ուսուցում և իրազեկում */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                6. Ուսուցում և իրազեկում
+                {t('financialCrimePreventionPage.sections.s6.title')}
               </h3>
-              <p className="mb-2">
-                Մենք ապահովում ենք ֆինանսական հանցագործությունների կանխարգելման ոլորտում բոլոր աշխատակիցների շարունակական ուսուցումը, ներառելով՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s6.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Ֆինանսական հանցագործությունների վերջին միտումների, տիպաբանության և առաջացող ռիսկերի պարբերական թարմացումները,</li>
-                <li>Փողերի լվացման, ահաբեկչության ֆինանսավորման դեմ պայքարին և ֆինանսական հանցագործությունների կանխարգելմանն առնչվող իրավական և նորմատիվային պահանջների խորացված ուսուցումը,</li>
-                <li>Կասկածելի գործունեության կամ գործարքների բացահայտման և դրանց մասին զեկուցման համար աշխատակիցներին խրախուսումը:</li>
+                {SECTION_6_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s6.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 7. Ներքին հսկողության համակարգ և ռիսկերի կառավարում */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                7. Ներքին հսկողության համակարգ և ռիսկերի կառավարում
+                {t('financialCrimePreventionPage.sections.s7.title')}
               </h3>
-              <p className="mb-2">
-                Ֆինանսական ռիսկերի նվազեցման նպատակով՝ մենք ներդրել ենք ներքին հսկողության ուժեղացված համակարգ, որը ենթադրում է՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s7.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Պարբերական ստուգումների և վերլուծությունների իրականացում՝ ներքին կանոնակարգերին և նորմատիվային պահանջներին համապատասխանության ապահովման նպատակով,</li>
-                <li>Ֆինանսական հանցագործությունների նկատմամբ զրոյական հանդուրժողականության քաղաքականության իրականացում՝ զեկուցման, վերլուծության և ռիսկերի մեղմացման հստակ ուղենիշներին համապատասխան:</li>
+                {SECTION_7_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s7.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 8. Կանոնակարգող մարմինների հետ համագործակցություն */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                8. Կանոնակարգող մարմինների հետ համագործակցություն
+                {t('financialCrimePreventionPage.sections.s8.title')}
               </h3>
-              <p className="mb-2">
-                Մենք սերտորեն համագործակցում ենք ազգային կանոնակարգող, իրավապահ մարմինների հետ՝ նպատակ ունենալով զարգացող սպառնալիքներից առաջ լինել: Մեր համագործակցությունը ներառում է՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s8.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Ֆինանսական հանցագործությունների հետ կապված ռիսկերի և կասկածելի գործունեության վերաբերյալ տեղեկությունների և գաղտնի տվյալների փոխանակում կանոնակարգող մարմինների և գերատեսչությունների հետ՝ օրենսդրության պահանջների համաձայն,</li>
-                <li>Օրենսդրական պահանջներին համապատասխան՝ իրավապահ և կանոնակարգող մարմինների տեղեկությունների պահանջին արագ արձագանքում:</li>
+                {SECTION_8_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s8.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 9. Գլոբալ չափորոշիչների հետ համապատասխանություն */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                9. Գլոբալ չափորոշիչների հետ համապատասխանություն
+                {t('financialCrimePreventionPage.sections.s9.title')}
               </h3>
-              <p className="mb-2">
-                Մենք պարտավորվել ենք ֆինանսական հանցագործությունների դեմ պայքարում համապատասխանել գլոբալ չափորոշիչներին: Սա ենթադրում է, որ պետք է համապատասխանել հետևյալ կետերին՝
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s9.intro')}</p>
               <ul className="list-disc pl-5 space-y-1 text-gray-600">
-                <li>Ֆինանսական միջոցառումների աշխատանքային խմբի (FATF) առաջարկություններին և ուղենիշներին,</li>
-                <li>Փողերի լվացման և ահաբեկչության ֆինանսավորման դեմ պայքարի լոկալ և միջազգային ֆինանսական կանոնակարգերին և օրենքներին,</li>
-                <li>Ոլորտի լավագույն գործելակերպերին, որոնք ընդունվել են այնպիսի կազմակերպությունների կողմից, ինչպիսին է՝ Wolfsberg Group-ը:</li>
+                {SECTION_9_ITEMS_KEYS.map((key) => (
+                  <li key={key}>
+                    {t(`financialCrimePreventionPage.sections.s9.items.${key}`)}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* 10. Հաճախորդների պատասխանատվություն */}
             <div>
               <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
-                10. Հաճախորդների պատասխանատվություն
+                {t('financialCrimePreventionPage.sections.s10.title')}
               </h3>
-              <p className="mb-2">
-                Մենք խրախուսում ենք մեր հաճախորդներին զգոն լինել և հայտնել ցանկացած կասկածելի ակտիվության, չարտոնված գործարքների կամ հավանական խարդախության դեպքերի մասին: Բոլոր նախազգուշացումները, որոնք ստացվել են մեր հաճախորդների կողմից, բարձր առաջնահերթություն ունեցող սպառնալիքներ են և փոխանցվում են խարդախությունների կանխարգելման մեր թիմին՝ հետագա վերլուծությունների իրականացման համար:
-              </p>
+              <p className="mb-2">{t('financialCrimePreventionPage.sections.s10.p1')}</p>
               <p>
-                Եթե Դուք նկատել եք Ձեր հաշվի հետ կատարված որևէ կասկածելի կամ խարդախ գործարք, խնդրում ենք կապ հաստատել մեզ հետ՝ <a href="mailto:ifm@evoca.am" className="text-[#6400dc] underline font-semibold">ifm@evoca.am</a> էլ. հասցեով: Մենք պատրաստ ենք օգնել Ձեզ և ապահովել Ձեր ֆինանսական գործարքների անվտանգությունը:
+                <Trans
+                  i18nKey="financialCrimePreventionPage.sections.s10.p2"
+                  components={{
+                    ifmEmail: (
+                      <a
+                        href="mailto:ifm@evoca.am"
+                        className="text-[#6400dc] underline font-semibold"
+                      />
+                    ),
+                  }}
+                />
               </p>
             </div>
 
             {/* Կապ մեզ հետ */}
             <div className="pt-2">
-              <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">Կապ մեզ հետ</h3>
+              <h3 className="font-bold text-neutral-900 text-sm sm:text-base mb-2">
+                {t('financialCrimePreventionPage.contactSection.title')}
+              </h3>
               <p className="mb-3">
-                Ֆինանսական հանցագործությունների կանխարգելման հետ կապված հարցերի համար՝ խնդրում ենք դիմել մեզ՝ <a href="mailto:ifm@evoca.am" className="text-[#6400dc] underline font-semibold">ifm@evoca.am</a> հասցեով։
+                <Trans
+                  i18nKey="financialCrimePreventionPage.contactSection.p1"
+                  components={{
+                    ifmEmail: (
+                      <a
+                        href="mailto:ifm@evoca.am"
+                        className="text-[#6400dc] underline font-semibold"
+                      />
+                    ),
+                  }}
+                />
               </p>
-              <p>
-                Evocabank-ում մենք հավատում ենք, որ ֆինանսական հանցագործությունների կանխարգելումը կարևոր է մեր հաճախորդների և ողջ ֆինանսական համակարգի վստահությունն ու հուսալիությունը պահպանելու համար։ Մենք մշտապես ձգտում ենք բարելավել մեր քաղաքականությունները, համակարգերն ու որակավորումները՝ համընթաց քայլելու արագ փոփոխվող ֆինանսական միջավայրի հետ։
-              </p>
+              <p>{t('financialCrimePreventionPage.contactSection.p2')}</p>
             </div>
 
             {/* Փաստաթղթեր */}
             <div className="pt-4 border-t border-gray-100">
               <p className="font-bold text-neutral-900 mb-3">
-                Ստորև կարող եք գտնել Evocabank-ի Ֆինանսական հանցագործությունների կանխարգելման վերաբերյալ փաստաթղթերը՝
+                {t('financialCrimePreventionPage.documentsSection.intro')}
               </p>
               <ul className="list-disc pl-5 space-y-1 text-[#6400dc] font-medium">
-                <li><a href="#" className="hover:underline">Ֆինանսական հանցագործությունների կանխարգելման քաղաքականություն</a></li>
-                <li><a href="#" className="hover:underline">Wolfsberg հարցաթերթիկ</a></li>
+                {DOC_LINKS_KEYS.map((key) => (
+                  <li key={key}>
+                    <a href="#" className="hover:underline">
+                      {t(`financialCrimePreventionPage.documentsSection.links.${key}`)}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
-
           </div>
-
         </div>
       </div>
 

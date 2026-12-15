@@ -1,36 +1,51 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
-const cardsData = [
+const CARDS_META = [
+  { id: 49, key: 'c49' },
+  { id: 2, key: 'c2' },
+  { id: 3, key: 'c3' },
+  { id: 4, key: 'c4' },
+];
+
+const DECORATIVE_SHAPES = [
   {
-    id: 49,
-    tag: 'Թվային քարտեր',
-    title: 'Evoca Digital քարտ',
-    description: 'Evoca Digital քարտն արդեն հասանելի է EvocaTOUCH հավելվածով։ Ակտիվացրու այն հիմա և ընտրիր քո սիրելի դիզայնը։',
+    src: 'https://www.evoca.am/img/shape1.png',
+    className: 'top-4 sm:top-8 left-4 sm:left-10 w-4 sm:w-6 opacity-80',
   },
   {
-    id: 2,
-    tag: 'Նվեր քարտեր',
-    title: 'Evoca Gift Card',
-    description: 'Գնիր Evoca Gift Card, և լավագույն նվերը կլինի քոնը: Քարտը հարմար է բոլոր առիթների համար:',
-    cardTitle: 'Evoca Gift Card',
+    src: 'https://www.evoca.am/img/shape6.png',
+    className: 'top-6 sm:top-12 right-10 sm:right-20 w-5 sm:w-8 opacity-80',
   },
   {
-    id: 3,
-    tag: 'Նոր հավելված',
-    title: 'EvocaTOUCH 2',
-    description: 'EvocaTOUCH-ը պարզապես բանկային հավելված չէ, վստահ ենք՝ այն քեզ համար դառնալու է ապրելակերպ։',
+    src: 'https://www.evoca.am/img/shape4.png',
+    className: 'bottom-10 sm:bottom-16 left-1/4 w-5 sm:w-7 opacity-70',
   },
   {
-    id: 4,
-    tag: 'Օնլայն վճարումներ',
-    title: 'Արագ online վճարումներ',
-    description: 'Կատարիր քո ընթացիկ վճարումները Evocabank-ի online տերմինալի միջոցով՝ պարզ և արագ: Այն հասանելի է 24/7:',
+    src: 'https://www.evoca.am/img/shape3.png',
+    className: 'top-1/2 right-4 sm:right-8 w-4 sm:w-6 opacity-80',
+  },
+  {
+    src: 'https://www.evoca.am/img/shape2.png',
+    className: 'bottom-4 sm:bottom-8 right-1/3 w-5 sm:w-8 opacity-75',
+  },
+  {
+    src: 'https://www.evoca.am/img/shape5.png',
+    className: 'bottom-2 sm:bottom-4 right-3 sm:right-5 w-6 sm:w-10 opacity-90',
   },
 ];
 
 export default function StatueSection() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+
+  const cardsData = CARDS_META.map((meta) => ({
+    ...meta,
+    tag: t(`statueSection.cards.${meta.key}.tag`),
+    title: t(`statueSection.cards.${meta.key}.title`),
+    description: t(`statueSection.cards.${meta.key}.description`),
+  }));
 
   const handleCardClick = (card) => {
     if (card.id === 49) {
@@ -39,7 +54,7 @@ export default function StatueSection() {
     } else if (card.id === 3) {
       navigate('/bolor-norutyunner', { state: { openNewsId: 50 } });
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (card.id === 2 || card.title === 'Evoca Gift Card') {
+    } else if (card.id === 2) {
       navigate('/qarter', { state: { cardTitle: 'Evoca Gift Card' } });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (card.id === 4) {
@@ -50,31 +65,30 @@ export default function StatueSection() {
 
   return (
     <section className="relative bg-[#6400dc] text-white py-8 sm:py-10 md:py-12 px-4 sm:px-6 my-6 md:my-8 rounded-[30px] sm:rounded-[45px] md:rounded-[60px] overflow-hidden max-w-[1400px] mx-auto">
-      
-      {/* Shapes (փոքր էկրանների վրա մասամբ թաքնված կամ չափսերը հարմարեցված) */}
-      <img src="https://www.evoca.am/img/shape1.png" alt="shape" className="absolute top-4 sm:top-8 left-4 sm:left-10 w-4 sm:w-6 opacity-80 pointer-events-none" />
-      <img src="https://www.evoca.am/img/shape6.png" alt="shape" className="absolute top-6 sm:top-12 right-10 sm:right-20 w-5 sm:w-8 opacity-80 pointer-events-none" />
-      <img src="https://www.evoca.am/img/shape4.png" alt="shape" className="absolute bottom-10 sm:bottom-16 left-1/4 w-5 sm:w-7 opacity-70 pointer-events-none" />
-      <img src="https://www.evoca.am/img/shape3.png" alt="shape" className="absolute top-1/2 right-4 sm:right-8 w-4 sm:w-6 opacity-80 pointer-events-none" />
-      <img src="https://www.evoca.am/img/shape2.png" alt="shape" className="absolute bottom-4 sm:bottom-8 right-1/3 w-5 sm:w-8 opacity-75 pointer-events-none" />
-      <img src="https://www.evoca.am/img/shape5.png" alt="shape" className="absolute bottom-2 sm:bottom-4 right-3 sm:right-5 w-6 sm:w-10 opacity-90 pointer-events-none" />
+      {/* Shapes */}
+      {DECORATIVE_SHAPES.map((shape, idx) => (
+        <img
+          key={idx}
+          src={shape.src}
+          alt={t('statueSection.shapeAlt')}
+          className={`absolute pointer-events-none ${shape.className}`}
+        />
+      ))}
 
       <div className="max-w-7xl mx-auto relative z-10">
-        
         <div className="text-center mb-8 md:mb-10">
           <h2 className="text-xl sm:text-2xl md:text-4xl font-black tracking-tight">
-            Լավագույնը Evocabank-ից
+            {t('statueSection.title')}
           </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
-          
           {/* Արձանիկի հատված */}
           <div className="w-full lg:w-5/12 flex justify-center relative">
             <div className="relative w-full max-w-[280px] sm:max-w-sm h-[260px] sm:h-[340px] md:h-[380px] flex items-center justify-center">
-              <img 
-                src="https://www.evoca.am/img/statue-1.png" 
-                alt="Statue" 
+              <img
+                src="https://www.evoca.am/img/statue-1.png"
+                alt={t('statueSection.statueAlt')}
                 className="max-h-full object-contain drop-shadow-2xl"
               />
             </div>
@@ -83,7 +97,7 @@ export default function StatueSection() {
           {/* Քարտերի ցանց (Grid) */}
           <div className="w-full lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {cardsData.map((card) => (
-              <div 
+              <div
                 key={card.id}
                 onClick={() => handleCardClick(card)}
                 className="bg-white text-gray-900 p-5 sm:p-6 rounded-[22px] sm:rounded-[28px] shadow-lg transition-all duration-300 hover:-translate-y-1 sm:hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between cursor-pointer hover:bg-purple-50"
@@ -102,9 +116,7 @@ export default function StatueSection() {
               </div>
             ))}
           </div>
-
         </div>
-
       </div>
     </section>
   );

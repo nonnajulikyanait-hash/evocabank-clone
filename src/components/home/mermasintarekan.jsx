@@ -27,7 +27,6 @@ export default function MermasinTarekan() {
       <div>
         <Navbar />
 
-        {/* Reports Sub-header Purple Menu */}
         <div className="bg-[#6400dc] text-white py-3 px-4 sm:px-8 shadow-inner">
           <div className="container mx-auto flex gap-6 sm:gap-8 text-xs sm:text-sm font-semibold overflow-x-auto whitespace-nowrap">
             <Link
@@ -64,7 +63,6 @@ export default function MermasinTarekan() {
         </div>
 
         <main className="max-w-6xl mx-auto px-4 py-8 md:py-12 space-y-8 md:space-y-12 text-left">
-          {/* Breadcrumbs */}
           <div className="text-xs text-gray-400 flex items-center gap-2 flex-wrap">
             <Link to="/mer-masin" className="hover:text-[#6400dc]">
               {t('aboutUsPage.breadcrumb.aboutUs')}
@@ -86,7 +84,6 @@ export default function MermasinTarekan() {
               {t('semiAnnualPage.documentsHeading')}
             </h2>
 
-            {/* Annual Reports List */}
             <div className="space-y-4">
               {annualReports.map((report) => (
                 <a
@@ -117,4 +114,4 @@ export default function MermasinTarekan() {
       <Footer />
     </div>
   );
-}S
+}

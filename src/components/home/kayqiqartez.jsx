@@ -1,11 +1,206 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 import EvocaOnlineMobile from './evocaonlinemobile';
 
+const INDIVIDUAL_GROUPS = [
+  {
+    key: 'loans',
+    titleKey: 'individual.loans.title',
+    items: [
+      { key: 'loansMain', path: '/anhatvarker' },
+      { key: 'creditHistory', path: '/credit-history-and-score' },
+      { key: 'importantInfo', path: '/important-information' },
+    ],
+  },
+  {
+    key: 'cards',
+    titleKey: 'individual.cards.title',
+    items: [
+      { key: 'cardsMain', path: '/qarter' },
+      { key: 'cardIssuance', path: '/qarter' },
+      { key: 'socialCards', path: '/qarter' },
+      { key: 'evocaBenefits', path: '/qarter' },
+    ],
+  },
+  {
+    key: 'deposits',
+    titleKey: 'individual.deposits.title',
+    items: [
+      { key: 'depositsMain', path: '/deposits' },
+      { key: 'importantInfo', path: '/deposits' },
+    ],
+  },
+  {
+    key: 'accounts',
+    titleKey: 'individual.accounts.title',
+    items: [
+      { key: 'savingsAccount', path: '/accounts' },
+      { key: 'accountOpening', path: '/accounts' },
+      { key: 'metalAccounts', path: '/accounts' },
+      { key: 'nonResidentRemote', path: '/accounts' },
+    ],
+  },
+  {
+    key: 'transfers',
+    titleKey: 'individual.transfers.title',
+    items: [
+      { key: 'moneyTransfers', path: '/transfers' },
+      { key: 'paymentSystems', path: '/transfers' },
+    ],
+  },
+  {
+    key: 'securities',
+    titleKey: 'individual.securities.title',
+    items: [
+      { key: 'investmentServices', path: '/securities' },
+      { key: 'bonds', path: '/bonds' },
+      { key: 'cdaServices', path: '/cda-services' },
+      { key: 'repoTransactions', path: '/repo-reverse-repo' },
+      { key: 'evocaInvest', path: '/evocainvest-service' },
+    ],
+  },
+];
+
+const INDIVIDUAL_DIRECT_LINKS = [
+  { key: 'evocaSalary', path: '/evocasalary' },
+  { key: 'evocaTouch', path: '/evocatouch' },
+];
+
+const BUSINESS_GROUPS = [
+  {
+    key: 'loans',
+    titleKey: 'business.loans.title',
+    items: [{ key: 'businessLoansMain', path: '/business-loans' }],
+  },
+  {
+    key: 'leasing',
+    titleKey: 'business.leasing.title',
+    items: [
+      { key: 'evocaLeasing', path: '/leasing' },
+      { key: 'specialOffer', path: '/special-offer' },
+    ],
+  },
+  {
+    key: 'accounts',
+    titleKey: 'business.accounts.title',
+    items: [
+      { key: 'accountOpening', path: '/business-accounts' },
+      { key: 'metalAccounts', path: '/business-unallocated-metal-accounts' },
+    ],
+  },
+  {
+    key: 'deposits',
+    titleKey: 'business.deposits.title',
+    items: [{ key: 'classicDeposit', path: '/business-deposits' }],
+  },
+  {
+    key: 'securitiesMarket',
+    titleKey: 'business.securitiesMarket.title',
+    items: [
+      { key: 'investmentServices', path: '/business-securities' },
+      { key: 'bonds', path: '/bonds' },
+      { key: 'cdaServices', path: '/cda-services' },
+      { key: 'repoTransactions', path: '/repo-reverse-repo' },
+      { key: 'evocaInvest', path: '/evocainvest-service' },
+    ],
+  },
+  {
+    key: 'tradeFinance',
+    titleKey: 'business.tradeFinance.title',
+    items: [
+      { key: 'guarantee', path: '/trade-finance' },
+      { key: 'factoringFinancing', path: '/factoring' },
+      { key: 'letterOfCredit', path: '/creditive' },
+      { key: 'collection', path: '/inkaso' },
+    ],
+  },
+  {
+    key: 'digital',
+    titleKey: 'business.digital.title',
+    items: [
+      { key: 'vPosTerminal', path: '/dijital' },
+      { key: 'posTerminal', path: '/terminal' },
+      { key: 'tariffs', path: '/sakagner' },
+      { key: 'terminalApplication', path: '/hayt' },
+      { key: 'mobilePos', path: '/mobilepos' },
+    ],
+  },
+  {
+    key: 'other',
+    titleKey: 'business.other.title',
+    items: [
+      { key: 'safeDepositBoxes', path: '/footerpahatuper' },
+      { key: 'transfers', path: '/aylpoxancumner' },
+    ],
+  },
+  {
+    key: 'instantPayments',
+    titleKey: 'business.instantPayments.title',
+    items: [{ key: 'instantPaymentsMain', path: '/akntartayinvcharumner' }],
+  },
+];
+
+const COLUMN3_SECTIONS = [
+  {
+    key: 'aboutUs',
+    headerKey: 'aboutUs.header',
+    items: [
+      { key: 'aboutEvoca', path: '/mer-masin' },
+      { key: 'general', path: '/mer-masin' },
+      { key: 'structure', path: '/mer-masin/karucvacq' },
+      { key: 'shareholders', path: '/mer-masin/bajneterer' },
+      { key: 'management', path: '/mer-masin/xekavarutyun' },
+      { key: 'partners', path: '/mer-masin/gortsynkerner' },
+      { key: 'awards', path: '/mer-masin/mrcanakner' },
+      { key: 'csr', path: '/mer-masin/csr' },
+      { key: 'evocaGroup', path: '/mer-masin/xumb' },
+    ],
+  },
+  {
+    key: 'tariffs',
+    headerKey: 'tariffs.header',
+    items: [
+      { key: 'loansIndividuals', path: '/sakagner' },
+      { key: 'loansLegalEntities', path: '/sakagner' },
+      { key: 'commissionTariffs', path: '/sakagner' },
+      { key: 'depositTariffs', path: '/sakagner' },
+      { key: 'archive', path: '/arxiv' },
+    ],
+  },
+  {
+    key: 'reports',
+    headerKey: 'reports.header',
+    items: [
+      { key: 'auditOpinion', path: '/hashvetvutyunner' },
+      { key: 'financialReports', path: '/finansakan' },
+      { key: 'forInvestors', path: '/nerdroxner' },
+      { key: 'semiAnnualReport', path: '/kisamyakayin' },
+      { key: 'annualReport', path: '/mermasintarekan' },
+    ],
+  },
+  {
+    key: 'otherSections',
+    headerKey: 'otherSections.header',
+    items: [
+      { key: 'announcements', path: '/haytararutyunner' },
+      { key: 'news', path: '/norutyunner' },
+      { key: 'blog', path: '/blog' },
+      { key: 'career', path: '/kariera' },
+      { key: 'evocaLife', path: '/aravelutyunner' },
+      { key: 'faq', path: '/harcer' },
+      { key: 'howToGetHired', path: '/yndunum' },
+      { key: 'jobsAndInternships', path: '/praktika' },
+      { key: 'evocaBridge', path: '/evocabridge' },
+    ],
+  },
+];
+
 export default function Kayqiqartez() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleRouteChange = (path) => {
     navigate(path);
@@ -19,229 +214,123 @@ export default function Kayqiqartez() {
 
         {/* Բովանդակության գլխավոր կոնտեյներ */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 text-left">
-          
           {/* Հացի փշրանքներ (Breadcrumbs) */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span className="text-gray-700 font-medium">Կայքի քարտեզ</span>
+            <span aria-hidden="true">🏠</span> {'> '}{' '}
+            <span className="text-gray-700 font-medium">
+              {t('kayqiqartezPage.breadcrumb')}
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-8 md:mb-10">
-            Կայքի քարտեզ
+            {t('kayqiqartezPage.pageTitle')}
           </h1>
 
           {/* Քարտեզի բովանդակություն */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 text-xs sm:text-sm">
-            
             {/* Սյուն 1: Անհատ */}
             <div className="space-y-6">
               <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Անհատ</h2>
+                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">
+                  {t('kayqiqartezPage.individual.header')}
+                </h2>
               </div>
 
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Վարկեր</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/anhatvarker')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Վարկեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/credit-history-and-score')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Վարկային պատմություն և սքոր</button></li>
-                  <li><button onClick={() => handleRouteChange('/important-information')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Կարևոր տեղեկատվություն</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Քարտեր</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/qarter')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Քարտեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/qarter')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Քարտերի տրամադրում և սպասարկում</button></li>
-                  <li><button onClick={() => handleRouteChange('/qarter')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Սոցիալական ապահովության վճարային քարտեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/qarter')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca Benefits</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Ավանդներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/deposits')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ավանդներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/deposits')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Կարևոր տեղեկատվություն</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Հաշիվներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca խնայողական հաշիվ</button></li>
-                  <li><button onClick={() => handleRouteChange('/accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Հաշիվների բացում և սպասարկում</button></li>
-                  <li><button onClick={() => handleRouteChange('/accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Առարկայազուրկ մետաղական հաշիվներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ոչ ռեզիդենտ հաճախորդների հեռավար սպասարկում</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Փոխանցումներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/transfers')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Դրամական փոխանցումներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/transfers')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Վճարային համակարգեր</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Արժեթղթեր</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/securities')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ներդրումային ծառայություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/bonds')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Պարտատոմսեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/cda-services')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">ՀԿԴ ծառայություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/repo-reverse-repo')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ռեպո/Հակադարձ Ռեպո գործարքներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/evocainvest-service')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">EvocaINVEST</button></li>
-                </ul>
-              </div>
+              {INDIVIDUAL_GROUPS.map((group) => (
+                <div key={group.key}>
+                  <h3 className="font-bold text-neutral-900 mb-2">
+                    {t(`kayqiqartezPage.${group.titleKey}`)}
+                  </h3>
+                  <ul className="space-y-1.5 text-gray-600">
+                    {group.items.map((item) => (
+                      <li key={`${group.key}-${item.key}-${item.path}`}>
+                        <button
+                          type="button"
+                          onClick={() => handleRouteChange(item.path)}
+                          className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left"
+                        >
+                          {t(
+                            `kayqiqartezPage.individual.${group.key}.items.${item.key}`
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
 
               <div className="space-y-2">
-                <button onClick={() => handleRouteChange('/evocasalary')} className="block font-bold text-neutral-900 hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">EvocaSALARY</button>
-                <button onClick={() => handleRouteChange('/evocatouch')} className="block font-bold text-neutral-900 hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">EvocaTOUCH</button>
+                {INDIVIDUAL_DIRECT_LINKS.map((link) => (
+                  <button
+                    key={link.key}
+                    type="button"
+                    onClick={() => handleRouteChange(link.path)}
+                    className="block font-bold text-neutral-900 hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left"
+                  >
+                    {t(`kayqiqartezPage.individual.directLinks.${link.key}`)}
+                  </button>
+                ))}
               </div>
             </div>
 
             {/* Սյուն 2: Բիզնես */}
             <div className="space-y-6">
               <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Բիզնես</h2>
+                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">
+                  {t('kayqiqartezPage.business.header')}
+                </h2>
               </div>
 
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Վարկեր</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/business-loans')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Բիզնես վարկեր</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Լիզինգ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/leasing')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca Leasing</button></li>
-                  <li><button onClick={() => handleRouteChange('/special-offer')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Հատուկ առաջարկ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Հաշիվներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/business-accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Հաշիվների բացում և սպասարկում</button></li>
-                  <li><button onClick={() => handleRouteChange('/business-unallocated-metal-accounts')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Առարկայազուրկ մետաղական հաշիվներ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Ավանդներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/business-deposits')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Դասական ավանդ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Արժեթղթերի շուկա</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/business-securities')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ներդրումային ծառայություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/bonds')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Պարտատոմսեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/cda-services')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">ՀԿԴ ծառայություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/repo-reverse-repo')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ռեպո/Հակադարձ ռեպո գործարքներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/evocainvest-service')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">EvocaINVEST</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Առևտրի ֆինանսավորում</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/trade-finance')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Երաշխիք</button></li>
-                  <li><button onClick={() => handleRouteChange('/factoring')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ֆակտորինգային ֆինանսավորում</button></li>
-                  <li><button onClick={() => handleRouteChange('/creditive')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ակրեդիտիվ</button></li>
-                  <li><button onClick={() => handleRouteChange('/inkaso')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ինկասո</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Դիջիթալ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/dijital')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">V-POS Տերմինալ</button></li>
-                  <li><button onClick={() => handleRouteChange('/terminal')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">POS Տերմինալ</button></li>
-                  <li><button onClick={() => handleRouteChange('/sakagner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Սակագներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/hayt')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Տերմինալի տեղադրման հայտ</button></li>
-                  <li><button onClick={() => handleRouteChange('/mobilepos')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca Mobile POS՝ mPOS</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Այլ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/footerpahatuper')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Պահատուփեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/aylpoxancumner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Փոխանցումներ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-bold text-neutral-900 mb-2">Ակնթարթային վճարումներ</h3>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/akntartayinvcharumner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ակնթարթային վճարումներ</button></li>
-                </ul>
-              </div>
+              {BUSINESS_GROUPS.map((group) => (
+                <div key={group.key}>
+                  <h3 className="font-bold text-neutral-900 mb-2">
+                    {t(`kayqiqartezPage.${group.titleKey}`)}
+                  </h3>
+                  <ul className="space-y-1.5 text-gray-600">
+                    {group.items.map((item) => (
+                      <li key={`${group.key}-${item.key}-${item.path}`}>
+                        <button
+                          type="button"
+                          onClick={() => handleRouteChange(item.path)}
+                          className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left"
+                        >
+                          {t(
+                            `kayqiqartezPage.business.${group.key}.items.${item.key}`
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             {/* Սյուն 3: Մեր մասին, Սակագներ, Հաշվետվություններ և այլն */}
             <div className="space-y-6">
-              <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Մեր մասին</h2>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/mer-masin')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca-ի մասին</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ընդհանուր</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/karucvacq')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Կառուցվածք</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/bajneterer')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Բաժնետերեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/xekavarutyun')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ղեկավարություն</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/gortsynkerner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Գործընկերներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/mrcanakner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Մրցանակներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/csr')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">CSR</button></li>
-                  <li><button onClick={() => handleRouteChange('/mer-masin/xumb')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Էվոկա ֆինանսական խումբ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Սակագներ</h2>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/sakagner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Վարկեր ֆիզիկական անձանց</button></li>
-                  <li><button onClick={() => handleRouteChange('/sakagner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Վարկեր իրավաբանական անձանց</button></li>
-                  <li><button onClick={() => handleRouteChange('/sakagner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Միջնորդավճարների սակագները</button></li>
-                  <li><button onClick={() => handleRouteChange('/sakagner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ավանդների սակագներ</button></li>
-                  <li><button onClick={() => handleRouteChange('/arxiv')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Արխիվ</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Հաշվետվություններ</h2>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/hashvetvutyunner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Աուդիտորական եզրակացություն</button></li>
-                  <li><button onClick={() => handleRouteChange('/finansakan')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ֆինանսական հաշվետվություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/nerdroxner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ներդրողների համար</button></li>
-                  <li><button onClick={() => handleRouteChange('/kisamyakayin')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Կիսամյակային հաշվետվություն</button></li>
-                  <li><button onClick={() => handleRouteChange('/mermasintarekan')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Տարեկան հաշվետվություն</button></li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">Այլ բաժիններ</h2>
-                <ul className="space-y-1.5 text-gray-600">
-                  <li><button onClick={() => handleRouteChange('/haytararutyunner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Հայտարարություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/norutyunner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Նորություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/blog')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Բլոգ</button></li>
-                  <li><button onClick={() => handleRouteChange('/kariera')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Կարիերա</button></li>
-                  <li><button onClick={() => handleRouteChange('/aravelutyunner')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Evoca Լայֆ / Մշակույթ / Առավելություններ</button></li>
-                  <li><button onClick={() => handleRouteChange('/harcer')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Հաճախ տրվող հարցեր</button></li>
-                  <li><button onClick={() => handleRouteChange('/yndunum')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Ինչպես ընդունվել աշխատանքի Evocabank-ում</button></li>
-                  <li><button onClick={() => handleRouteChange('/praktika')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">Աշխատանք և պրակտիկա</button></li>
-                  <li><button onClick={() => handleRouteChange('/evocabridge')} className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left">EvocaBRIDGE</button></li>
-                </ul>
-              </div>
-
+              {COLUMN3_SECTIONS.map((section) => (
+                <div key={section.key}>
+                  <h2 className="text-lg sm:text-xl font-black text-[#6400dc] mb-3 pb-2 border-b border-gray-200">
+                    {t(`kayqiqartezPage.${section.headerKey}`)}
+                  </h2>
+                  <ul className="space-y-1.5 text-gray-600">
+                    {section.items.map((item) => (
+                      <li key={`${section.key}-${item.key}-${item.path}`}>
+                        <button
+                          type="button"
+                          onClick={() => handleRouteChange(item.path)}
+                          className="hover:text-[#6400dc] bg-transparent border-0 cursor-pointer p-0 text-left"
+                        >
+                          {t(
+                            `kayqiqartezPage.${section.key}.items.${item.key}`
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-
           </div>
-
         </div>
 
         {/* Տեղադրված են EvocaOnlineMobile և Footer բաղադրիչները */}

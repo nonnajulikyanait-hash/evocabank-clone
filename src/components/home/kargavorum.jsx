@@ -1,8 +1,31 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../layout/navbar';
 import Footer from './footer';
 
+const LAWS_KEYS = [
+  'l1',
+  'l2',
+  'l3',
+  'l4',
+  'l5',
+  'l6',
+  'l7',
+  'l8',
+  'l9',
+  'l10',
+  'l11',
+  'l12',
+  'l13',
+  'l14',
+  'l15',
+];
+
+const CBA_ACTS_KEYS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'];
+
 export default function Kargavorum() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-800 flex flex-col justify-between">
       <div>
@@ -10,69 +33,55 @@ export default function Kargavorum() {
 
         {/* Բովանդակության գլխավոր կոնտեյներ */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12 text-left">
-          
           {/* Հացի փշրանքներ (Breadcrumbs) */}
           <div className="text-xs text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
-            <span>🏠</span> &gt; <span className="text-gray-700 font-medium">Կարգավորում</span>
+            <span aria-hidden="true">🏠</span>
+            <span aria-hidden="true">›</span>
+            <span className="text-gray-700 font-medium">
+              {t('regulationPage.breadcrumb')}
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 mb-6 md:mb-8">
-            Կարգավորում
+            {t('regulationPage.pageTitle')}
           </h1>
 
           <div className="space-y-6 text-xs sm:text-sm text-gray-700 leading-relaxed">
             <p className="font-semibold text-neutral-900 text-sm sm:text-base">
-              Բանկի կողմից ծառայությունների մատուցումը կարգավորվում է՝
+              {t('regulationPage.introLead')}
             </p>
 
             {/* ՀՀ Օրենքներով */}
             <div>
               <p className="font-bold text-neutral-900 mb-2">
-                ՀՀ Օրենքներով՝
+                {t('regulationPage.lawsTitle')}
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-gray-600">
-                <li>«Հայաստանի Հանրապետության Քաղաքացիական օրենսգիրք»</li>
-                <li>«Բանկային գաղտնիքի մասին»</li>
-                <li>«Բանկային ավանդների ներգրավման մասին»</li>
-                <li>«Վճարման հանձնարարականով միջոցների փոխանցումների մասին»</li>
-                <li>«Արժութային կարգավորման և արժութային վերահսկողության մասին»</li>
-                <li>«Արժեթղթերի շուկայի մասին»</li>
-                <li>«Ֆիզիկական անձանց բանկային ավանդների հատուցումը երաշխավորելու մասին»</li>
-                <li>«Վճարահաշվարկային համակարգերի և վճարահաշվարկային կազմակերպությունների մասին»</li>
-                <li>«Փողերի լվացման և ահաբեկչության ֆինանսավորման դեմ պայքարի մասին»</li>
-                <li>«Սպառողական կրեդիտավորման մասին»</li>
-                <li>«Բնակարանային հիփոթեքային կրեդիտավորման մասին»</li>
-                <li>«Պետական կենսաթոշակների մասին»</li>
-                <li>«Ֆինանսական համակարգի հաշտարարի մասին»</li>
-                <li>«Պետական նպաստների մասին»</li>
-                <li>«Բանկերի և բանկային գործունեության մասին»</li>
+                {LAWS_KEYS.map((key) => (
+                  <li key={key}>{t(`regulationPage.laws.${key}`)}</li>
+                ))}
               </ul>
             </div>
 
             {/* ՀՀ Կենտրոնական Բանկի նորմատիվ իրավական ակտերով */}
             <div>
               <p className="font-bold text-neutral-900 mb-2">
-                ՀՀ Կենտրոնական Բանկի նորմատիվ իրավական ակտերով՝
+                {t('regulationPage.cbaActsTitle')}
               </p>
               <ul className="list-disc pl-6 space-y-1.5 text-gray-600">
-                <li>Կանոնակարգ 8/01 «Տարեկան փաստացի տոկոսադրույքի հաշվարկման բացատրություններ և օրինակներ»</li>
-                <li>Կանոնակարգ 8/02 «Բանկային ավանդների տարեկան տոկոսային եկամտաբերության հաշվարկումը»</li>
-                <li>Կանոնակարգ 8/03 «Ֆինանսական կազմակերպությունների և ֆինանսական խմբերի կողմից տեղեկությունների հրապարակումը»</li>
-                <li>Կանոնակարգ 8/04 «Հաճախորդների բողոքների քննության գործընթացը կարգավորող ներքին իրավական ակտերին ներկայացվող նվազագույն պայմաններ և սկզբունքներ»</li>
-                <li>Կանոնակարգ 8/05 «Ֆինանսական կազմակերպությունների գործարար վարվելակերպի կանոնները»</li>
-                <li>Կանոնակարգ 9 «ՀՀ տարածքում գործող բանկերում կանխիկ դրամով կատարվող գործառնությունները»</li>
+                {CBA_ACTS_KEYS.map((key) => (
+                  <li key={key}>{t(`regulationPage.cbaActs.${key}`)}</li>
+                ))}
               </ul>
             </div>
 
             {/* Բանկի Խորհրդի կողմից հաստատված ներքին իրավական ակտերով */}
             <div>
               <p className="font-bold text-neutral-900 mb-1">
-                Բանկի Խորհրդի կողմից հաստատված ներքին իրավական ակտերով (կանոնակարգեր, կարգեր, ընթացակարգեր և այլն):
+                {t('regulationPage.boardActsNote')}
               </p>
             </div>
-
           </div>
-
         </div>
       </div>
 

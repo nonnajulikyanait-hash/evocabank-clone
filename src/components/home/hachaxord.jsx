@@ -1,62 +1,46 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
+import { useTranslation } from 'react-i18next';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 
-const reviewsData = [
-  {
-    id: 1,
-    text: "Հայաստանի իրականության մեջ բացառիկ հրաշք բանկ։ Միայն այս հնարավորությունը ընձեռելով երիտասարդ ընտանիքներին ՝ նման ցածր տոկոսով բնակարան ձեռք բերել, արժանի է մեծ հարգանքի։ Շնորհակալ ենք, որ Դուք կաք:",
-    author: "Սուսաննա Վանյան",
-    role: "Հաճախորդ"
-  },
-  {
-    id: 2,
-    text: "Գերազանց սպասարկում, ընտիր ու հավես անձնակազմ Ազատության մասնաճյուղում: Վարկային բաժնից շատ շնորհակալ եմ, վարկս ձևակերպվեց առանց ավելորդ քաշքշուկների` հեշտ, արագ, որակով:",
-    author: "Նունե Գևորգյան",
-    role: "Հաճախորդ"
-  },
-  {
-    id: 3,
-    text: "Դեպի նոր իրականություն. ահա թե ուր ենք մենք շարժվում` ամեն մի նախագիծ Evocabank-ի հետ հաջողությամբ ավարտելիս։ Ավելի քան 5 տարի համագործակցելով` կարելի է ասել, որ միասին անցել ենք մի մեծ ճանապարհ՝ լի…",
-    author: "Արամ Ազարյան",
-    role: "Հաճախորդ"
-  },
-  {
-    id: 4,
-    text: "Լավագույն նորարարական և թվային բանկ ՝ լավագույն ծառայություններով և անձնակազմով:",
-    author: "Էլեն Վարդանյան",
-    role: "Հաճախորդ"
-  },
-  {
-    id: 5,
-    text: "Բանկ, որ իր ռեբրենդինգի շքեղ միջոցառմամբ ու աշխատանքային ձևաչափով բանկային ոլորտում ամրապնդեց որակ և ճաշակ թելադրեց։ Evocabank-ն առաջին իսկ վայրկյանից ստիպեց նորովի և ժամանակակից…",
-    author: "Կամո Թովմասյան",
-    role: "KAMOBLOG մեդիա-հարթակի հիմնադիր, influencer"
-  }
+const REVIEWS_META = [
+  { id: 1, key: 'r1' },
+  { id: 2, key: 'r2' },
+  { id: 3, key: 'r3' },
+  { id: 4, key: 'r4' },
+  { id: 5, key: 'r5' },
 ];
 
 function Hachaxord() {
+  const { t } = useTranslation();
+
+  const reviewsData = REVIEWS_META.map((meta) => ({
+    ...meta,
+    text: t(`reviewsSection.items.${meta.key}.text`),
+    author: t(`reviewsSection.items.${meta.key}.author`),
+    role: t(`reviewsSection.items.${meta.key}.role`),
+  }));
+
   return (
     <section className="relative bg-white py-12 md:py-16 overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 relative">
-        
         {/* Ձախ կողմի շարժվող ձեռքի նկար */}
         <div className="absolute left-0 lg:-left-12 top-1/2 -translate-y-1/2 hidden md:block pointer-events-none animate-bounce duration-1000">
-          <img 
-            src="https://www.evoca.am/img/reviews/hand2.png" 
-            alt="Hand Left" 
+          <img
+            src="https://www.evoca.am/img/reviews/hand2.png"
+            alt={t('reviewsSection.handLeftAlt')}
             className="w-16 lg:w-20 h-auto object-contain"
           />
         </div>
 
         {/* Աջ կողմի շարժվող ձեռքի նկար */}
         <div className="absolute right-0 lg:-right-12 top-1/2 -translate-y-1/2 hidden md:block pointer-events-none animate-bounce duration-1000">
-          <img 
-            src="https://www.evoca.am/img/reviews/hand2.png" 
-            alt="Hand Right" 
+          <img
+            src="https://www.evoca.am/img/reviews/hand2.png"
+            alt={t('reviewsSection.handRightAlt')}
             className="w-16 lg:w-20 h-auto object-contain transform scale-x-[-1]"
           />
         </div>
@@ -67,7 +51,7 @@ function Hachaxord() {
             modules={[Pagination, Autoplay]}
             spaceBetween={30}
             slidesPerView={1}
-            loop={true}
+            loop
             autoplay={{ delay: 4000, disableOnInteraction: false }}
             pagination={{ clickable: true }}
             className="pb-12"
@@ -75,7 +59,6 @@ function Hachaxord() {
             {reviewsData.map((item) => (
               <SwiperSlide key={item.id}>
                 <div className="flex flex-col items-center text-center px-2 sm:px-4">
-                  
                   {/* 5 Աստղեր */}
                   <div className="flex items-center space-x-1 mb-4 text-amber-400">
                     {[...Array(5)].map((_, i) => (
@@ -91,7 +74,7 @@ function Hachaxord() {
                     <span className="absolute -left-4 sm:-left-6 -top-3 text-[#6400dc] text-2xl sm:text-3xl font-serif select-none">
                       ❝
                     </span>
-                    
+
                     <p className="text-neutral-700 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
                       {item.text}
                     </p>
@@ -111,13 +94,11 @@ function Hachaxord() {
                       {item.role}
                     </span>
                   </div>
-
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
-
       </div>
 
       {/* Custom styles for Swiper pagination dots */}
