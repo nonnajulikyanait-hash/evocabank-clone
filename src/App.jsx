@@ -207,6 +207,6 @@ function App() {
       <SupportChatWidget />
     </Router>
   );
-} 
+}
 
 export default App;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getRedirectResult, onAuthStateChanged } from 'firebase/auth';
 import {
   addDoc,
@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db, ADMIN_EMAIL, loginWithGoogle, logoutUser } from '../../services/firebase';
 import AgoraCallRoom from './agoracallroom';
+import LiveLocationMap from './livelocationmap';
 
 export default function SupportChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,20 +24,105 @@ export default function SupportChatWidget() {
   const [selectedUserUid, setSelectedUserUid] = useState('');
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
-  const [activeCall, setActiveCall] = useState(null); // { channel: string, type: 'audio' | 'video' }
+  const [activeCall, setActiveCall] = useState(null);
+
+  // Live location states
+  const [sharingLocation, setSharingLocation] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const [showMapForSelected, setShowMapForSelected] = useState(true);
+  const [ownChatDoc, setOwnChatDoc] = useState(null);
+  const watchIdRef = useRef(null);
 
   const isAdmin = useMemo(() => {
     if (!currentUser?.email || !ADMIN_EMAIL) return false;
     return currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   }, [currentUser]);
 
-  // Redirect-ից վերադառնալիս ստուգել արդյունքը / սխալը
   useEffect(() => {
     getRedirectResult(auth).catch((err) => {
       if (err) {
         setAuthError(`${err.code || 'auth/error'}: ${err.message || 'Redirect mutqi sxal'}`);
       }
     });
+  }, []);
+
+  // Մաքրել GPS watch-ը անջատվելիս կամ ելք գործելիս
+  const stopLocationWatch = async (markOffline = false) => {
+    if (watchIdRef.current !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+      watchIdRef.current = null;
+    }
+    setSharingLocation(false);
+
+    if (markOffline && currentUser && !isAdmin) {
+      try {
+        await setDoc(
+          doc(db, 'chats', currentUser.uid),
+          {
+            locationSharing: false,
+            updatedAt: serverTimestamp(),
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.error('Error disabling location:', err);
+      }
+    }
+  };
+
+  const startLocationWatch = () => {
+    setLocationError('');
+    if (!navigator.geolocation) {
+      setLocationError('Ays browser@-y geolocation chi ajakcum:');
+      return;
+    }
+    if (!currentUser) return;
+
+    setSharingLocation(true);
+
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      async (pos) => {
+        const { latitude, longitude, accuracy, heading, speed } = pos.coords;
+        try {
+          await setDoc(
+            doc(db, 'chats', currentUser.uid),
+            {
+              locationSharing: true,
+              location: {
+                lat: latitude,
+                lng: longitude,
+                accuracy: accuracy ?? null,
+                heading: heading ?? null,
+                speed: speed ?? null,
+                updatedAt: serverTimestamp(),
+              },
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error('Error updating location:', err);
+          setLocationError('Chhajoghvec pahpanel location@-@ Firestore-um:');
+        }
+      },
+      (err) => {
+        setSharingLocation(false);
+        setLocationError(`GPS sxal (${err.code}): ${err.message}`);
+      },
+      {
+        enableHighAccuracy: true,
+        maximumAge: 1000,
+        timeout: 15000,
+      }
+    );
+  };
+
+  useEffect(() => {
+    return () => {
+      if (watchIdRef.current !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchIdRef.current);
+      }
+    };
   }, []);
 
   // 1. Auth state + գրանցել օգտատիրոջ պրոֆիլը Firestore-ում
@@ -77,6 +163,8 @@ export default function SupportChatWidget() {
           console.error('Error saving user profile:', err);
         }
       } else {
+        stopLocationWatch(false);
+        setOwnChatDoc(null);
         setSelectedUserUid('');
         setMessages([]);
         setActiveCall(null);
@@ -86,6 +174,19 @@ export default function SupportChatWidget() {
     return () => unsub();
   }, []);
 
+  // Սովորական user-ի սեփական chat փաստաթուղթը (որ տեսնի իր ակտիվ location կարգավիճակը)
+  useEffect(() => {
+    if (!currentUser || isAdmin) return;
+
+    const unsub = onSnapshot(doc(db, 'chats', currentUser.uid), (snap) => {
+      if (snap.exists()) {
+        setOwnChatDoc({ id: snap.id, ...snap.data() });
+      }
+    });
+
+    return () => unsub();
+  }, [currentUser, isAdmin]);
+
   const handleGoogleLogin = async () => {
     setAuthError('');
     try {
@@ -93,6 +194,11 @@ export default function SupportChatWidget() {
     } catch (err) {
       setAuthError(`${err?.code || 'auth/error'}: ${err?.message || 'Mutq@ chstacvec'}`);
     }
+  };
+
+  const handleLogout = async () => {
+    await stopLocationWatch(true);
+    await logoutUser();
   };
 
   // 2. Admin-ի համար՝ բոլոր գրանցված օգտատերերի (չաթերի) ցանկը real-time
@@ -121,6 +227,11 @@ export default function SupportChatWidget() {
     if (!isAdmin) return null;
     return registeredUsers.find((u) => (u.userUid || u.id) === selectedUserUid) || null;
   }, [isAdmin, registeredUsers, selectedUserUid]);
+
+  const activeLocation = isAdmin ? selectedUserObj?.location : ownChatDoc?.location;
+  const isActiveLocationSharing = isAdmin
+    ? Boolean(selectedUserObj?.locationSharing)
+    : sharingLocation || Boolean(ownChatDoc?.locationSharing);
 
   // 3. Ընտրված սենյակի նամակները real-time
   useEffect(() => {
@@ -187,7 +298,7 @@ export default function SupportChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50">
       {isOpen && (
-        <div className="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[560px]">
+        <div className="mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[600px]">
           {/* Header */}
           <div className="bg-[#6400dc] text-white px-4 py-3 flex items-center justify-between">
             <div className="min-w-0">
@@ -230,7 +341,7 @@ export default function SupportChatWidget() {
                 <button
                   type="button"
                   title="Durs gal"
-                  onClick={() => logoutUser()}
+                  onClick={handleLogout}
                   className="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold cursor-pointer"
                 >
                   Exit
@@ -285,6 +396,7 @@ export default function SupportChatWidget() {
                         {registeredUsers.map((u) => {
                           const uid = u.userUid || u.id;
                           const active = selectedUserUid === uid;
+                          const hasLiveLoc = Boolean(u.locationSharing && u.location);
                           return (
                             <button
                               key={uid}
@@ -292,6 +404,7 @@ export default function SupportChatWidget() {
                               onClick={() => {
                                 setSelectedUserUid(uid);
                                 setActiveCall(null);
+                                setShowMapForSelected(true);
                               }}
                               className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-[11px] cursor-pointer transition ${
                                 active
@@ -311,7 +424,20 @@ export default function SupportChatWidget() {
                                 </span>
                               )}
                               <div className="min-w-0 flex-1">
-                                <p className="truncate">{u.userName}</p>
+                                <div className="flex items-center justify-between gap-1">
+                                  <p className="truncate">{u.userName}</p>
+                                  {hasLiveLoc && (
+                                    <span
+                                      className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                                        active
+                                          ? 'bg-emerald-400 text-emerald-950'
+                                          : 'bg-emerald-100 text-emerald-800'
+                                      }`}
+                                    >
+                                      📍 Live
+                                    </span>
+                                  )}
+                                </div>
                                 {u.lastMessage && (
                                   <p
                                     className={`text-[10px] truncate ${
@@ -330,6 +456,62 @@ export default function SupportChatWidget() {
                   </div>
                 )}
 
+                {/* User Location Controls / Admin Map Toggle */}
+                {!isAdmin ? (
+                  <div className="bg-white p-2.5 rounded-xl border border-gray-200 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold text-gray-700">
+                        {sharingLocation ? '📍 Location@-@ miacvats e (live)' : '📍 Kisvel location-ov'}
+                      </span>
+                      {!sharingLocation ? (
+                        <button
+                          type="button"
+                          onClick={startLocationWatch}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold cursor-pointer"
+                        >
+                          Miacnel GPS
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => stopLocationWatch(true)}
+                          className="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold cursor-pointer"
+                        >
+                          Anjatel
+                        </button>
+                      )}
+                    </div>
+                    {locationError && (
+                      <p className="text-[10px] text-red-600">{locationError}</p>
+                    )}
+                  </div>
+                ) : (
+                  selectedUserObj && (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-gray-700">
+                          {isActiveLocationSharing
+                            ? `📍 ${selectedUserObj.userName}-i location@-@ sharjvum e`
+                            : `📍 ${selectedUserObj.userName}-i location`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowMapForSelected((prev) => !prev)}
+                          className="px-2 py-0.5 rounded-md bg-purple-100 text-[#6400dc] text-[10px] font-bold cursor-pointer"
+                        >
+                          {showMapForSelected ? 'Taqcnel qartez@' : 'Bacel qartez@'}
+                        </button>
+                      </div>
+                      {showMapForSelected && (
+                        <LiveLocationMap
+                          location={activeLocation}
+                          userName={selectedUserObj.userName}
+                        />
+                      )}
+                    </div>
+                  )
+                )}
+
                 {/* Active Agora Call */}
                 {activeCall && (
                   <AgoraCallRoom
@@ -340,7 +522,7 @@ export default function SupportChatWidget() {
                 )}
 
                 {/* Messages */}
-                <div className="space-y-2 min-h-[160px]">
+                <div className="space-y-2 min-h-[140px]">
                   {!activeChatUserUid ? (
                     <p className="text-[11px] text-gray-400 text-center py-6">
                       Entreq ogtater cankic՝ namak grelu kam zangaharelu hamar:
