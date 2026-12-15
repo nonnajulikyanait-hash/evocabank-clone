@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
+import { getRedirectResult, onAuthStateChanged } from 'firebase/auth';
 import {
   addDoc,
   collection,
@@ -17,6 +17,7 @@ export default function SupportChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState('');
 
   const [registeredUsers, setRegisteredUsers] = useState([]);
   const [selectedUserUid, setSelectedUserUid] = useState('');
@@ -29,6 +30,15 @@ export default function SupportChatWidget() {
     return currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   }, [currentUser]);
 
+  // Redirect-ից վերադառնալիս ստուգել արդյունքը / սխալը
+  useEffect(() => {
+    getRedirectResult(auth).catch((err) => {
+      if (err) {
+        setAuthError(`${err.code || 'auth/error'}: ${err.message || 'Redirect mutqi sxal'}`);
+      }
+    });
+  }, []);
+
   // 1. Auth state + գրանցել օգտատիրոջ պրոֆիլը Firestore-ում
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
@@ -36,6 +46,7 @@ export default function SupportChatWidget() {
       setAuthLoading(false);
 
       if (user) {
+        setAuthError('');
         const displayName = user.displayName || user.email || 'User';
         const userPayload = {
           uid: user.uid,
@@ -74,6 +85,15 @@ export default function SupportChatWidget() {
 
     return () => unsub();
   }, []);
+
+  const handleGoogleLogin = async () => {
+    setAuthError('');
+    try {
+      await loginWithGoogle();
+    } catch (err) {
+      setAuthError(`${err?.code || 'auth/error'}: ${err?.message || 'Mutq@ chstacvec'}`);
+    }
+  };
 
   // 2. Admin-ի համար՝ բոլոր գրանցված օգտատերերի (չաթերի) ցանկը real-time
   useEffect(() => {
@@ -237,11 +257,16 @@ export default function SupportChatWidget() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => loginWithGoogle()}
+                  onClick={handleGoogleLogin}
                   className="w-full py-2.5 px-4 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 text-xs font-bold text-gray-800 shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>🔐</span> Sign in with Google
                 </button>
+                {authError && (
+                  <p className="text-[11px] text-red-600 bg-red-50 border border-red-200 rounded-lg p-2 break-words text-left">
+                    {authError}
+                  </p>
+                )}
               </div>
             ) : (
               <>
