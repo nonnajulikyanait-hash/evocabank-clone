@@ -9,7 +9,6 @@ import {
   runTransaction, serverTimestamp, orderBy, query, where,
 } from "firebase/firestore";
 import AgoraRTC from "agora-rtc-sdk-ng";
-import { useAuth } from "./AuthContext";
 import { db } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
