@@ -1,186 +1,272 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AgoraRTC from 'agora-rtc-sdk-ng';
 
-const AGORA_APP_ID = "YOUR_AGORA_APP_ID";
-// Ete uness token server, dreq orinak: "http://localhost:4000/api/agora-token"
-// Ete chunes (App ID-only test mode), togh datark ""
-const TOKEN_SERVER_URL = "";
+const AGORA_APP_ID = 'YOUR_AGORA_APP_ID';
+// Ete unes token server, drek orinak: "http://localhost:4000/api/agora-token"
+// Ete chunes (App ID-only testing mode), togh datark ''
+const TOKEN_SERVER_URL = '';
+
+AgoraRTC.setLogLevel(2); // 2 = warning + error
+
+async function fetchToken(channelName, uid) {
+  const res = await fetch(
+    `${TOKEN_SERVER_URL}?channel=${encodeURIComponent(channelName)}&uid=${uid}`
+  );
+  if (!res.ok) throw new Error(`Token server error (${res.status})`);
+  const data = await res.json();
+  if (!data.token) throw new Error('Token server-ic token chi stacvel');
+  return data.token;
+}
+
+// Verjin masnakci hamar patrastvac tile, video@ play e linum ref-i mijocov (aranc setTimeout)
+function RemoteTile({ user }) {
+  const boxRef = useRef(null);
+  const videoTrack = user.hasVideo ? user.videoTrack : null;
+
+  useEffect(() => {
+    if (!videoTrack || !boxRef.current) return undefined;
+    videoTrack.play(boxRef.current);
+    return () => {
+      try {
+        videoTrack.stop();
+      } catch (_) {
+        /* ignore */
+      }
+    };
+  }, [videoTrack]);
+
+  return (
+    <div className="relative bg-black rounded-xl overflow-hidden h-28 flex items-center justify-center">
+      <div ref={boxRef} className="w-full h-full" />
+      {!videoTrack && (
+        <span className="absolute text-2xl">{user.hasAudio ? '🎙️' : '👤'}</span>
+      )}
+      <span className="absolute bottom-1 left-2 text-[10px] bg-black/60 px-1.5 py-0.5 rounded">
+        User {user.uid}
+      </span>
+    </div>
+  );
+}
 
 export default function AgoraCallRoom({ channelName, callType = 'video', onLeave }) {
-  const clientRef = useRef(null);
-  const localAudioRef = useRef(null);
-  const localVideoRef = useRef(null);
-  const localPlayerId = useRef(`local-player-${Math.random().toString(36).slice(2, 8)}`);
+  const micRef = useRef(null);
+  const camRef = useRef(null);
+  const teardownRef = useRef(async () => {});
+  const localBoxRef = useRef(null);
 
   const [remoteUsers, setRemoteUsers] = useState([]);
   const [micMuted, setMicMuted] = useState(false);
   const [camOff, setCamOff] = useState(callType === 'audio');
   const [statusText, setStatusText] = useState('Miacvum enq...');
   const [errorDetail, setErrorDetail] = useState('');
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
+    let cancelled = false;
+    let micTrack = null;
+    let camTrack = null;
+    let joined = false;
 
-    const startCall = async () => {
-      setErrorDetail('');
+    setRemoteUsers([]);
+    setMicMuted(false);
+    setCamOff(callType === 'audio');
+    setErrorDetail('');
+    setAutoplayBlocked(false);
 
-      if (!AGORA_APP_ID || AGORA_APP_ID === 'YOUR_AGORA_APP_ID') {
-        if (isMounted) {
-          setStatusText('Agora App ID-n grvats che');
-          setErrorDetail('AgoraCallRoom.jsx-um AGORA_APP_ID-i poxaren dreq dzer irakan App ID-n:');
+    if (!AGORA_APP_ID || AGORA_APP_ID === 'YOUR_AGORA_APP_ID') {
+      setStatusText('Agora App ID-n grvats che');
+      setErrorDetail('AgoraCallRoom.jsx-um AGORA_APP_ID-i poxaren drek dzer irakan App ID-n:');
+      return undefined;
+    }
+    if (!channelName) {
+      setStatusText('Channel-i anun@ chka');
+      return undefined;
+    }
+
+    const client = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
+
+    // Idempotent: karelia kanchel yntacqum meky angam, mi qani angam
+    const teardown = async () => {
+      const mic = micTrack;
+      const cam = camTrack;
+      micTrack = null;
+      camTrack = null;
+      micRef.current = null;
+      camRef.current = null;
+      try {
+        if (mic) {
+          mic.stop();
+          mic.close();
         }
+        if (cam) {
+          cam.stop();
+          cam.close();
+        }
+        if (joined || client.connectionState !== 'DISCONNECTED') {
+          joined = false;
+          await client.leave();
+        }
+      } catch (e) {
+        console.error('Cleanup error:', e);
+      }
+    };
+    teardownRef.current = teardown;
+
+    // Remote user-i snapshot, vor React-@ hamozvi popoxutyun@
+    const upsertUser = (user) => {
+      const snap = {
+        uid: user.uid,
+        videoTrack: user.videoTrack,
+        hasVideo: !!user.hasVideo,
+        hasAudio: !!user.hasAudio,
+      };
+      setRemoteUsers((prev) =>
+        prev.some((u) => u.uid === user.uid)
+          ? prev.map((u) => (u.uid === user.uid ? snap : u))
+          : [...prev, snap]
+      );
+    };
+
+    AgoraRTC.onAutoplayFailed = () => {
+      if (!cancelled) setAutoplayBlocked(true);
+    };
+
+    client.on('user-published', async (user, mediaType) => {
+      try {
+        await client.subscribe(user, mediaType);
+      } catch (e) {
+        console.error('Subscribe error:', e);
         return;
       }
+      if (cancelled) return;
+      if (mediaType === 'audio' && user.audioTrack) user.audioTrack.play();
+      upsertUser(user);
+    });
 
-      try {
-        const client = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
-        clientRef.current = client;
+    client.on('user-unpublished', (user) => {
+      if (!cancelled) upsertUser(user);
+    });
 
-        client.on('user-published', async (user, mediaType) => {
-          await client.subscribe(user, mediaType);
-          if (!isMounted) return;
+    client.on('user-left', (user) => {
+      if (!cancelled) setRemoteUsers((prev) => prev.filter((u) => u.uid !== user.uid));
+    });
 
-          setRemoteUsers((prev) => {
-            const exists = prev.some((u) => u.uid === user.uid);
-            return exists ? prev.map((u) => (u.uid === user.uid ? user : u)) : [...prev, user];
-          });
+    client.on('connection-state-change', (cur) => {
+      if (cancelled) return;
+      if (cur === 'RECONNECTING') setStatusText('Kap@ ktrvec, nor miacum...');
+      if (cur === 'CONNECTED') setStatusText(`Kap: ${channelName}`);
+    });
 
-          if (mediaType === 'audio' && user.audioTrack) {
-            user.audioTrack.play();
-          }
-          if (mediaType === 'video' && user.videoTrack) {
-            setTimeout(() => {
-              const el = document.getElementById(`remote-player-${user.uid}`);
-              if (el) user.videoTrack.play(el);
-            }, 50);
-          }
-        });
-
-        client.on('user-unpublished', (user, mediaType) => {
-          if (mediaType === 'video') {
-            const el = document.getElementById(`remote-player-${user.uid}`);
-            if (el) el.innerHTML = '';
-          }
-        });
-
-        client.on('user-left', (user) => {
-          if (!isMounted) return;
-          setRemoteUsers((prev) => prev.filter((u) => u.uid !== user.uid));
-        });
-
-        const uid = Math.floor(100000 + Math.random() * 900000);
-        let token = null;
-
-        if (TOKEN_SERVER_URL) {
-          const res = await fetch(
-            `${TOKEN_SERVER_URL}?channel=${encodeURIComponent(channelName)}&uid=${uid}`
-          );
-          const data = await res.json();
-          token = data.token || null;
+    // Token-i varkyan@ avartvum e
+    if (TOKEN_SERVER_URL) {
+      const renew = async () => {
+        try {
+          const t = await fetchToken(channelName, client.uid);
+          await client.renewToken(t);
+        } catch (e) {
+          console.error('Token renew error:', e);
         }
+      };
+      client.on('token-privilege-will-expire', renew);
+      client.on('token-privilege-did-expire', renew);
+    }
+
+    const start = async () => {
+      try {
+        const uid = Math.floor(100000 + Math.random() * 900000);
+        const token = TOKEN_SERVER_URL ? await fetchToken(channelName, uid) : null;
+        if (cancelled) return;
 
         await client.join(AGORA_APP_ID, channelName, token, uid);
+        joined = true;
+        if (cancelled) return teardown();
 
-        let micTrack = null;
+        const toPublish = [];
+        const problems = [];
+
         try {
           micTrack = await AgoraRTC.createMicrophoneAudioTrack();
-          localAudioRef.current = micTrack;
+          if (cancelled) return teardown();
+          micRef.current = micTrack;
+          toPublish.push(micTrack);
         } catch (micErr) {
           console.error('Microphone error:', micErr);
-          if (isMounted) {
-            setErrorDetail(
-              'Mikrofoni tuyltvutyun@ merzhvats e kam chka: Browser-i verevi dzax/hascei motic sexmeq tuyltvutyun@ (Allow) ev tarmacrete ej@:'
-            );
-          }
+          problems.push(
+            'Mikrofoni tuyltvutyun@ merzhvats e kam mikrofon chka: Browser-i hascei dzax sexmeq Allow ev tarmacreq ej@:'
+          );
         }
-
-        const tracksToPublish = [];
-        if (micTrack) tracksToPublish.push(micTrack);
 
         if (callType === 'video') {
           try {
-            const camTrack = await AgoraRTC.createCameraVideoTrack();
-            localVideoRef.current = camTrack;
-            tracksToPublish.push(camTrack);
-
-            setTimeout(() => {
-              const localEl = document.getElementById(localPlayerId.current);
-              if (localEl) camTrack.play(localEl);
-            }, 50);
+            camTrack = await AgoraRTC.createCameraVideoTrack();
+            if (cancelled) return teardown();
+            camRef.current = camTrack;
+            toPublish.push(camTrack);
+            if (localBoxRef.current) camTrack.play(localBoxRef.current);
           } catch (camErr) {
             console.error('Camera error:', camErr);
-            if (isMounted) {
-              setCamOff(true);
-              setErrorDetail((prev) =>
-                prev
-                  ? `${prev} Naev kamerayi tuyltvutyun@ chi trvel:`
-                  : 'Kamerayi tuyltvutyun@ merzhvats e kam chka: Sexmeq Allow browser-i tuyltvutyan vra:'
-              );
-            }
+            setCamOff(true);
+            problems.push('Kamerayi tuyltvutyun@ merzhvats e kam kamera chka:');
           }
         }
 
-        if (tracksToPublish.length > 0) {
-          await client.publish(tracksToPublish);
-        }
+        if (problems.length) setErrorDetail(problems.join(' '));
 
-        if (isMounted) {
-          setStatusText(`Kap: ${channelName}`);
+        if (toPublish.length > 0) {
+          await client.publish(toPublish);
         }
+        if (!cancelled) setStatusText(`Kap: ${channelName}`);
       } catch (err) {
         console.error('Agora join error:', err);
-        if (isMounted) {
+        if (!cancelled) {
           setStatusText('Sxal: zang@ chi stacvel');
-          setErrorDetail(err?.message || 'Stugeq mikrofon/kamera tuyltvutyunner@ ev Agora App ID-n:');
+          setErrorDetail(
+            err?.message || 'Stugeq App ID-n, token-@ ev internet kap@:'
+          );
         }
+        await teardown();
       }
     };
 
-    startCall();
+    start();
 
     return () => {
-      isMounted = false;
-      cleanupCall();
+      cancelled = true;
+      AgoraRTC.onAutoplayFailed = undefined;
+      teardown();
     };
   }, [channelName, callType]);
 
-  const cleanupCall = async () => {
+  const toggleMic = useCallback(async () => {
+    const track = micRef.current;
+    if (!track) return;
+    const next = !micMuted;
     try {
-      if (localAudioRef.current) {
-        localAudioRef.current.stop();
-        localAudioRef.current.close();
-        localAudioRef.current = null;
-      }
-      if (localVideoRef.current) {
-        localVideoRef.current.stop();
-        localVideoRef.current.close();
-        localVideoRef.current = null;
-      }
-      if (clientRef.current) {
-        await clientRef.current.leave();
-        clientRef.current = null;
-      }
+      await track.setMuted(next);
+      setMicMuted(next);
     } catch (e) {
-      console.error('Cleanup error:', e);
+      console.error('Mic toggle error:', e);
     }
-  };
+  }, [micMuted]);
 
-  const toggleMic = async () => {
-    if (!localAudioRef.current) return;
-    await localAudioRef.current.setMuted(!micMuted);
-    setMicMuted(!micMuted);
-  };
-
-  const toggleCam = async () => {
-    if (!localVideoRef.current) return;
-    await localVideoRef.current.setEnabled(camOff);
-    setCamOff(!camOff);
-  };
+  const toggleCam = useCallback(async () => {
+    const track = camRef.current;
+    if (!track) return;
+    const turnOn = camOff;
+    try {
+      await track.setEnabled(turnOn);
+      setCamOff(!turnOn);
+    } catch (e) {
+      console.error('Cam toggle error:', e);
+    }
+  }, [camOff]);
 
   const handleHangup = async () => {
-    await cleanupCall();
+    await teardownRef.current();
     onLeave?.();
   };
+
+  const showLocalVideo = callType === 'video' && !camOff;
 
   return (
     <div className="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
@@ -197,27 +283,29 @@ export default function AgoraCallRoom({ channelName, callType = 'video', onLeave
         </div>
       )}
 
+      {autoplayBlocked && (
+        <button
+          type="button"
+          onClick={() => setAutoplayBlocked(false)}
+          className="w-full bg-amber-600/20 border border-amber-500/40 text-amber-200 text-[11px] rounded-xl p-2.5 cursor-pointer"
+        >
+          Browser-@ dzayn@ bloknel e: Sexmeq aystex dzayn@ miacnelu hamar:
+        </button>
+      )}
+
       <div className="grid grid-cols-2 gap-2">
         <div className="relative bg-black rounded-xl overflow-hidden h-28 flex items-center justify-center">
-          <div id={localPlayerId.current} className="w-full h-full" />
-          {callType === 'audio' && <span className="text-2xl">🎙️</span>}
+          <div ref={localBoxRef} className="w-full h-full" />
+          {!showLocalVideo && (
+            <span className="absolute text-2xl">{callType === 'audio' ? '🎙️' : '🚫'}</span>
+          )}
           <span className="absolute bottom-1 left-2 text-[10px] bg-black/60 px-1.5 py-0.5 rounded">
             Du
           </span>
         </div>
 
         {remoteUsers.length > 0 ? (
-          remoteUsers.map((user) => (
-            <div
-              key={user.uid}
-              className="relative bg-black rounded-xl overflow-hidden h-28 flex items-center justify-center"
-            >
-              <div id={`remote-player-${user.uid}`} className="w-full h-full" />
-              <span className="absolute bottom-1 left-2 text-[10px] bg-black/60 px-1.5 py-0.5 rounded">
-                User {user.uid}
-              </span>
-            </div>
-          ))
+          remoteUsers.map((user) => <RemoteTile key={user.uid} user={user} />)
         ) : (
           <div className="bg-slate-800 rounded-xl h-28 flex items-center justify-center text-[11px] text-slate-400 px-2 text-center">
             Spasum enq myus masnakcin...
@@ -259,4 +347,3 @@ export default function AgoraCallRoom({ channelName, callType = 'video', onLeave
     </div>
   );
 }
-//
