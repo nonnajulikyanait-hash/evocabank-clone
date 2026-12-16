@@ -12,9 +12,9 @@ import AgoraRTC from "agora-rtc-sdk-ng";
 import { db } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
-const ADMIN_EMAILS = ["mansargsyan407@gmail.com"];
-const AGORA_APP_ID = "68fb5f54cfa7407aabe0763c705aa345";
-const TOKEN_URL = "https://token-server-livid.vercel.app/api/token";
+const ADMIN_EMAILS = ["nona.julikyan.ait@gmail.com"];
+const AGORA_APP_ID = "30bba9d0afe042eca4c33d4768b44f65";
+const TOKEN_URL = "007eJxTYMi9w1k5j733yL0zMxf8c5KuF/NR2BJ6yWGVgtJNifNHqwIVGIwNkpISLVMMEtNSDUyMUpMTTZKNjVNMzM0skkxM0sxMn81Sym4IZGS4y2/GyMgAgSA+O0NJanGJkbEJAwMArqkf5Q==";
 const MAX_RECORD_MS = 20000;
 const RING_TIMEOUT_MS = 30000;
 const ENDED = ["ended", "declined", "missed"];
