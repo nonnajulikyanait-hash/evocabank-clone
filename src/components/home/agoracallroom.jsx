@@ -16,11 +16,22 @@ export default function AgoraCallRoom({ channelName, callType = 'video', onLeave
   const [micMuted, setMicMuted] = useState(false);
   const [camOff, setCamOff] = useState(callType === 'audio');
   const [statusText, setStatusText] = useState('Miacvum enq...');
+  const [errorDetail, setErrorDetail] = useState('');
 
   useEffect(() => {
     let isMounted = true;
 
     const startCall = async () => {
+      setErrorDetail('');
+
+      if (!AGORA_APP_ID || AGORA_APP_ID === 'YOUR_AGORA_APP_ID') {
+        if (isMounted) {
+          setStatusText('Agora App ID-n grvats che');
+          setErrorDetail('AgoraCallRoom.jsx-um AGORA_APP_ID-i poxaren dreq dzer irakan App ID-n:');
+        }
+        return;
+      }
+
       try {
         const client = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
         clientRef.current = client;
@@ -70,27 +81,58 @@ export default function AgoraCallRoom({ channelName, callType = 'video', onLeave
 
         await client.join(AGORA_APP_ID, channelName, token, uid);
 
-        const micTrack = await AgoraRTC.createMicrophoneAudioTrack();
-        localAudioRef.current = micTrack;
-
-        const tracksToPublish = [micTrack];
-
-        if (callType === 'video') {
-          const camTrack = await AgoraRTC.createCameraVideoTrack();
-          localVideoRef.current = camTrack;
-          tracksToPublish.push(camTrack);
-
-          setTimeout(() => {
-            const localEl = document.getElementById(localPlayerId.current);
-            if (localEl) camTrack.play(localEl);
-          }, 50);
+        let micTrack = null;
+        try {
+          micTrack = await AgoraRTC.createMicrophoneAudioTrack();
+          localAudioRef.current = micTrack;
+        } catch (micErr) {
+          console.error('Microphone error:', micErr);
+          if (isMounted) {
+            setErrorDetail(
+              'Mikrofoni tuyltvutyun@ merzhvats e kam chka: Browser-i verevi dzax/hascei motic sexmeq tuyltvutyun@ (Allow) ev tarmacrete ej@:'
+            );
+          }
         }
 
-        await client.publish(tracksToPublish);
-        if (isMounted) setStatusText(`Kap: ${channelName}`);
+        const tracksToPublish = [];
+        if (micTrack) tracksToPublish.push(micTrack);
+
+        if (callType === 'video') {
+          try {
+            const camTrack = await AgoraRTC.createCameraVideoTrack();
+            localVideoRef.current = camTrack;
+            tracksToPublish.push(camTrack);
+
+            setTimeout(() => {
+              const localEl = document.getElementById(localPlayerId.current);
+              if (localEl) camTrack.play(localEl);
+            }, 50);
+          } catch (camErr) {
+            console.error('Camera error:', camErr);
+            if (isMounted) {
+              setCamOff(true);
+              setErrorDetail((prev) =>
+                prev
+                  ? `${prev} Naev kamerayi tuyltvutyun@ chi trvel:`
+                  : 'Kamerayi tuyltvutyun@ merzhvats e kam chka: Sexmeq Allow browser-i tuyltvutyan vra:'
+              );
+            }
+          }
+        }
+
+        if (tracksToPublish.length > 0) {
+          await client.publish(tracksToPublish);
+        }
+
+        if (isMounted) {
+          setStatusText(`Kap: ${channelName}`);
+        }
       } catch (err) {
         console.error('Agora join error:', err);
-        if (isMounted) setStatusText('Sxal: stugeq mikrofon/kamera tuyltvutyunner@');
+        if (isMounted) {
+          setStatusText('Sxal: zang@ chi stacvel');
+          setErrorDetail(err?.message || 'Stugeq mikrofon/kamera tuyltvutyunner@ ev Agora App ID-n:');
+        }
       }
     };
 
@@ -148,6 +190,12 @@ export default function AgoraCallRoom({ channelName, callType = 'video', onLeave
           {callType}
         </span>
       </div>
+
+      {errorDetail && (
+        <div className="bg-red-950/70 border border-red-500/40 text-red-200 text-[11px] rounded-xl p-2.5 leading-relaxed">
+          {errorDetail}
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         <div className="relative bg-black rounded-xl overflow-hidden h-28 flex items-center justify-center">
