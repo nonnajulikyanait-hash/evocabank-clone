@@ -241,6 +241,22 @@ export default function ChatWidget() {
     setCallError(`Սխալ (${label}): ${err.code || err.message}`);
   };
 
+  const handleLogin = async () => {
+    setCallError(null);
+    try {
+      await login();
+    } catch (err) {
+      console.error("Google sign-in failed:", err);
+      if (err?.code === "auth/unauthorized-domain") {
+        setCallError("Այս կայքի հասցեն ավելացրեք Firebase Authentication-ի Authorized domains բաժնում։");
+      } else if (err?.code === "auth/operation-not-allowed") {
+        setCallError("Միացրեք Google provider-ը Firebase Authentication-ի Sign-in method բաժնում։");
+      } else {
+        setCallError(`Մուտքը չհաջողվեց (${err?.code || err?.message || "անհայտ սխալ"})։`);
+      }
+    }
+  };
+
   /* Օգտատիրոջ ավտոմատ գրանցում Firestore-ում մուտք գործելիս */
   useEffect(() => {
     if (!user || isAdmin) return;
@@ -954,7 +970,7 @@ export default function ChatWidget() {
               <p className="mt-2 max-w-[240px] text-xs leading-relaxed text-slate-500">
                 Զրույցը սկսելու և զանգեր կատարելու համար խնդրում ենք մուտք գործել ձեր հաշիվ։
               </p>
-              <button onClick={login} className={`mt-5 rounded-2xl px-6 py-3 text-xs font-extrabold ${ui.brand}`}>
+              <button onClick={handleLogin} className={`mt-5 rounded-2xl px-6 py-3 text-xs font-extrabold ${ui.brand}`}>
                 Մուտք գործել Google-ով
               </button>
             </div>
