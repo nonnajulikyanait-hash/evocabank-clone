@@ -13,7 +13,7 @@ import AgoraRTC from "agora-rtc-sdk-ng";
 import { auth, db, ADMIN_EMAIL, loginWithGoogle as login } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
-const ADMIN_EMAILS = ["nonna.julikyan.ait@gmail.com"];
+const ADMIN_EMAILS = [ADMIN_EMAIL.toLowerCase()];
 const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
 const TOKEN_URL = "007eJxTYODI6SzljMj9VXirYs6kG09ZzP4GbLngfG4nq7Pl+i9LpyxTYEi0SDI2tjA3sDBLTjMxTrSwMLNIszQxTzMytjQxSDJI9J6vlN0QyMjgHBTOzMgAgSA+K0NqWX5yIgMDAIXsH2Q=";
 const MAX_RECORD_MS = 20000;
@@ -176,7 +176,7 @@ function Sheet({ icon, tone = "brand", title, children }) {
 /* ---------- Widget ---------- */
 export default function ChatWidget() {
   const [user, setUser] = useState(auth.currentUser);
-  const isAdmin = !!user && ADMIN_EMAILS.includes(user.email);
+  const isAdmin = !!user?.email && ADMIN_EMAILS.includes(user.email.trim().toLowerCase());
 
   const [open, setOpen] = useState(false);
   const [users, setUsers] = useState([]);
@@ -273,6 +273,7 @@ export default function ChatWidget() {
         );
       } catch (err) {
         console.error("Error registering user:", err);
+        setCallError(`Չհաջողվեց գրանցել օգտատիրոջը (${err?.code || err?.message || "անհայտ սխալ"})։`);
       }
     };
     registerUser();
@@ -288,7 +289,7 @@ export default function ChatWidget() {
         const byEmail = new Map();
         snap.docs.forEach((d) => {
           const u = d.data();
-          if (!u.email || ADMIN_EMAILS.includes(u.email)) return;
+          if (!u.email || ADMIN_EMAILS.includes(u.email.trim().toLowerCase())) return;
           const key = u.email.trim().toLowerCase();
           const prev = byEmail.get(key);
           if (!prev) { byEmail.set(key, u); return; }
