@@ -91,7 +91,7 @@ import Dibrary from './components/home/dibrary';
 import Bukletner from './components/home/bukletner';
 import Kap from './components/home/kap';
 import Kayqiqartez from './components/home/kayqiqartez';
-import SupportChatWidget from './components/home/supportchatwidget';
+import Chat from './components/home/chat';
 
 function HomePage() {
   return (
@@ -191,7 +191,7 @@ function App() {
         <Route path="/aravelutyunner" element={<Aravelutyunner />} />
         <Route path="/harcer" element={<Harcer />} />
         <Route path="/yndunum" element={<Yndunum />} />
-        <Route path="/haytararutyunner" element={<Haytararutyun />} />
+        <Route path="/haytararutyun" element={<Haytararutyun />} />
         <Route path="/praktika" element={<Praktika />} />
         <Route path="/usumnakan" element={<Usumnakan />} />
         <Route path="/evocabridge" element={<Evocabridge />} />
@@ -204,7 +204,7 @@ function App() {
         <Route path="/kap" element={<Kap />} />
         <Route path="/kayqiqartez" element={<Kayqiqartez />} />
       </Routes>
-      <SupportChatWidget />
+      <Chat />
     </Router>
   );
 }
