@@ -14,8 +14,8 @@ import { auth, db, ADMIN_EMAIL, loginWithGoogle as login } from "../../services/
 
 /* ---------- Կարգավորումներ ---------- */
 const ADMIN_EMAILS = [ADMIN_EMAIL];
-const AGORA_APP_ID = "30bba9d0afe042eca4c33d4768b44f65";
-const TOKEN_URL = "007eJxTYMi9w1k5j733yL0zMxf8c5KuF/NR2BJ6yWGVgtJNifNHqwIVGIwNkpISLVMMEtNSDUyMUpMTTZKNjVNMzM0skkxM0sxMn81Sym4IZGS4y2/GyMgAgSA+O0NJanGJkbEJAwMArqkf5Q==";
+const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
+const TOKEN_URL = "007eJxTYODI6SzljMj9VXirYs6kG09ZzP4GbLngfG4nq7Pl+i9LpyxTYEi0SDI2tjA3sDBLTjMxTrSwMLNIszQxTzMytjQxSDJI9J6vlN0QyMjgHBTOzMgAgSA+K0NqWX5yIgMDAIXsH2Q=";
 const MAX_RECORD_MS = 20000;
 const RING_TIMEOUT_MS = 30000;
 const ENDED = ["ended", "declined", "missed"];
