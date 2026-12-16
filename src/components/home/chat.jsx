@@ -8,11 +8,12 @@ import {
   collection, doc, onSnapshot, addDoc, deleteDoc, setDoc, updateDoc,
   runTransaction, serverTimestamp, orderBy, query, where,
 } from "firebase/firestore";
+import { onAuthStateChanged } from "firebase/auth";
 import AgoraRTC from "agora-rtc-sdk-ng";
-import { db } from "../../services/firebase";
+import { auth, db, ADMIN_EMAIL, loginWithGoogle as login } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
-const ADMIN_EMAILS = ["nona.julikyan.ait@gmail.com"];
+const ADMIN_EMAILS = [ADMIN_EMAIL];
 const AGORA_APP_ID = "30bba9d0afe042eca4c33d4768b44f65";
 const TOKEN_URL = "007eJxTYMi9w1k5j733yL0zMxf8c5KuF/NR2BJ6yWGVgtJNifNHqwIVGIwNkpISLVMMEtNSDUyMUpMTTZKNjVNMzM0skkxM0sxMn81Sym4IZGS4y2/GyMgAgSA+O0NJanGJkbEJAwMArqkf5Q==";
 const MAX_RECORD_MS = 20000;
@@ -174,7 +175,7 @@ function Sheet({ icon, tone = "brand", title, children }) {
 
 /* ---------- Widget ---------- */
 export default function ChatWidget() {
-  const { user, login } = useAuth();
+  const [user, setUser] = useState(auth.currentUser);
   const isAdmin = !!user && ADMIN_EMAILS.includes(user.email);
 
   const [open, setOpen] = useState(false);
@@ -213,6 +214,15 @@ export default function ChatWidget() {
   const remoteVideoRef = useRef(null);
   const localVideoTrackRef = useRef(null);
   const remoteVideoTrackRef = useRef(null);
+
+  useEffect(() => onAuthStateChanged(
+    auth,
+    setUser,
+    (err) => {
+      console.error("Firebase auth state failed:", err);
+      setCallError("Չհաջողվեց ստուգել մուտքի վիճակը։");
+    }
+  ), []);
 
   // Callback ref-եր՝ video track-ը նվագարկվում է հենց container-ը DOM-ում հայտնվի
   const attachLocalVideo = useCallback((el) => {
