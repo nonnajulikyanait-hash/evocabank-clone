@@ -13,7 +13,7 @@ import AgoraRTC from "agora-rtc-sdk-ng";
 import { auth, db, ADMIN_EMAIL, loginWithGoogle as login } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
-const ADMIN_EMAILS = [ADMIN_EMAIL];
+const ADMIN_EMAILS = ["nonna.julikyan.ait@gmail.com"];
 const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
 const TOKEN_URL = "007eJxTYODI6SzljMj9VXirYs6kG09ZzP4GbLngfG4nq7Pl+i9LpyxTYEi0SDI2tjA3sDBLTjMxTrSwMLNIszQxTzMytjQxSDJI9J6vlN0QyMjgHBTOzMgAgSA+K0NqWX5yIgMDAIXsH2Q=";
 const MAX_RECORD_MS = 20000;
