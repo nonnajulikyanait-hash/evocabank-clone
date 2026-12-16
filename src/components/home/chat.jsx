@@ -10,7 +10,7 @@ import {
 } from "firebase/firestore";
 import AgoraRTC from "agora-rtc-sdk-ng";
 import { useAuth } from "./AuthContext";
-import { db } from "../services/firebase";
+import { db } from "../../services/firebase";
 
 /* ---------- Կարգավորումներ ---------- */
 const ADMIN_EMAILS = ["mansargsyan407@gmail.com"];
