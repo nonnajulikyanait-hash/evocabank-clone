@@ -37,7 +37,7 @@ const OTHER_LINKS = [
   { key: 'evocaOnline', type: 'route', path: '/footerevoca' },
   { key: 'safeDepositBoxes', type: 'route', path: '/footerpahatuper' },
   { key: 'faq', type: 'route', path: '/footerharcer' },
-  { key: 'announcements', type: 'tab', tabName: 'haytararutyun' },
+  { key: 'announcements', type: 'route', path: '/haytararutyunner' },
   { key: 'dibrary', type: 'route', path: '/dibrary' },
   { key: 'booklets', type: 'route', path: '/bukletner' },
   { key: 'feedback', type: 'route', path: '/kap' },

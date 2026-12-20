@@ -191,7 +191,7 @@ function App() {
         <Route path="/aravelutyunner" element={<Aravelutyunner />} />
         <Route path="/harcer" element={<Harcer />} />
         <Route path="/yndunum" element={<Yndunum />} />
-        <Route path="/haytararutyun" element={<Haytararutyun />} />
+        <Route path="/haytararutyunner" element={<Haytararutyun />} />
         <Route path="/praktika" element={<Praktika />} />
         <Route path="/usumnakan" element={<Usumnakan />} />
         <Route path="/evocabridge" element={<Evocabridge />} />
