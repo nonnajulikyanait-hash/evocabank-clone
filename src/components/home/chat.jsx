@@ -8,14 +8,13 @@ import {
   collection, doc, onSnapshot, addDoc, deleteDoc, setDoc, updateDoc,
   runTransaction, serverTimestamp, orderBy, query, where,
 } from "firebase/firestore";
-import { onAuthStateChanged } from "firebase/auth";
 import AgoraRTC from "agora-rtc-sdk-ng";
-import { auth, db, ADMIN_EMAIL, loginWithGoogle as login } from "../../services/firebase";
+import { db } from "../../services/firebase.js";
 
 /* ---------- Կարգավորումներ ---------- */
-const ADMIN_EMAILS = [ADMIN_EMAIL.toLowerCase()];
+const ADMIN_EMAILS = ["nonna.julikyan.ait@gmail.com"];
 const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
-const TOKEN_URL = "007eJxTYODI6SzljMj9VXirYs6kG09ZzP4GbLngfG4nq7Pl+i9LpyxTYEi0SDI2tjA3sDBLTjMxTrSwMLNIszQxTzMytjQxSDJI9J6vlN0QyMjgHBTOzMgAgSA+K0NqWX5yIgMDAIXsH2Q=";
+const TOKEN_URL = "007eJxTYAhpWHY+h0XL9I/qusxuRkHGECHFXFYbydVuD/lLprT5zlJgSLRIMja2MDewMEtOMzFOtLAws0izNDFPMzK2NDFIMki8qqWR3RDIyLDdm4WRkQECQXxOhtSy/OTE5MScHAYGAGAhHAk=";
 const MAX_RECORD_MS = 20000;
 const RING_TIMEOUT_MS = 30000;
 const ENDED = ["ended", "declined", "missed"];
@@ -24,14 +23,6 @@ const LIVE_THROTTLE_MS = 8000; // թարմացման նվազագույն ընդ
 const TARGET_ACCURACY_M = 25; // ≤25 մ՝ ուղարկվում է անմիջապես
 const GOOD_ACCURACY_M = 100; // ≤100 մ՝ համարվում է ճշգրիտ, ավելին՝ հարցնում ենք user-ին
 const LIVE_MAX_ACC_M = 150; // ապրող ռեժիմը չի սկսվում ավելի վատ ճշգրտությամբ
-
-/* ---------- Դիզայնի թոքեններ ---------- */
-// ink #1b1f3b · brand #3d3df5 · mist #f4f6fb · mint #10b981 · amber #f59e0b
-const ui = {
-  brand: "bg-[#3d3df5] hover:bg-[#2f2fd6] text-white",
-  soft: "bg-[#eceeff] text-[#3d3df5] hover:bg-[#dfe2ff]",
-  ghost: "bg-slate-100 text-[#1b1f3b] hover:bg-slate-200",
-};
 
 const blobToBase64 = (blob) =>
   new Promise((res, rej) => {
@@ -51,37 +42,21 @@ const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 
 
 const bubble = (mine) =>
   mine
-    ? "bg-[#3d3df5] text-white rounded-br-md"
-    : "bg-white text-[#1b1f3b] ring-1 ring-slate-200/80 rounded-bl-md";
-
-const Avatar = ({ src, name, size = "h-9 w-9" }) =>
-  src ? (
-    <img src={src} alt="" referrerPolicy="no-referrer" className={`${size} shrink-0 rounded-full object-cover`} />
-  ) : (
-    <div className={`${size} flex shrink-0 items-center justify-center rounded-full bg-[#eceeff] text-xs font-extrabold text-[#3d3df5]`}>
-      {name ? name.trim().charAt(0).toUpperCase() : <UserIcon className="h-4 w-4" />}
-    </div>
-  );
-
-const LiveDot = () => (
-  <span className="relative flex h-2 w-2">
-    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-  </span>
-);
+    ? "bg-[#e05a4e] text-white rounded-br-sm"
+    : "bg-white text-[#0d3a5c] border border-gray-200 rounded-bl-sm";
 
 /* ---------- Voice bubble ---------- */
 function VoiceBubble({ dataUrl, mine }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   return (
-    <div className={`flex items-center gap-3 rounded-3xl px-3 py-2.5 ${bubble(mine)}`}>
+    <div className={`flex items-center gap-2 rounded-2xl px-3 py-2 ${bubble(mine)}`}>
       <button
         type="button"
         onClick={() => (playing ? audioRef.current?.pause() : audioRef.current?.play())}
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${mine ? "bg-white text-[#3d3df5]" : "bg-[#3d3df5] text-white"}`}
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${mine ? "bg-white/20" : "bg-gray-100"}`}
       >
-        {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+        {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
       </button>
       <audio
         ref={audioRef}
@@ -91,16 +66,7 @@ function VoiceBubble({ dataUrl, mine }) {
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
       />
-      <div className="flex items-end gap-[3px]" aria-hidden="true">
-        {[10, 16, 8, 20, 12, 18, 7, 14].map((h, i) => (
-          <span
-            key={i}
-            style={{ height: h }}
-            className={`w-[3px] rounded-full ${mine ? "bg-white/70" : "bg-[#3d3df5]/40"} ${playing ? "animate-pulse" : ""}`}
-          />
-        ))}
-      </div>
-      <span className="pr-1 text-[11px] font-semibold opacity-80">Ձայնային</span>
+      <span className="text-xs font-bold">Ձայնային հաղորդագրություն</span>
     </div>
   );
 }
@@ -119,12 +85,15 @@ function LocationBubble({ lat, lng, mine, live, ended, liveUntil, accuracy }) {
   const link = `https://www.google.com/maps?q=${lat},${lng}`;
 
   return (
-    <div className={`w-60 max-w-[78%] overflow-hidden rounded-3xl p-1.5 ${bubble(mine)}`}>
+    <div className={`w-56 max-w-[75%] overflow-hidden rounded-2xl ${bubble(mine)}`}>
       {live && (
-        <div className="flex items-center gap-1.5 px-2 pb-1.5 pt-1 text-[11px] font-bold">
+        <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-bold">
           {active ? (
             <>
-              <LiveDot />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
               Ապրող տեղադրություն
             </>
           ) : (
@@ -137,18 +106,18 @@ function LocationBubble({ lat, lng, mine, live, ended, liveUntil, accuracy }) {
         src={embed}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="h-32 w-full rounded-2xl border-0"
+        className="mt-1 h-32 w-full border-0"
       />
       <a
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className={`mt-1.5 flex items-center justify-center gap-1.5 rounded-2xl py-2 text-xs font-bold ${mine ? "bg-white/15 hover:bg-white/25" : "bg-[#eceeff] text-[#3d3df5] hover:bg-[#dfe2ff]"}`}
+        className="flex items-center gap-1 px-3 py-2 text-xs font-bold underline"
       >
         <MapPin className="h-3.5 w-3.5" /> Բացել Google Maps-ում
       </a>
       {typeof accuracy === "number" && (
-        <div className={`px-2 pb-1 pt-1.5 text-[10px] font-semibold ${accuracy > 100 ? (mine ? "text-amber-200" : "text-amber-600") : "opacity-70"}`}>
+        <div className={`px-3 pb-2 text-[10px] font-semibold ${accuracy > 100 ? "text-amber-500" : "opacity-80"}`}>
           {accuracy > 100
             ? `Մոտավոր տեղադրություն (±${accuracy} մ). սարքը GPS չունի կամ ազդանշանը թույլ է`
             : `Ճշգրտություն՝ ±${accuracy} մ`}
@@ -158,25 +127,10 @@ function LocationBubble({ lat, lng, mine, live, ended, liveUntil, accuracy }) {
   );
 }
 
-/* ---------- Bottom-sheet modal ---------- */
-function Sheet({ icon, tone = "brand", title, children }) {
-  return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-[#1b1f3b]/50 p-3 backdrop-blur-[2px] sm:items-center">
-      <div className="w-full max-w-sm rounded-[28px] bg-white p-5 shadow-2xl">
-        <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-2xl ${tone === "warn" ? "bg-amber-100 text-amber-600" : "bg-[#eceeff] text-[#3d3df5]"}`}>
-          {icon}
-        </div>
-        <h3 className="text-base font-extrabold text-[#1b1f3b]">{title}</h3>
-        {children}
-      </div>
-    </div>
-  );
-}
-
 /* ---------- Widget ---------- */
 export default function ChatWidget() {
-  const [user, setUser] = useState(auth.currentUser);
-  const isAdmin = !!user?.email && ADMIN_EMAILS.includes(user.email.trim().toLowerCase());
+  const { user, login } = useAuth();
+  const isAdmin = !!user && ADMIN_EMAILS.includes(user.email);
 
   const [open, setOpen] = useState(false);
   const [users, setUsers] = useState([]);
@@ -215,15 +169,6 @@ export default function ChatWidget() {
   const localVideoTrackRef = useRef(null);
   const remoteVideoTrackRef = useRef(null);
 
-  useEffect(() => onAuthStateChanged(
-    auth,
-    setUser,
-    (err) => {
-      console.error("Firebase auth state failed:", err);
-      setCallError("Չհաջողվեց ստուգել մուտքի վիճակը։");
-    }
-  ), []);
-
   // Callback ref-եր՝ video track-ը նվագարկվում է հենց container-ը DOM-ում հայտնվի
   const attachLocalVideo = useCallback((el) => {
     localVideoRef.current = el;
@@ -239,22 +184,6 @@ export default function ChatWidget() {
   const onSnapError = (label) => (err) => {
     console.error(`[firestore:${label}]`, err);
     setCallError(`Սխալ (${label}): ${err.code || err.message}`);
-  };
-
-  const handleLogin = async () => {
-    setCallError(null);
-    try {
-      await login();
-    } catch (err) {
-      console.error("Google sign-in failed:", err);
-      if (err?.code === "auth/unauthorized-domain") {
-        setCallError("Այս կայքի հասցեն ավելացրեք Firebase Authentication-ի Authorized domains բաժնում։");
-      } else if (err?.code === "auth/operation-not-allowed") {
-        setCallError("Միացրեք Google provider-ը Firebase Authentication-ի Sign-in method բաժնում։");
-      } else {
-        setCallError(`Մուտքը չհաջողվեց (${err?.code || err?.message || "անհայտ սխալ"})։`);
-      }
-    }
   };
 
   /* Օգտատիրոջ ավտոմատ գրանցում Firestore-ում մուտք գործելիս */
@@ -273,7 +202,6 @@ export default function ChatWidget() {
         );
       } catch (err) {
         console.error("Error registering user:", err);
-        setCallError(`Չհաջողվեց գրանցել օգտատիրոջը (${err?.code || err?.message || "անհայտ սխալ"})։`);
       }
     };
     registerUser();
@@ -289,7 +217,7 @@ export default function ChatWidget() {
         const byEmail = new Map();
         snap.docs.forEach((d) => {
           const u = d.data();
-          if (!u.email || ADMIN_EMAILS.includes(u.email.trim().toLowerCase())) return;
+          if (!u.email || ADMIN_EMAILS.includes(u.email)) return;
           const key = u.email.trim().toLowerCase();
           const prev = byEmail.get(key);
           if (!prev) { byEmail.set(key, u); return; }
@@ -786,74 +714,88 @@ export default function ChatWidget() {
     if (t) { t.setEnabled(cameraOff); setCameraOff(!cameraOff); }
   };
 
-  const callerName = isAdmin
-    ? users.find((u) => u.email === incoming?.customerId)?.name || incoming?.customerId
-    : "Team աջակցություն";
-
-  const iconBtn = `flex h-9 w-9 items-center justify-center rounded-full transition-colors ${ui.soft}`;
-  const ctrlBtn = (off) =>
-    `flex h-14 w-14 items-center justify-center rounded-full transition-colors ${off ? "bg-white text-[#1b1f3b]" : "bg-white/15 text-white hover:bg-white/25"}`;
-  const toolBtn = "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-[#3d3df5] disabled:opacity-40 disabled:hover:bg-transparent";
+  const iconBtn = "flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-white/20";
+  const ctrlBtn = "flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25";
 
   return (
     <>
       {/* Location confirm */}
       {locConfirm && (
-        <Sheet icon={<MapPin className="h-6 w-6" />} title="Կիսվե՞լ տեղադրությամբ">
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Ձեր գտնվելու վայրը կուղարկվի այս զրույցում և կերևա Google Maps-ով։
-            Browser-ը նույնպես կհարցնի թույլտվություն։
-          </p>
-          <div className="mt-4 flex flex-col gap-2">
-            <button onClick={sendLocation} className={`rounded-2xl py-3 text-xs font-extrabold ${ui.brand}`}>
-              Ուղարկել հիմա (մեկ անգամ)
-            </button>
-            <button onClick={startLive} className={`rounded-2xl py-3 text-xs font-extrabold ${ui.soft}`}>
-              Կիսվել ապրող՝ 15 րոպե
-            </button>
-            <button onClick={() => setLocConfirm(false)} className="rounded-2xl py-2.5 text-xs font-bold text-slate-500 hover:bg-slate-100">
-              Չեղարկել
-            </button>
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-xs rounded-2xl bg-white p-5 text-center shadow-2xl">
+            <MapPin className="mx-auto mb-2 h-10 w-10 text-[#e05a4e]" />
+            <h3 className="text-sm font-black text-[#0d3a5c]">Կիսվե՞լ տեղադրությամբ</h3>
+            <p className="mt-1 text-xs text-gray-500">
+              Ձեր գտնվելու վայրը կուղարկվի այս զրույցում և կերևա Google Maps-ով։
+              Browser-ը նույնպես կհարցնի թույլտվություն։
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              <button
+                onClick={sendLocation}
+                className="rounded-full bg-[#e05a4e] py-2 text-xs font-black text-white hover:bg-[#c94a3f]"
+              >
+                Ուղարկել հիմա (մեկ անգամ)
+              </button>
+              <button
+                onClick={startLive}
+                className="rounded-full bg-[#0d3a5c] py-2 text-xs font-black text-white hover:bg-[#0a2e49]"
+              >
+                Կիսվել ապրող՝ 15 րոպե
+              </button>
+              <button
+                onClick={() => setLocConfirm(false)}
+                className="rounded-full bg-gray-100 py-2 text-xs font-black text-gray-600 hover:bg-gray-200"
+              >
+                Չեղարկել
+              </button>
+            </div>
+            <p className="mt-3 text-[10px] text-gray-400">
+              Ապրող տեղադրությունը կարող եք կանգնեցնել ցանկացած պահի։
+            </p>
           </div>
-          <p className="mt-2 text-center text-[10px] text-slate-400">
-            Ապրող տեղադրությունը կարող եք կանգնեցնել ցանկացած պահի։
-          </p>
-        </Sheet>
+        </div>
       )}
 
       {/* Low accuracy warning */}
       {pendingLoc && (
-        <Sheet tone="warn" icon={<MapPin className="h-6 w-6" />} title="Տեղադրությունը ճշգրիտ չէ">
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Սարքը որոշել է ձեր դիրքը միայն մոտավորապես՝ ±{Math.round(pendingLoc.accuracy)} մ ճշգրտությամբ։
-            Քարտեզի կետը կարող է տարբերվել իրական վայրից։
-            Ճշգրիտ արդյունքի համար փորձեք հեռախոսից՝ GPS-ը միացված, բացօթյա կամ պատուհանի մոտ։
-          </p>
-          <div className="mt-4 flex flex-col gap-2">
-            <button
-              onClick={() => { setPendingLoc(null); sendLocation(); }}
-              className={`rounded-2xl py-3 text-xs font-extrabold ${ui.brand}`}
-            >
-              Փորձել նորից
-            </button>
-            <button onClick={() => postLocation(pendingLoc)} className={`rounded-2xl py-3 text-xs font-extrabold ${ui.ghost}`}>
-              Ուղարկել միևնույնն է
-            </button>
-            <button onClick={() => setPendingLoc(null)} className="rounded-2xl py-2.5 text-xs font-bold text-slate-500 hover:bg-slate-100">
-              Չեղարկել
-            </button>
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-xs rounded-2xl bg-white p-5 text-center shadow-2xl">
+            <MapPin className="mx-auto mb-2 h-10 w-10 text-amber-500" />
+            <h3 className="text-sm font-black text-[#0d3a5c]">Տեղադրությունը ճշգրիտ չէ</h3>
+            <p className="mt-1 text-xs text-gray-500">
+              Սարքը որոշել է ձեր դիրքը միայն մոտավորապես՝ ±{Math.round(pendingLoc.accuracy)} մ ճշգրտությամբ։
+              Քարտեզի կետը կարող է տարբերվել իրական վայրից։
+              Ճշգրիտ արդյունքի համար փորձեք հեռախոսից՝ GPS-ը միացված, բացօթյա կամ պատուհանի մոտ։
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              <button
+                onClick={() => { setPendingLoc(null); sendLocation(); }}
+                className="rounded-full bg-[#e05a4e] py-2 text-xs font-black text-white hover:bg-[#c94a3f]"
+              >
+                Փորձել նորից
+              </button>
+              <button
+                onClick={() => postLocation(pendingLoc)}
+                className="rounded-full bg-gray-100 py-2 text-xs font-black text-gray-600 hover:bg-gray-200"
+              >
+                Ուղարկել միևնույնն է
+              </button>
+              <button
+                onClick={() => setPendingLoc(null)}
+                className="rounded-full bg-gray-100 py-2 text-xs font-black text-gray-600 hover:bg-gray-200"
+              >
+                Չեղարկել
+              </button>
+            </div>
           </div>
-        </Sheet>
+        </div>
       )}
 
       {/* Error toast */}
       {callError && (
-        <div
-          role="alert"
-          className="fixed bottom-28 right-4 z-[80] w-72 rounded-2xl bg-[#1b1f3b] p-4 text-white shadow-2xl sm:right-6"
-        >
-          <p className="break-words text-xs font-semibold leading-relaxed">{callError}</p>
-          <button onClick={() => setCallError(null)} className="mt-2 text-[11px] font-bold text-[#a9abff] hover:text-white">
+        <div role="alert" className="fixed bottom-28 right-6 z-[80] w-72 rounded-2xl border border-red-200 bg-red-50 p-3 shadow-xl">
+          <p className="break-words text-xs font-semibold text-red-700">{callError}</p>
+          <button onClick={() => setCallError(null)} className="mt-2 text-[11px] font-semibold text-red-500 underline">
             Փակել
           </button>
         </div>
@@ -861,143 +803,116 @@ export default function ChatWidget() {
 
       {/* Incoming call */}
       {incoming && !activeCall && (
-        <div className="fixed left-1/2 top-4 z-[60] flex w-[92vw] max-w-sm -translate-x-1/2 items-center gap-3 rounded-3xl bg-[#1b1f3b] p-3 pr-3 text-white shadow-2xl">
-          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10">
-            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/30" />
-            {incoming.type === "video" ? <Video className="relative h-5 w-5" /> : <Phone className="relative h-5 w-5" />}
+        <div className="fixed bottom-28 right-6 z-[60] w-72 rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl">
+          <p className="text-xs font-bold uppercase text-gray-400">
+            {incoming.type === "video" ? "Մուտքային տեսազանգ" : "Մուտքային զանգ"}
+          </p>
+          <p className="mt-1 text-sm font-black text-[#0d3a5c]">
+            {isAdmin
+              ? users.find((u) => u.email === incoming.customerId)?.name || incoming.customerId
+              : "Team աջակցություն"}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button onClick={acceptCall} className="flex flex-1 items-center justify-center gap-1 rounded-full bg-emerald-500 py-2 text-xs font-black text-white hover:bg-emerald-600">
+              <Phone className="h-4 w-4" /> Ընդունել
+            </button>
+            <button onClick={declineCall} className="flex flex-1 items-center justify-center gap-1 rounded-full bg-red-500 py-2 text-xs font-black text-white hover:bg-red-600">
+              <PhoneOff className="h-4 w-4" /> Մերժել
+            </button>
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold text-white/60">
-              {incoming.type === "video" ? "Մուտքային տեսազանգ" : "Մուտքային զանգ"}
-            </p>
-            <p className="truncate text-sm font-extrabold">{callerName}</p>
-          </div>
-          <button
-            onClick={declineCall}
-            aria-label="Մերժել"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-red-500 hover:bg-red-600"
-          >
-            <PhoneOff className="h-5 w-5" />
-          </button>
-          <button
-            onClick={acceptCall}
-            aria-label="Ընդունել"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 hover:bg-emerald-600"
-          >
-            <Phone className="h-5 w-5" />
-          </button>
         </div>
       )}
 
       {/* Active call overlay */}
       {activeCall && (
-        <div className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#12142e]/95 backdrop-blur-sm">
-          <div className="mb-4 flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white">
-            {activeCall.status === "ringing" ? (
-              "Զանգում է..."
-            ) : (
-              <>
-                <LiveDot />
-                <span className="tabular-nums">{fmt(seconds)}</span>
-              </>
-            )}
-          </div>
+        <div className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/85">
+          <p className="mb-3 text-sm font-bold text-white/80">
+            {activeCall.status === "ringing" ? "Զանգում է..." : fmt(seconds)}
+          </p>
 
           {activeCall.type === "video" ? (
-            <div className="relative h-[68vh] w-[92vw] max-w-3xl overflow-hidden rounded-[28px] bg-[#1b1f3b] ring-1 ring-white/10">
+            <div className="relative h-[70vh] w-[92vw] max-w-3xl overflow-hidden rounded-2xl bg-slate-900">
               <div ref={attachRemoteVideo} className="h-full w-full" />
               <div
                 ref={attachLocalVideo}
-                className="absolute bottom-4 right-4 h-32 w-24 overflow-hidden rounded-2xl bg-[#2a2f57] ring-2 ring-white/40 sm:h-40 sm:w-32"
+                className="absolute bottom-4 right-4 h-32 w-24 overflow-hidden rounded-xl border-2 border-white/30 bg-slate-800 sm:h-40 sm:w-32"
               />
             </div>
           ) : (
-            <div className="relative flex h-36 w-36 items-center justify-center">
-              {activeCall.status === "ringing" && (
-                <span className="absolute inset-0 animate-ping rounded-full bg-[#3d3df5]/40" />
-              )}
-              <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-[#3d3df5]">
-                <Phone className="h-12 w-12 text-white" />
-              </div>
+            <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/10">
+              <Phone className="h-12 w-12 text-white" />
             </div>
           )}
 
-          <div className="mt-8 flex items-center gap-4">
-            <button onClick={toggleMute} className={ctrlBtn(muted)} aria-label="Mute">
-              {muted ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
+          <div className="mt-6 flex items-center gap-4">
+            <button onClick={toggleMute} className={ctrlBtn} aria-label="Mute">
+              {muted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
             </button>
             {activeCall.type === "video" && (
-              <button onClick={toggleCamera} className={ctrlBtn(cameraOff)} aria-label="Camera">
-                {cameraOff ? <VideoOff className="h-6 w-6" /> : <Video className="h-6 w-6" />}
+              <button onClick={toggleCamera} className={ctrlBtn} aria-label="Camera">
+                {cameraOff ? <VideoOff className="h-5 w-5" /> : <Video className="h-5 w-5" />}
               </button>
             )}
-            <button
-              onClick={hangUp}
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600"
-              aria-label="Ավարտել"
-            >
-              <PhoneOff className="h-7 w-7" />
+            <button onClick={hangUp} className="flex h-14 w-14 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600" aria-label="Ավարտել">
+              <PhoneOff className="h-6 w-6" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Floating launcher */}
+      {/* Floating icon */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`fixed bottom-5 right-4 z-50 flex h-14 items-center gap-2 rounded-full bg-[#3d3df5] text-white shadow-[0_12px_32px_-8px_rgba(61,61,245,0.7)] transition-all hover:bg-[#2f2fd6] active:scale-95 sm:right-6 ${open ? "w-14 justify-center" : "pl-4 pr-5"}`}
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#e05a4e] text-white shadow-2xl hover:bg-[#c94a3f] active:scale-90 transition-all"
         aria-label="Chat"
       >
-        {open ? (
-          <X className="h-6 w-6" />
-        ) : (
-          <>
-            <MessageCircle className="h-6 w-6" />
-            <span className="text-sm font-extrabold">Աջակցություն</span>
-          </>
-        )}
+        {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
 
       {open && (
-        <div
-          className={`fixed bottom-24 right-4 z-50 flex h-[540px] max-h-[calc(100vh-7rem)] w-[92vw] overflow-hidden rounded-[28px] bg-white shadow-[0_24px_64px_-16px_rgba(27,31,59,0.45)] ring-1 ring-slate-200 sm:right-6 ${isAdmin ? "max-w-[680px]" : "max-w-[390px]"}`}
-        >
+        <div className={`fixed bottom-24 right-6 z-50 flex h-[500px] w-[92vw] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl ${isAdmin ? "max-w-[640px]" : "max-w-[380px]"}`}>
           {!user ? (
-            <div className="flex flex-1 flex-col items-center justify-center bg-[#f4f6fb] p-8 text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-[#3d3df5] text-white">
-                <MessageCircle className="h-8 w-8" />
-              </div>
-              <h3 className="text-lg font-extrabold text-[#1b1f3b]">Առցանց աջակցություն</h3>
-              <p className="mt-2 max-w-[240px] text-xs leading-relaxed text-slate-500">
+            <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
+              <MessageCircle className="mb-3 h-12 w-12 text-[#e05a4e]" />
+              <h3 className="text-base font-black text-[#0d3a5c]">Առցանց աջակցություն</h3>
+              <p className="mt-1 text-xs text-gray-500">
                 Զրույցը սկսելու և զանգեր կատարելու համար խնդրում ենք մուտք գործել ձեր հաշիվ։
               </p>
-              <button onClick={handleLogin} className={`mt-5 rounded-2xl px-6 py-3 text-xs font-extrabold ${ui.brand}`}>
+              <button
+                onClick={login}
+                className="mt-4 rounded-full bg-[#e05a4e] px-6 py-2.5 text-xs font-black text-white shadow-md hover:bg-[#c94a3f]"
+              >
                 Մուտք գործել Google-ով
               </button>
             </div>
           ) : (
             <>
               {isAdmin && (
-                <div className={`w-full flex-col bg-[#f4f6fb] sm:flex sm:w-60 sm:border-r sm:border-slate-200 ${selectedUser ? "hidden" : "flex"}`}>
-                  <div className="px-4 pb-2 pt-4">
-                    <p className="text-base font-extrabold text-[#1b1f3b]">Օգտատերեր</p>
-                    <p className="text-[11px] text-slate-500">{users.length} զրույց</p>
+                <div className={`w-full flex-col border-r border-gray-100 sm:flex sm:w-56 ${selectedUser ? "hidden" : "flex"}`}>
+                  <div className="border-b border-gray-100 bg-[#0d3a5c] px-4 py-3 text-sm font-black text-white">
+                    Օգտատերեր ({users.length})
                   </div>
-                  <div className="flex-1 space-y-1 overflow-y-auto px-2 pb-2">
-                    {users.length === 0 && <p className="p-3 text-xs text-slate-400">Դեռ գրանցված user չկա</p>}
+                  <div className="flex-1 overflow-y-auto">
+                    {users.length === 0 && <p className="p-4 text-xs text-gray-400">Դեռ գրանցված user չկա</p>}
                     {users.map((u) => (
                       <button
                         key={u.email}
                         onClick={() => setSelectedUser(u)}
-                        className={`flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2.5 text-left transition-colors ${selectedUser?.email === u.email ? "bg-white shadow-sm ring-1 ring-slate-200" : "hover:bg-white/70"}`}
+                        className={`flex w-full items-center gap-2 border-b border-gray-50 px-3 py-3 text-left hover:bg-gray-50 ${selectedUser?.email === u.email ? "bg-gray-100" : ""}`}
                       >
-                        <Avatar src={u.picture} name={u.name} />
+                        {u.picture ? (
+                          <img src={u.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 shrink-0 rounded-full object-cover" />
+                        ) : (
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200">
+                            <UserIcon className="h-4 w-4 text-gray-500" />
+                          </div>
+                        )}
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#1b1f3b]">{u.name}</p>
+                          <p className="truncate text-xs font-bold text-[#0d3a5c]">{u.name}</p>
                           {users.filter((x) => x.name === u.name).length > 1 && (
-                            <p className="truncate text-[10px] font-semibold text-[#3d3df5]">{u.email}</p>
+                            <p className="truncate text-[10px] font-semibold text-[#e05a4e]">{u.email}</p>
                           )}
-                          <p className="truncate text-[11px] text-slate-400">{u.lastMessageText || u.email}</p>
+                          <p className="truncate text-[10px] text-gray-400">{u.lastMessageText || u.email}</p>
                         </div>
                       </button>
                     ))}
@@ -1006,30 +921,19 @@ export default function ChatWidget() {
               )}
 
               <div className={`min-w-0 flex-1 flex-col ${isAdmin && !selectedUser ? "hidden sm:flex" : "flex"}`}>
-                <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-white px-4 py-3">
-                  <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-gray-100 bg-[#0d3a5c] px-4 py-3 text-white">
+                  <div className="flex min-w-0 items-center gap-2">
                     {isAdmin && (
-                      <button onClick={() => setSelectedUser(null)} className="text-slate-500 sm:hidden" aria-label="Հետ">
-                        <ArrowLeft className="h-5 w-5" />
+                      <button onClick={() => setSelectedUser(null)} className="sm:hidden">
+                        <ArrowLeft className="h-4 w-4" />
                       </button>
                     )}
-                    <Avatar
-                      src={isAdmin ? selectedUser?.picture : ""}
-                      name={isAdmin ? selectedUser?.name : "Ա"}
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-extrabold text-[#1b1f3b]">
-                        {isAdmin ? selectedUser?.name || "Ընտրիր user" : "Աջակցություն"}
-                      </p>
-                      {convId && (
-                        <p className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600">
-                          <LiveDot /> Առցանց
-                        </p>
-                      )}
-                    </div>
+                    <span className="truncate text-sm font-black">
+                      {isAdmin ? selectedUser?.name || "Ընտրիր user" : "Աջակցություն"}
+                    </span>
                   </div>
                   {convId && !activeCall && (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       <button onClick={() => startCall("voice")} className={iconBtn} aria-label="Զանգ"><Phone className="h-4 w-4" /></button>
                       <button onClick={() => startCall("video")} className={iconBtn} aria-label="Տեսազանգ"><Video className="h-4 w-4" /></button>
                     </div>
@@ -1037,29 +941,25 @@ export default function ChatWidget() {
                 </div>
 
                 {liveActive && (
-                  <div className="flex items-center justify-between gap-2 bg-emerald-50 px-4 py-2">
-                    <span className="flex items-center gap-2 text-[11px] font-bold text-emerald-700">
-                      <LiveDot />
+                  <div className="flex items-center justify-between gap-2 border-b border-emerald-100 bg-emerald-50 px-3 py-2">
+                    <span className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                      </span>
                       Ձեր տեղադրությունը կիսվում է
                     </span>
                     <button
                       onClick={stopLive}
-                      className="rounded-full bg-red-500 px-3 py-1 text-[11px] font-extrabold text-white hover:bg-red-600"
+                      className="rounded-full bg-red-500 px-3 py-1 text-[11px] font-black text-white hover:bg-red-600"
                     >
                       Կանգնեցնել
                     </button>
                   </div>
                 )}
 
-                <div className="flex-1 space-y-2 overflow-y-auto bg-[#f4f6fb] px-3 py-4">
-                  {!convId && (
-                    <div className="mt-16 flex flex-col items-center text-center">
-                      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-400 ring-1 ring-slate-200">
-                        <MessageCircle className="h-6 w-6" />
-                      </div>
-                      <p className="max-w-[200px] text-xs text-slate-400">Ընտրիր user ձախ ցուցակից՝ զրույցը սկսելու համար</p>
-                    </div>
-                  )}
+                <div className="flex-1 space-y-2 overflow-y-auto bg-slate-50 p-3">
+                  {!convId && <p className="mt-10 text-center text-xs text-gray-400">Ընտրիր user ձախ ցուցակից՝ զրույցը սկսելու համար</p>}
                   {messages.map((m) => {
                     const mine = m.sender === (isAdmin ? "admin" : "user");
                     return (
@@ -1069,7 +969,7 @@ export default function ChatWidget() {
                             type="button"
                             onClick={() => deleteMessage(m)}
                             aria-label="Ջնջել"
-                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 group-hover:opacity-100"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 focus-visible:opacity-100 group-hover:opacity-100"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1087,58 +987,53 @@ export default function ChatWidget() {
                             accuracy={m.accuracy}
                           />
                         ) : (
-                          <div className={`max-w-[78%] break-words rounded-3xl px-4 py-2.5 text-sm leading-snug ${bubble(mine)}`}>{m.text}</div>
+                          <div className={`max-w-[75%] break-words rounded-2xl px-3 py-2 text-sm ${bubble(mine)}`}>{m.text}</div>
                         )}
                       </div>
                     );
                   })}
                   {uploading && (
                     <div className="flex justify-end">
-                      <div className="rounded-3xl rounded-br-md bg-[#3d3df5]/60 px-4 py-2 text-xs font-semibold text-white">
-                        Ուղարկվում է ձայնագրությունը...
-                      </div>
+                      <div className="rounded-2xl bg-[#e05a4e]/60 px-3 py-2 text-xs text-white">Ուղարկվում է ձայնագրությունը...</div>
                     </div>
                   )}
                   <div ref={bottomRef} />
                 </div>
 
-                <form onSubmit={sendText} className="bg-[#f4f6fb] px-3 pb-3">
-                  <div className="flex items-center gap-1 rounded-full bg-white p-1.5 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-[#3d3df5]">
-                    <button
-                      type="button"
-                      onClick={() => setLocConfirm(true)}
-                      disabled={!convId || isRecording || locating || liveActive}
-                      className={toolBtn}
-                      aria-label="Ուղարկել տեղադրություն"
-                    >
-                      <MapPin className={`h-[18px] w-[18px] ${locating ? "animate-pulse text-[#3d3df5]" : ""}`} />
-                    </button>
-                    <input
-                      type="text"
-                      value={text}
-                      onChange={(e) => setText(e.target.value)}
-                      placeholder={isRecording ? "Ձայնագրվում է... (մինչև 20 վրկ)" : "Գրիր հաղորդագրություն..."}
-                      disabled={!convId || isRecording}
-                      className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm text-[#1b1f3b] placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed"
-                    />
-                    <button
-                      type="button"
-                      onClick={isRecording ? stopRecording : startRecording}
-                      disabled={!convId || uploading}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all disabled:opacity-40 ${isRecording ? "animate-pulse bg-red-500 text-white" : "text-slate-500 hover:bg-slate-100 hover:text-[#3d3df5]"}`}
-                      aria-label="Ձայնային հաղորդագրություն"
-                    >
-                      {isRecording ? <Square className="h-4 w-4" /> : <Mic className="h-[18px] w-[18px]" />}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={!convId || isRecording || !text.trim()}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#3d3df5] text-white transition-all hover:bg-[#2f2fd6] active:scale-90 disabled:bg-slate-200 disabled:text-slate-400"
-                      aria-label="Ուղարկել"
-                    >
-                      <Send className="h-4 w-4" />
-                    </button>
-                  </div>
+                <form onSubmit={sendText} className="flex items-center gap-2 border-t border-gray-100 p-3">
+                  <input
+                    type="text"
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    placeholder={isRecording ? "Ձայնագրվում է... (առավելագույն 20 վրկ)" : "Գրիր հաղորդագրություն..."}
+                    disabled={!convId || isRecording}
+                    className="min-w-0 flex-1 rounded-full border border-gray-200 px-4 py-2 text-sm focus:border-[#e05a4e] focus:outline-none disabled:bg-gray-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setLocConfirm(true)}
+                    disabled={!convId || isRecording || locating || liveActive}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[#0d3a5c] transition-all hover:bg-gray-200 disabled:opacity-40"
+                    aria-label="Ուղարկել տեղադրություն"
+                  >
+                    <MapPin className={`h-4 w-4 ${locating ? "animate-pulse text-[#e05a4e]" : ""}`} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={isRecording ? stopRecording : startRecording}
+                    disabled={!convId || uploading}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all disabled:opacity-40 ${isRecording ? "animate-pulse bg-red-500 text-white" : "bg-gray-100 text-[#0d3a5c] hover:bg-gray-200"}`}
+                    aria-label="Ձայնային հաղորդագրություն"
+                  >
+                    {isRecording ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!convId || isRecording || !text.trim()}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e05a4e] text-white transition-all hover:bg-[#c94a3f] active:scale-90 disabled:opacity-40"
+                  >
+                    <Send className="h-4 w-4" />
+                  </button>
                 </form>
               </div>
             </>
