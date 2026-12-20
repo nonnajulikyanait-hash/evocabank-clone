@@ -92,6 +92,7 @@ import Bukletner from './components/home/bukletner';
 import Kap from './components/home/kap';
 import Kayqiqartez from './components/home/kayqiqartez';
 import Chat from './components/home/chat';
+import { useAuth } from "../../hooks/useAuth";
 
 function HomePage() {
   return (
