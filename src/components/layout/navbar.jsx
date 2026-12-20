@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -8,6 +8,24 @@ const getLangLabelFromCode = (code) => {
   if (code.startsWith('ru')) return 'РУС';
   return 'ENG';
 };
+
+const SEARCH_ITEMS = [
+  { label: 'Վարկեր', to: '/loans', keywords: 'վարկ loan кредит varker' },
+  { label: 'Քարտեր', to: '/qarter', keywords: 'քարտ card visa mastercard карта' },
+  { label: 'Ավանդներ', to: '/deposits', keywords: 'ավանդ deposit вклад' },
+  { label: 'Հաշիվներ', to: '/accounts', keywords: 'հաշիվ account счет' },
+  { label: 'Փոխանցումներ', to: '/transfers', keywords: 'փոխանցում transfer перевод' },
+  { label: 'Արժեթղթեր', to: '/securities', keywords: 'արժեթուղթ securities bonds ценные' },
+  { label: 'EvocaSALARY', to: '/evocasalary', keywords: 'salary աշխատավարձ зарплата' },
+  { label: 'EvocaTOUCH', to: '/evocatouch', keywords: 'touch mobile app հավելված' },
+  { label: 'Հասցեներ և մասնաճյուղեր', to: '/qartez', keywords: 'հասցե մասնաճյուղ բանկոմատ branch atm адрес' },
+  { label: 'Բիզնես վարկեր', to: '/business-loans', keywords: 'բիզնես business' },
+  { label: 'Լիզինգ', to: '/leasing', keywords: 'լիզինգ leasing лизинг' },
+  { label: 'Մեր մասին', to: '/mer-masin', keywords: 'մեր մասին about о нас' },
+  { label: 'Նորություններ', to: '/norutyunner', keywords: 'նորություն news новости' },
+  { label: 'Բլոգ', to: '/blog', keywords: 'բլոգ blog блог' },
+  { label: 'Կարիերա', to: '/kariera', keywords: 'կարիերա աշխատանք career job' },
+];
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -29,6 +47,14 @@ export default function Navbar() {
   // Search modal state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const searchResults = useMemo(() => {
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return [];
+  return SEARCH_ITEMS.filter((i) =>
+    `${i.label} ${i.keywords}`.toLowerCase().includes(q)
+  );
+}, [searchQuery]);
 
   // Full Screen Mega Menu State
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -1613,57 +1639,31 @@ export default function Navbar() {
             </div>
 
             <div className="space-y-3 max-h-80 overflow-y-auto text-sm text-gray-600">
-              {searchQuery.trim() === '' ? (
-                <p className="text-gray-400 text-center py-6">
-                  {t('navbarPage.searchModal.emptyPrompt')}
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  <div
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      navigate('/loans');
-                    }}
-                    className="p-3 hover:bg-purple-50 rounded-xl cursor-pointer transition flex justify-between items-center"
-                  >
-                    <span className="font-semibold text-neutral-900">
-                      {t('navbarPage.searchModal.loansIndividual')}
-                    </span>
-                    <span className="text-xs text-[#6400dc]">
-                      {t('navbarPage.searchModal.goLink')} ➔
-                    </span>
-                  </div>
-                  <div
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      navigate('/qarter');
-                    }}
-                    className="p-3 hover:bg-purple-50 rounded-xl cursor-pointer transition flex justify-between items-center"
-                  >
-                    <span className="font-semibold text-neutral-900">
-                      {t('navbarPage.searchModal.cardsAndTypes')}
-                    </span>
-                    <span className="text-xs text-[#6400dc]">
-                      {t('navbarPage.searchModal.goLink')} ➔
-                    </span>
-                  </div>
-                  <div
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      navigate('/qartez');
-                    }}
-                    className="p-3 hover:bg-purple-50 rounded-xl cursor-pointer transition flex justify-between items-center"
-                  >
-                    <span className="font-semibold text-neutral-900">
-                      {t('navbarPage.searchModal.addressesAndBranches')}
-                    </span>
-                    <span className="text-xs text-[#6400dc]">
-                      {t('navbarPage.searchModal.goLink')} ➔
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
+  {searchQuery.trim() === '' ? (
+    <p className="text-gray-400 text-center py-6">
+      {t('navbarPage.searchModal.emptyPrompt')}
+    </p>
+  ) : searchResults.length === 0 ? (
+    <p className="text-gray-400 text-center py-6">Ոչինչ չի գտնվել</p>
+  ) : (
+    <div className="space-y-2">
+      {searchResults.map((item) => (
+        <div
+          key={item.to}
+          onClick={() => {
+            setIsSearchOpen(false);
+            setSearchQuery('');
+            navigate(item.to);
+          }}
+          className="p-3 hover:bg-purple-50 rounded-xl cursor-pointer transition flex justify-between items-center"
+        >
+          <span className="font-semibold text-neutral-900">{item.label}</span>
+          <span className="text-xs text-[#6400dc]">➔</span>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
           </div>
         </div>
       )}
