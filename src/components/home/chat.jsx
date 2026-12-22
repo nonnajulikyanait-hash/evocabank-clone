@@ -15,7 +15,7 @@ import { useAuth } from "../../hooks/useAuth";
 /* ---------- Կարգավորումներ ---------- */
 const ADMIN_EMAILS = ["nonna.julikyan.ait@gmail.com"];
 const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
-const TOKEN_URL = "007eJxTYAhpWHY+h0XL9I/qusxuRkHGECHFXFYbydVuD/lLprT5zlJgSLRIMja2MDewMEtOMzFOtLAws0izNDFPMzK2NDFIMki8qqWR3RDIyLDdm4WRkQECQXxOhtSy/OTE5MScHAYGAGAhHAk=";
+const TOKEN_URL = "007eJxTYKjddN2f2VOGKyPChOHiz5/sotHc8nGckU1LnzVbtH1/+lKBIdEiydjYwtzAwiw5zcQ40cLCzCLN0sQ8zcjY0sQgySBRIVAruyGQkSEl3ZaZkQECQXxOhtSy/OTE5MScHAYGAP58HeE=";
 const MAX_RECORD_MS = 20000;
 const RING_TIMEOUT_MS = 30000;
 const ENDED = ["ended", "declined", "missed"];
