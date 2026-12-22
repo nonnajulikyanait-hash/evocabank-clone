@@ -14,8 +14,9 @@ import { useAuth } from "../../hooks/useAuth";
 
 /* ---------- Կարգավորումներ ---------- */
 const ADMIN_EMAILS = ["nonna.julikyan.ait@gmail.com"];
-const AGORA_APP_ID = "a8b3387086cf43a8868f947f23940b0a";
-const TOKEN_URL = "007eJxTYKjddN2f2VOGKyPChOHiz5/sotHc8nGckU1LnzVbtH1/+lKBIdEiydjYwtzAwiw5zcQ40cLCzCLN0sQ8zcjY0sQgySBRIVAruyGQkSEl3ZaZkQECQXxOhtSy/OTE5MScHAYGAP58HeE=";
+const AGORA_APP_ID = "8e72b6c5b9184624beb3909e2c8ed164";
+const TEST_CHANNEL = "test1";
+const TEST_TOKEN = "007eJxTYJDb/Fx/SYqs5vZ5ggm/X2z5G3NqfZ1bO0fF6Snxn2anT7NWYLBINTdKMks2TbI0tDAxMzJJSk0ytjSwTDVKtkhNMTQzCUzUym4IZGQQnefNyMgAgSA+K0NJanGJIQMDAJjMH3U=";
 const MAX_RECORD_MS = 20000;
 const RING_TIMEOUT_MS = 30000;
 const ENDED = ["ended", "declined", "missed"];
@@ -567,11 +568,7 @@ export default function ChatWidget() {
       }
     }
 
-    const tokenRes = await fetch(`${TOKEN_URL}?channel=${encodeURIComponent(channel)}`);
-    if (!tokenRes.ok) throw new Error("token request failed");
-    const { token } = await tokenRes.json();
-    if (!token) throw new Error("token request failed");
-    await client.join(AGORA_APP_ID, channel, token, null);
+    await client.join(AGORA_APP_ID, TEST_CHANNEL, TEST_TOKEN, null);
 
     if (tracks.length > 0) await client.publish(tracks);
 
