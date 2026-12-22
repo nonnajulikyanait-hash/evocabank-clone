@@ -7,10 +7,12 @@ import {
   signOut,
 } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getDatabase } from 'firebase/database';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCG2aJvhZobJ8CC_TuOeSd9FpMPo6F0eEA',
   authDomain: 'evocabank-clone-d543a.firebaseapp.com',
+  databaseURL: 'https://evocabank-clone-d543a-default-rtdb.firebaseio.com',
   projectId: 'evocabank-clone-d543a',
   storageBucket: 'evocabank-clone-d543a.firebasestorage.app',
   messagingSenderId: '139644214686',
@@ -25,6 +27,7 @@ export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const db = getFirestore(app);
+export const rtdb = getDatabase(app);
 
 export const ADMIN_EMAIL = 'nonna.julikyan.ait@gmail.com';
 

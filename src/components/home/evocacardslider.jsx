@@ -1,14 +1,16 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { ref, onValue } from 'firebase/database';
+import { rtdb } from '../../services/firebase.js';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-const slidesData = [
+const fallbackSlides = [
   {
     id: 1,
     titleKey: 'slider.slide1.title',
@@ -117,11 +119,29 @@ export default function EvocaCardSlider() {
   const navigate = useNavigate();
   const prevRef = useRef(null);
   const nextRef = useRef(null);
+  const [slides, setSlides] = useState(fallbackSlides);
+
+  useEffect(() => {
+    const unsub = onValue(
+      ref(rtdb, 'homeCards'),
+      (snap) => {
+        const val = snap.val();
+        if (!val) return;
+        const list = (Array.isArray(val) ? val : Object.values(val)).filter(Boolean);
+        if (list.length === 0) return;
+        list.sort((a, b) => Number(a.id) - Number(b.id));
+        setSlides(list);
+      },
+      (err) => console.error('homeCards:', err)
+    );
+    return () => unsub();
+  }, []);
 
   const handleCardClick = (slide) => {
-    if (slide.id === 6) {
+    const id = Number(slide.id);
+    if (id === 6) {
       navigate('/loans/8');
-    } else if (slide.id === 8) {
+    } else if (id === 8) {
       navigate('/deposits');
     } else if (slide.path === '/evocasalary') {
       navigate('/evocasalary');
@@ -129,6 +149,8 @@ export default function EvocaCardSlider() {
       navigate('/norutyunner', { state: { openNewsId: slide.newsId } });
     } else if (slide.path === '/qarter') {
       navigate('/qarter', { state: { cardTitle: slide.cardTitle || t(slide.titleKey) } });
+    } else if (slide.path) {
+      navigate(slide.path);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -155,10 +177,10 @@ export default function EvocaCardSlider() {
           }}
           className="relative w-full rounded-bl-[80px] md:rounded-bl-[160px] overflow-hidden"
         >
-          {slidesData.map((slide) => (
+          {slides.map((slide) => (
             <SwiperSlide key={slide.id}>
               <div className={`${slide.bgColor} px-6 sm:px-12 md:px-24 pt-12 md:pt-16 pb-20 md:pb-24 flex flex-col md:flex-row items-center justify-between min-h-[420px] md:min-h-[500px] transition-colors duration-500`}>
-                
+
                 <div className="max-w-xl text-left space-y-4 md:space-y-6 z-10 w-full">
                   <h1 className={`text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight ${slide.textColor}`}>
                     {t(slide.titleKey)}
@@ -167,7 +189,7 @@ export default function EvocaCardSlider() {
                     {t(slide.descKey)}
                   </p>
                   <div className="pt-2">
-                    <button 
+                    <button
                       onClick={() => handleCardClick(slide)}
                       className={`${slide.btnBg} font-bold text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-3.5 rounded-full transition cursor-pointer shadow-md hover:opacity-90`}
                     >
@@ -177,9 +199,9 @@ export default function EvocaCardSlider() {
                 </div>
 
                 <div className="w-full md:w-1/2 flex justify-center items-center z-10 mt-8 md:mt-0">
-                  <img 
-                    src={slide.image} 
-                    alt={t(slide.titleKey)} 
+                  <img
+                    src={slide.image}
+                    alt={t(slide.titleKey)}
                     className="max-h-[260px] sm:max-h-[320px] md:max-h-[380px] object-contain drop-shadow-xl"
                   />
                 </div>
